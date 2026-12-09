@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense, type ComponentType } from 'react';
 import { useHiveData } from '../hooks/useHiveData';
+import LastKnownBanner from '../components/kai-os/LastKnownBanner';
 import { useCommandCenterSocket } from '../hooks/useCommandCenterSocket';
 import { useIsWideViewport, useForceDesktop } from '../hooks/useViewport';
 import TopStatusBar from '../components/kai-os/TopStatusBar';
@@ -65,7 +66,7 @@ function TabLoadFallback() {
 }
 
 export default function KaiElOS() {
-  const hive = useHiveData();
+  const hive = useHiveData(30000, { keepLastGood: true });
   // Task 14: a real pushed update refreshes the shell immediately instead of
   // waiting up to 30s for the next poll. hive.refresh() re-runs the same
   // Promise.all useHiveData already does — this is additive, not a second
@@ -248,6 +249,7 @@ export default function KaiElOS() {
           <div className="flex flex-1 min-h-0">
             <LeftNav activeSection={activeSection} onSelect={handleSelect} onCommune={openCommune} />
             <div className="flex-1 min-w-0 relative flex flex-col">
+              <LastKnownBanner hive={hive} />
               {centerContent}
               <BottomActivityFeed hive={hive} />
             </div>
@@ -285,6 +287,7 @@ export default function KaiElOS() {
         </button>
       </div>
 
+      <LastKnownBanner hive={hive} />
       <div className="flex-1 min-h-0 relative flex flex-col">
         {centerContent}
       </div>
