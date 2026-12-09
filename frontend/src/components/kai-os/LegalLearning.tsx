@@ -7,6 +7,8 @@
 import { useState } from 'react';
 import { API_BASE_URL } from '../../utils/constants';
 
+import { visitorAuthHeader } from '../../utils/visitorToken';
+
 const V11 = `${API_BASE_URL}/v11`;
 
 interface RefLink {
@@ -73,7 +75,7 @@ function LegalGuildQA() {
     try {
       const r = await fetch(`${V11}/legal/research`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(await visitorAuthHeader()) },
         body: JSON.stringify({ question: q }),
       });
       const d = await r.json().catch(() => ({}));

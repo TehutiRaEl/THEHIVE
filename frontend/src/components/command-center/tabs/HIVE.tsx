@@ -27,7 +27,7 @@ const HIVE: React.FC = () => {
                 border: `1px solid ${hive.online ? 'rgb(var(--c-ok-400) / 0.35)' : 'rgb(var(--c-bad-400) / 0.35)'}`,
               }}
             >
-              {hive.loading ? '◍ connecting…' : hive.online ? '● live Queen' : '○ simulation / offline'}
+              {hive.loading ? '◍ connecting…' : hive.online ? '● live Queen' : '○ offline'}
             </span>
           </p>
         </header>

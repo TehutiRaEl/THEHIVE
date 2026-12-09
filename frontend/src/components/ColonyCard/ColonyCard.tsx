@@ -38,10 +38,17 @@ export default function ColonyCard({ colony, ping, lastVerified, pingLoading, pi
   // colony-ping's own roster entries are 'checked-in-ci' today (the edge Worker
   // cannot reach colony origins directly — see the hook's comment). We surface
   // that string honestly rather than repainting it as "online"/"active".
-  const statusLabel = pingError ? 'ping failed' : ping ? ping.reachable : pingLoading ? 'checking…' : 'unknown';
+  // 'checked-in-ci' is a constant the Worker prints for every colony: nothing live was checked.
+  // It must never wear a green "ok" colour, so only a real boolean-like reachability is green.
+  const isCiNote = ping?.reachable === 'checked-in-ci';
+  const statusLabel = pingError
+    ? 'ping failed'
+    : ping
+      ? (isCiNote ? 'checked in CI, not live from here' : String(ping.reachable))
+      : pingLoading ? 'checking…' : 'unknown';
   const statusTone = pingError
     ? { bg: 'bg-red-500/20', text: 'text-red-400' }
-    : ping
+    : ping && !isCiNote
       ? { bg: 'bg-emerald-500/20', text: 'text-emerald-400' }
       : { bg: 'bg-slate-600/50', text: 'text-slate-400' };
 

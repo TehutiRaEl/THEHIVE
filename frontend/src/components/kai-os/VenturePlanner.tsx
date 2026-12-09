@@ -6,6 +6,8 @@ interface VenturePlan {
   departments: { name: string; mandate: string; tasks: string[] }[];
 }
 
+import { visitorAuthHeader } from '../../utils/visitorToken';
+
 const V11 = `${API_BASE_URL}/v11`;
 
 // The Sub-Architect's first workflow (TEAM_CHARTERS.md, 2026-07-18): the
@@ -35,7 +37,7 @@ export default function VenturePlanner() {
     try {
       const r = await fetch(`${V11}/venture/plan`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(await visitorAuthHeader()) },
         body: JSON.stringify({ brief: b }),
       });
       const d = await r.json().catch(() => ({}));
@@ -61,11 +63,12 @@ export default function VenturePlanner() {
         plan.departments.map((d) => `## ${d.name}\n${d.mandate}\n- ${d.tasks.join('\n- ')}`).join('\n\n');
       const r = await fetch(`${V11}/proposals`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(await visitorAuthHeader()) },
         body: JSON.stringify({ kind: 'venture', title: `Venture: ${brief.trim().slice(0, 120)}`, body }),
       });
       if (r.ok) setSubmitted(true);
-    } catch { /* leave submitted=false, the button stays available to retry */ }
+      else setError(`The proposal was not filed (HTTP ${r.status}). Try again.`);
+    } catch { setError('The proposal was not filed: the Hive did not answer. Try again.'); }
   };
 
   return (

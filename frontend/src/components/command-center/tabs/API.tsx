@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import SpaceNavigation from '../../SpaceNavigation';
 import KaiChatBox from '../../KaiChatBox';
 import { API_BASE_URL } from '../../../utils/constants';
+import { founderAuthHeader } from '../../../utils/founderKey';
+import { visitorAuthHeader } from '../../../utils/visitorToken';
+
+// Routes that need the founder key (the Worker answers 401 without it). The saved key is sent to these
+// and only these, to this app's own Worker.
+const FOUNDER_ONLY_PATHS = ['/v11/command_text', '/v11/memory/remember', '/v11/automaton/infer', '/v11/files/upload'];
 
 interface Endpoint {
   path: string;
@@ -50,9 +56,15 @@ const API: React.FC = () => {
     // sends the request body (or a sensible default for /command_text).
     try {
       const url = `${API_BASE_URL}${selectedEndpoint.path}`;
+      const isFounderRoute = FOUNDER_ONLY_PATHS.includes(selectedEndpoint.path);
       const init: RequestInit = {
         method: requestMethod,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          // Founder-only routes get the saved founder key (set it in any chat panel); the other write
+          // routes get the free visitor token. Without a key a founder route answers 401, shown as is.
+          ...(isFounderRoute ? founderAuthHeader() : requestMethod === 'POST' ? await visitorAuthHeader() : {}),
+        },
         signal: AbortSignal.timeout(20000),
       };
       if (requestMethod !== 'GET' && requestMethod !== 'DELETE') {
