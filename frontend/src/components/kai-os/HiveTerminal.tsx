@@ -12,7 +12,6 @@ interface HiveTerminalProps {
 export default function HiveTerminal({ hive }: HiveTerminalProps) {
   const lines = [
     { tag: 'status', text: hive.online ? 'connected to edge Worker' : 'disconnected' },
-    { tag: 'branch', text: 'main' },
     ...hive.pulse.slice(0, 6).map((p) => ({
       tag: (p.ts || '').slice(11, 19) || 'pulse',
       text: p.detail || p.action,

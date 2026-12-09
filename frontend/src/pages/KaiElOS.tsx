@@ -172,7 +172,7 @@ export default function KaiElOS() {
     'ml-status': {
       title: 'Cloudflare Workers AI', body: (
         <div className="text-sm text-slate-300 space-y-1">
-          <div>Provider: <span className="text-cyan-glow">{hive.llm?.active_provider ?? 'simulation'}</span></div>
+          <div>Provider: <span className="text-cyan-glow">{hive.llm?.active_provider ?? 'unavailable'}</span></div>
           <div>AI bound: <span className={hive.aiBound ? 'text-emerald-400' : 'text-slate-500'}>{String(hive.aiBound)}</span></div>
           <div>Vectorize memory bound: <span className={hive.memoryBound ? 'text-emerald-400' : 'text-slate-500'}>{String(hive.memoryBound)}</span></div>
         </div>
