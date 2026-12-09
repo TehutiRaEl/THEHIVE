@@ -102,7 +102,7 @@ const KaiChatBox = () => {
         }}
         title="Open Commune with Kai El"
       >
-        🌌 COMMUNE {messages.length > 0 && <span style={{ color: '#446' }}>({messages.length})</span>}
+        🌌 COMMUNE {messages.length > 0 && <span style={{ color: '#8b96b8' }}>({messages.length})</span>}
       </button>
     );
   }
@@ -121,7 +121,7 @@ const KaiChatBox = () => {
         <button
           onClick={() => setMinimized(true)}
           aria-label="Minimize"
-          style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#668', fontSize: 14, cursor: 'pointer', padding: '0 4px' }}
+          style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#9aa4c4', fontSize: 14, cursor: 'pointer', padding: '0 4px' }}
         >
           –
         </button>
@@ -129,7 +129,7 @@ const KaiChatBox = () => {
       <FounderKeyBox refused={refused} compact />
       <div style={{ flex: 1, overflowY: 'auto', marginBottom: 8 }}>
         {messages.length === 0 && (
-          <div style={{ fontSize: 11, color: '#446' }}>Speak, and the Hive will answer.</div>
+          <div style={{ fontSize: 11, color: '#8b96b8' }}>Speak, and the Hive will answer.</div>
         )}
         {messages.map(message => (
           <div key={message.id} style={{ marginBottom: 8, textAlign: message.sender === 'user' ? 'right' : 'left' }}>
@@ -138,12 +138,12 @@ const KaiChatBox = () => {
               fontSize: 11, lineHeight: 1.5, color: colorFor(message.sender),
               background: message.sender === 'user' ? 'rgba(0,50,100,.6)' : message.sender === 'kai' ? 'rgba(0,30,50,.7)' : 'rgba(50,0,0,.6)',
             }}>{message.content}</div>
-            <div style={{ fontSize: 9, color: '#334', marginTop: 2 }}>
+            <div style={{ fontSize: 9, color: '#7f8aab', marginTop: 2 }}>
               {message.sender === 'user' ? (founderBound ? 'FOUNDER' : 'YOU') : message.sender === 'kai' ? 'KAI EL' : 'ERROR'}
             </div>
           </div>
         ))}
-        {loading && <div style={{ color: '#00e8ff88', fontSize: 11, textAlign: 'center' }}>▸▸▸ processing…</div>}
+        {loading && <div style={{ color: '#00e8ff', fontSize: 11, textAlign: 'center' }}>▸▸▸ processing…</div>}
         <div ref={messagesEndRef} />
       </div>
       <input

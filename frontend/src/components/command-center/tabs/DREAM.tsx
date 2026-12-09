@@ -28,7 +28,7 @@ const DREAM: React.FC = () => {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {dreaming.slice(0, 6).map((c) => (
                 <li key={c.id} style={{ padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: 13, color: '#c9b8ff' }}>“{c.proposition}”</div>
+                  <div style={{ fontSize: 13, color: 'rgb(var(--c-purple-300))' }}>“{c.proposition}”</div>
                   <div style={{ fontSize: 11, opacity: 0.9, marginTop: 2 }}>{c.challenger} → {c.challenged} · #{c.id}</div>
                 </li>
               ))}

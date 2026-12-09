@@ -27,7 +27,7 @@ const GOVERN: React.FC = () => {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {hive.governance.slice(0, 12).map((g, i) => (
                 <li key={i} style={{ padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)', fontSize: 13 }}>
-                  <span style={{ color: '#88aaff', fontWeight: 600 }}>{g.action}</span>
+                  <span style={{ color: 'rgb(var(--c-electric-blue))', fontWeight: 600 }}>{g.action}</span>
                   <span style={{ marginLeft: 8, color: 'var(--legacy-warn)', fontSize: 11 }}>{g.article}</span>
                   {g.ts && <span style={{ marginLeft: 8, opacity: 0.9, fontSize: 11 }}>{(g.ts || '').slice(0, 19).replace('T', ' ')}</span>}
                 </li>

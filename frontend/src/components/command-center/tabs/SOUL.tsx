@@ -34,8 +34,8 @@ const SOUL: React.FC = () => {
             <ol style={{ paddingLeft: 20, margin: 0 }}>
               {hive.soulBoard.slice(0, 8).map((s) => (
                 <li key={s.agent} style={{ padding: '3px 0', fontSize: 13 }}>
-                  <strong style={{ color: '#a0e8ff' }}>{s.agent}</strong>
-                  <span style={{ marginLeft: 8, color: '#00cc88' }}>{(s.soul ?? 0).toFixed(1)} Ψ</span>
+                  <strong style={{ color: 'rgb(var(--c-cyan-100))' }}>{s.agent}</strong>
+                  <span style={{ marginLeft: 8, color: 'var(--legacy-ok)' }}>{(s.soul ?? 0).toFixed(1)} Ψ</span>
                 </li>
               ))}
             </ol>
