@@ -94,7 +94,7 @@ function QueenCrown() {
 
 export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphProps) {
   const nodes: GraphNode[] = useMemo(() => {
-    const live = hive.online;
+    const live = hive.online || hive.stale; // stale = the last good picture, stamped by LastKnownBanner
     const openTasks = hive.tasks.filter(t => t.status !== 'completed').length;
     const tasksCount = live ? `${openTasks}${hive.tasks.length >= TASK_PAGE_SIZE ? '+' : ''}` : null;
     const agentsCount = live ? String(hive.agents.length) : null;
@@ -144,7 +144,7 @@ export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphPro
     return { x: clamp(cx + Math.cos(angle) * r), y: cy + Math.sin(angle) * r };
   }), [nodes]);
 
-  const online = hive.online;
+  const online = hive.online && !hive.stale;
 
   return (
     <div className="relative w-full h-full select-none overflow-hidden">

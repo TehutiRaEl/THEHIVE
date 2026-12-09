@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { API_BASE_URL } from '../utils/constants'
 
 // One hook, the whole live hive. Polls the edge Queen's /v11 surface and
@@ -108,7 +108,36 @@ export interface HiveData {
   kaiBrain: KaiBrainStatus | null
   townhall: TownHallData | null
   files: FilesStatus | null
+  // WP-7: true when the Hive is not answering and the data shown is the last good picture from the
+  // saved snapshot (only when the caller asked for it). lastGoodAt is when that picture was taken.
+  stale: boolean
+  lastGoodAt: number | null
   refresh: () => void
+}
+
+export interface HiveDataOptions {
+  // Keep the last good picture across reloads and outages, stamped (see LastKnownBanner). Only the
+  // Kai EL OS shell asks for this; every other caller keeps the old behavior: offline means no data.
+  keepLastGood?: boolean
+}
+
+type Picture = Omit<HiveData, 'refresh' | 'online' | 'loading' | 'stale' | 'lastGoodAt'>
+const SNAPSHOT_KEY = 'hive-last-good'
+interface Snapshot { at: number; data: Picture }
+
+function readSnapshot(): Snapshot | null {
+  try {
+    const raw = window.localStorage.getItem(SNAPSHOT_KEY)
+    if (!raw) return null
+    const s = JSON.parse(raw) as Snapshot
+    return s && typeof s.at === 'number' && s.data ? s : null
+  } catch {
+    return null
+  }
+}
+
+function writeSnapshot(s: Snapshot) {
+  try { window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(s)) } catch { /* quota or blocked: the live picture still works */ }
 }
 
 const V11 = `${API_BASE_URL}/v11`
@@ -123,8 +152,13 @@ async function j<T>(path: string, timeoutMs = 6000): Promise<T | null> {
   }
 }
 
-export function useHiveData(pollMs = 30000): HiveData {
-  const [state, setState] = useState<Omit<HiveData, 'refresh'>>({
+export function useHiveData(pollMs = 30000, options: HiveDataOptions = {}): HiveData {
+  const keepLastGood = !!options.keepLastGood
+  const lastGood = useRef<Snapshot | null>(keepLastGood ? readSnapshot() : null)
+  const [state, setState] = useState<Omit<HiveData, 'refresh'>>(() => lastGood.current
+    ? { ...lastGood.current.data, online: false, loading: true, stale: true, lastGoodAt: lastGood.current.at }
+    : {
+    stale: false, lastGoodAt: null,
     online: false, loading: true, health: null,
     agents: [], challenges: [], pulse: [], governance: [], soulBoard: [],
     eloBoard: [], tasks: [], fallen: [], llm: null, tier3: null, updates: [],
@@ -155,9 +189,7 @@ export function useHiveData(pollMs = 30000): HiveData {
       j<TownHallData>('/townhall'),
       j<FilesStatus>('/files'),
     ])
-    setState({
-      online: !!health,
-      loading: false,
+    const picture: Picture = {
       health,
       agents: agents?.agents ?? [],
       challenges: challenges?.challenges ?? [],
@@ -179,8 +211,20 @@ export function useHiveData(pollMs = 30000): HiveData {
       kaiBrain: kaiBrain && typeof kaiBrain === 'object' && 'bound' in kaiBrain ? kaiBrain : null,
       townhall: townhall && Array.isArray(townhall.items) && !townhall.detail ? townhall : null,
       files: files && typeof files.available === 'boolean' ? files : null,
-    })
-  }, [])
+    }
+    if (health) {
+      const at = Date.now()
+      lastGood.current = { at, data: picture }
+      if (keepLastGood) writeSnapshot(lastGood.current)
+      setState({ ...picture, online: true, loading: false, stale: false, lastGoodAt: at })
+    } else if (keepLastGood && lastGood.current) {
+      // The Hive did not answer: keep showing the last good picture, marked stale and stamped,
+      // instead of blanking the screen or inventing numbers.
+      setState({ ...lastGood.current.data, online: false, loading: false, stale: true, lastGoodAt: lastGood.current.at })
+    } else {
+      setState({ ...picture, online: false, loading: false, stale: false, lastGoodAt: null })
+    }
+  }, [keepLastGood])
 
   useEffect(() => {
     load()
