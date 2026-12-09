@@ -210,8 +210,15 @@ async function rateLimitPeek(DB, ip, env) {
   } catch { return null; }
 }
 
-// Token validation for write endpoints. Fails open when WORKER_ADMIN_KEY is unset (dev mode).
-async function tokenOk(DB, request, env) {
+// THE VISITOR SPEED BUMP — an anti-spam speed bump, NOT a lock (renamed from tokenOk 2026-11-22,
+// founder decision S-3 "A", so the name stops promising protection it never gave).
+// What it really is: a visitor must present a Bearer token from GET /v11/auth/token, and that route
+// hands one to ANYONE, with no credentials, valid for an hour. It also lets EVERY request through
+// when WORKER_ADMIN_KEY is unset (dev mode) or when the database errors. So it slows scripts that do
+// not bother to fetch a token; it does not stop anyone who does. Never use it to protect anything whose
+// misuse costs money or changes what a mind believes: use founderAuthOk (fails closed) for that, as
+// /memory/remember and /automaton/infer now do (S-1, S-2).
+async function visitorSpeedBumpOk(DB, request, env) {
   if (!env.WORKER_ADMIN_KEY) return true; // dev mode — permissive
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
@@ -257,7 +264,7 @@ async function founderKeyBound(env) {
 }
 
 // Founder-only gate for deciding hive proposals — deliberately the OPPOSITE
-// default of tokenOk above. tokenOk fails OPEN when no admin key is set
+// default of visitorSpeedBumpOk above. visitorSpeedBumpOk fails OPEN when no admin key is set
 // (fine for anti-spam on a chat message). Approving a hive-evolution
 // proposal is a much higher-stakes action — "the founder said yes" must be
 // verifiably true, so this fails CLOSED: with no FOUNDER_KEY secret bound,
@@ -3831,7 +3838,7 @@ export default {
         } catch (e) { return json({ items: [], detail: String(e) }); }
       }
       if (p === '/townhall' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const ipTh = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!(await rateLimitOk(DB, ipTh, env))) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
         await ensureTables(DB);
@@ -3882,10 +3889,10 @@ export default {
         } catch { return json({ proposals: [], founder_auth_bound: await founderKeyBound(env) }); }
       }
       if (p === '/proposals' && method === 'POST') {
-        // Anti-spam only (same permissive-if-unbound tokenOk as other public
+        // Anti-spam only (same permissive-if-unbound visitorSpeedBumpOk as other public
         // writes) — creating a suggestion is Tier 1, reversible, and never
         // itself changes anything. Deciding it is the gated action.
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         // 'kind' is freely-typed on purpose (Phase 2, 2026-08-18) — no allow-list
         // here, unlike 'action-request' below. Two sanctioned conventions Kai El
@@ -3935,7 +3942,7 @@ export default {
       // "rejected before it ever reaches the founder's approval queue" means
       // in practice: an invalid request never becomes a pending row at all.
       if (p === '/proposals/action-request' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const action = (body.action || '').toString();
         const params = body.params || {};
@@ -4085,7 +4092,7 @@ export default {
         } catch { return json({ gaps: [], founder_auth_bound: await founderKeyBound(env) }); }
       }
       if (p === '/ventures/gaps' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const venture = (body.venture || '').toString().trim().slice(0, 80);
         const title = (body.title || '').toString().trim().slice(0, 200);
@@ -4155,7 +4162,7 @@ export default {
         } catch { return json({ runs: [], founder_auth_bound: await founderKeyBound(env) }); }
       }
       if (p === '/ventures/sandbox-runs' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const venture = (body.venture || '').toString().trim().slice(0, 80);
         const task = (body.task || '').toString().trim().slice(0, 1000);
@@ -4208,7 +4215,7 @@ export default {
       if (p === '/venture/plan' && method === 'POST') {
         const ipVenture = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!await rateLimitOk(DB, ipVenture, env)) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const brief = (body.brief || '').toString().trim().slice(0, 2000);
         if (!brief) return json({ detail: 'brief required' }, 400);
@@ -4263,7 +4270,7 @@ export default {
       if (p === '/legal/research' && method === 'POST') {
         const ipLegal = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!await rateLimitOk(DB, ipLegal, env)) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const question = (body.question || '').toString().trim().slice(0, 1000);
         if (!question) return json({ detail: 'question required' }, 400);
@@ -4302,7 +4309,20 @@ export default {
       // chat, venture-planner, Legal Guild, and now automaton/) shares it.
       // Same token gate + rate limit as every other write-adjacent endpoint.
       if (p === '/automaton/infer' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        // Founder-only AND rate-limited (2026-11-22, founder decision S-2 "A"). This route runs the
+        // language model, so every call costs money; it used to need only a free visitor token (anyone
+        // can mint one at /auth/token) and had no per-minute limit. Now: the founder key first
+        // (fails CLOSED, like the other founder-only routes), then the same 30/min/IP cap as the
+        // chat route. Callers (automaton's thehive-provider, kai-sandbox-run.yml) send the key.
+        if (!(await founderAuthOk(request, env))) {
+          return json({
+            detail: (await founderKeyBound(env))
+              ? 'invalid or missing founder key — this route spends AI money and is founder-only'
+              : 'no FOUNDER_KEY bound yet — this route spends AI money and is founder-only (see FLIP_THE_SWITCHES.md)',
+          }, 401);
+        }
+        const ipInfer = request.headers.get('CF-Connecting-IP') || 'unknown';
+        if (!(await rateLimitOk(DB, ipInfer, env))) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
         const body = await request.json().catch(() => ({}));
         const system = (body.system || '').toString().slice(0, 4000);
         const prompt = (body.prompt || '').toString().slice(0, 4000);
@@ -4397,6 +4417,21 @@ export default {
       // Kai El answers in persona, grounded in live hive state + (when provisioned)
       // semantic memory recall. Degrades to a constitutional canned reply if AI is unbound.
       if (p === '/command_text' && method === 'POST') {
+        // Founder-only (2026-11-22, founder decision S-4 "A", executing FQ-Q-011's in-handler lock).
+        // Every message runs the language model (money) and feeds Kai El's context, and the route
+        // used to be open to the whole internet (the audit's probe filed proposal #120 through it).
+        // Fails CLOSED like the other founder-only routes: with no FOUNDER_KEY bound, nobody can chat.
+        // The Command Center asks the founder for the key once and sends it as a Bearer token.
+        // NOT done here (queued with the Queen stage Q-C): the Cloudflare Access app in front, the
+        // Commune-path log, writing conversations into Nanuet's digest, per-key rate limiting.
+        if (!(await founderAuthOk(request, env))) {
+          return json({
+            detail: (await founderKeyBound(env))
+              ? 'invalid or missing founder key — Commune with Kai El is founder-only'
+              : 'no FOUNDER_KEY bound yet — Commune with Kai El is founder-only (see FLIP_THE_SWITCHES.md)',
+            founder_only: true,
+          }, 401);
+        }
         // S1 (PR #132): anti-spam rate limit — same 30/min/IP as arena writes.
         // Docs (SECURITY_DEEP_PASS.md/S1_RATE_LIMIT_PATCH.md) already claimed this was
         // applied; the actual worker/src/index.js code was missing — added here to make
@@ -4785,8 +4820,16 @@ export default {
       }
       if (p === '/files/upload' && method === 'POST') {
         if (!env.FILES) return json({ available: false, detail: 'R2 bucket not provisioned' }, 503);
-        // Same gate as arena challenge creation: a visitor token from /auth/token.
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        // Founder-only (2026-11-22, founder decision S-5 "A"). It used to need only the free visitor
+        // speed bump, so any stranger could fill the 9 GB store or host files on this origin. Fails
+        // CLOSED like the other founder-only routes.
+        if (!(await founderAuthOk(request, env))) {
+          return json({
+            detail: (await founderKeyBound(env))
+              ? 'invalid or missing founder key — uploading files is founder-only'
+              : 'no FOUNDER_KEY bound yet — uploading files is founder-only (see FLIP_THE_SWITCHES.md)',
+          }, 401);
+        }
         const key = (url.searchParams.get('key') || '').replace(/[^A-Za-z0-9._ /-]/g, '').replace(/^\/+|\.\.+/g, '').slice(0, 200);
         if (!key) return json({ detail: 'key query param required (filename)' }, 400);
         const len = +(request.headers.get('content-length') || 0);
@@ -4820,11 +4863,20 @@ export default {
         const key = url.searchParams.get('key') || '';
         const obj = await env.FILES.get(key);
         if (!obj) return json({ detail: 'not found', key }, 404);
+        // SAFE SERVING (2026-11-22, founder decision S-5 "A"). This route lives on the SAME origin as
+        // the Command Center, where the founder's key is kept in the browser (S-4). It used to serve
+        // each file inline with whatever content type the uploader chose, so an uploaded HTML page
+        // would have run as a page on this origin and could have read that key. Now a file can never
+        // be a page: always a download, a harmless type that ignores what the uploader claimed,
+        // no content sniffing, and a sandbox policy as a last line of defence.
+        const safeName = (key.split('/').pop() || 'file').replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120) || 'file';
         return new Response(obj.body, {
           headers: {
-            'content-type': obj.httpMetadata?.contentType || 'application/octet-stream',
-            'content-disposition': `inline; filename="${key.split('/').pop()}"`,
             ...corsHeaders,
+            'content-type': 'application/octet-stream',
+            'content-disposition': `attachment; filename="${safeName}"`,
+            'x-content-type-options': 'nosniff',
+            'content-security-policy': "sandbox; default-src 'none'",
           },
         });
       }
@@ -5152,7 +5204,7 @@ export default {
         });
       }
       if (p === '/nanuet/digest' && method === 'POST') {
-        if (!(await tokenOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
+        if (!(await visitorSpeedBumpOk(DB, request, env))) return json({ detail: 'token required (GET /v11/auth/token first)' }, 401);
         const body = await request.json().catch(() => ({}));
         const result = await writeQueenDigest(env, {
           kind: body.kind,
@@ -5410,7 +5462,7 @@ export default {
       if (p === '/arena/challenge' && method === 'POST') {
         const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!await rateLimitOk(DB, ip, env)) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
-        if (!await tokenOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
+        if (!await visitorSpeedBumpOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
         const b = await request.json();
         const r = await DB.prepare('INSERT INTO arena_challenges (challenger, challenged, proposition) VALUES (?,?,?)')
           .bind(b.challenger, b.challenged, b.proposition).run();
@@ -5421,7 +5473,7 @@ export default {
       if (m && method === 'POST') {
         const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!await rateLimitOk(DB, ip, env)) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
-        if (!await tokenOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
+        if (!await visitorSpeedBumpOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
         const ch = await DB.prepare('SELECT * FROM arena_challenges WHERE id=?').bind(+m[1]).first();
         if (!ch) return json({ detail: 'challenge not found' }, 404);
         const { winner, loser } = await resolveChallenge(DB, ch);
@@ -5432,7 +5484,7 @@ export default {
       if (m && method === 'POST') {
         const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (!await rateLimitOk(DB, ip, env)) return json({ detail: 'rate limit exceeded — 30 POSTs/min' }, 429);
-        if (!await tokenOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
+        if (!await visitorSpeedBumpOk(DB, request, env)) return json({ detail: 'valid visitor token required — call /v11/auth/token first' }, 401);
         const ch = await DB.prepare('SELECT * FROM arena_challenges WHERE id=?').bind(+m[1]).first();
         if (!ch) return json({ detail: 'challenge not found' }, 404);
         const { wa, wb } = await projectChallenge(DB, ch);
