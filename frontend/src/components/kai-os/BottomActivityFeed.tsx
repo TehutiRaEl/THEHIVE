@@ -1,22 +1,24 @@
 import type { HiveData } from '../../hooks/useHiveData';
+import { useLatency } from '../../hooks/useLatency';
 
 interface BottomActivityFeedProps {
   hive: HiveData;
 }
 
-// "You literally watch Kai think" — real data, not a canned "Thinking…" spinner.
-// Jobs/Goals/Plans come from actual task and arena state; "Thinking" surfaces
-// the most recent heartbeat detail or a pending arena proposition verbatim.
+// "You literally watch Kai think": the bottom bar keeps only tiles with an honest source (FE-005):
+// the agent count and the measured round-trip time, then the most recent heartbeat detail or a
+// pending arena proposition, verbatim. The old Jobs / Goals / Plans tiles were removed: "Jobs"
+// read a table nothing writes, and "Goals" and "Plans" were page sizes of other lists under
+// the wrong names.
 export default function BottomActivityFeed({ hive }: BottomActivityFeedProps) {
-  const activeJobs = hive.tasks.filter(t => t.status === 'active' || t.status === 'in_progress').length;
+  const latencyMs = useLatency();
   const pendingChallenges = hive.challenges.filter(c => c.status === 'pending');
   const lastPulse = hive.pulse[0]?.detail;
   const thinking = pendingChallenges[0]?.proposition || lastPulse || (hive.online ? 'Awaiting the next heartbeat…' : 'Disconnected from the hive.');
 
   const columns = [
-    { label: 'Jobs', value: `${activeJobs} running`, color: 'text-cyan-glow' },
-    { label: 'Goals', value: `${pendingChallenges.length} active`, color: 'text-gold' },
-    { label: 'Plans', value: `${hive.governance.length} logged`, color: 'text-emerald-400' },
+    { label: 'Agents', value: hive.online ? String(hive.agents.length) : 'no data', color: 'text-cyan-glow' },
+    { label: 'Latency', value: latencyMs != null ? `${latencyMs} ms` : 'no data', color: 'text-emerald-400' },
     { label: 'Thinking / Demands', value: thinking, color: 'text-slate-200', wide: true },
   ];
 

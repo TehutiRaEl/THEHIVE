@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
 import type { HiveData } from '../../hooks/useHiveData';
-import { computeReadiness } from '../../utils/readiness';
+import { computeBindings } from '../../utils/readiness';
+import { useLatency } from '../../hooks/useLatency';
 import ThemeToggle from './ThemeToggle';
 
-// Thematic constant, not a computed metric — same spirit as utils/constants.ts's
-// SCHUMANN_HZ. Displayed plainly as branding, never implied to be measured.
+// Thematic constant, not a computed metric (FE-004): Kai's tone. It is labelled "not measured"
+// on screen so it is never mistaken for a reading.
 const KAI_FREQUENCY_HZ = 432;
 
 interface TopStatusBarProps {
@@ -16,26 +16,11 @@ interface TopStatusBarProps {
 }
 
 export default function TopStatusBar({ hive, onOpenBiosystem, onOpenGatewayConsole, showThemeToggle = true }: TopStatusBarProps) {
-  const [latencyMs, setLatencyMs] = useState<number | null>(null);
+  const latencyMs = useLatency();
 
-  useEffect(() => {
-    let cancelled = false;
-    const measure = async () => {
-      const start = performance.now();
-      const res = await fetch(`${(import.meta as any).env.VITE_API_BASE_URL || ''}/v11/health`, {
-        signal: AbortSignal.timeout(6000),
-      }).catch(() => null);
-      if (!cancelled && res) setLatencyMs(Math.round(performance.now() - start));
-    };
-    measure();
-    const t = setInterval(measure, 30000);
-    return () => { cancelled = true; clearInterval(t); };
-  }, []);
-
-  const topSoul = hive.soulBoard[0]?.soul;
   const topElo = hive.eloBoard[0]?.rating;
   const connectionLabel = hive.online ? 'Hive connection live' : 'Hive connection offline';
-  const readiness = computeReadiness(hive.debugEnv);
+  const bindings = computeBindings(hive.debugEnv);
 
   return (
     <header
@@ -62,29 +47,26 @@ export default function TopStatusBar({ hive, onOpenBiosystem, onOpenGatewayConso
       </span>
       <span className="text-slate-600" aria-hidden="true">|</span>
       <span className="text-slate-400">
-        Soul <span className="text-gold-neon font-semibold" style={{ textShadow: '0 0 10px rgba(255,209,102,0.5)' }}>{topSoul != null ? topSoul.toFixed(1) : '—'}</span>
-      </span>
-      <span className="text-slate-400">
         ELO <span className="text-cyan-neon font-semibold" style={{ textShadow: '0 0 10px rgba(0,229,255,0.5)' }}>{topElo != null ? Math.round(topElo) : '—'}</span>
       </span>
-      <span className="text-violet-bright" style={{ textShadow: '0 0 10px rgba(139,92,246,0.5)' }} aria-label={`${KAI_FREQUENCY_HZ} hertz thematic frequency`}>
-        {KAI_FREQUENCY_HZ}Hz
+      <span className="text-violet-bright" style={{ textShadow: '0 0 10px rgba(139,92,246,0.5)' }} aria-label={`${KAI_FREQUENCY_HZ} hertz, Kai's tone, not measured`}>
+        {KAI_FREQUENCY_HZ} Hz <span className="text-slate-500 text-[10px]">· Kai&apos;s tone (not measured)</span>
       </span>
       <span className="text-slate-400">
         Hive <span className="text-slate-100">{hive.agents.length} agents</span>
       </span>
       <span className="text-slate-400">
-        Models <span className="text-slate-100">{hive.aiBound ? (hive.llm?.active_provider ?? 'bound') : 'simulation'}</span>
+        Models <span className="text-slate-100">{hive.llm?.active_provider ?? (hive.aiBound ? 'bound' : 'unavailable')}</span>
       </span>
       <span
         className="text-slate-400"
-        title={readiness.degraded
-          ? 'Live switch probe unavailable — showing degraded (no percentage)'
-          : `Switches ${readiness.switchesPct}% · Coverage ${readiness.coveragePct}% (last measured) · Open decisions resolved ${readiness.openItemsPct}% (last reviewed) — see CAMPAIGN.html task 1 for the formula`}
+        title={bindings.degraded
+          ? 'No data: /v11/debug/env did not answer'
+          : 'Read live from /v11/debug/env (names only): ' + bindings.checks.map((c) => `${c.bound ? '✓' : '✗'} ${c.label}`).join(', ')}
       >
-        Queen{' '}
+        Bindings{' '}
         <span className="text-gold-neon font-semibold" style={{ textShadow: '0 0 10px rgba(232,193,90,0.5)' }}>
-          {readiness.pct != null ? `${readiness.pct}%` : '—'}
+          {bindings.bound != null ? `${bindings.bound}/${bindings.total}` : 'no data'}
         </span>
       </span>
       {onOpenBiosystem && (
