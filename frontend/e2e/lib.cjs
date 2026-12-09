@@ -19,6 +19,14 @@ function startServer(buildDir, port) {
         case '/v11/pulse': return J(r, 200, { pulse: [{ ts: new Date().toISOString(), action: 'heartbeat', detail: 'beat' }] });
         case '/v11/arena/challenges': return J(r, 200, { challenges: [{ id: 7, challenger: 'Kai', challenged: 'Atlas', proposition: 'P', status: 'pending', winner: null }] });
         case '/v11/llm/status': return J(r, 200, { active_provider: 'groq', providers: ['groq'], roster: [{ id: 'groq', label: 'Groq', role: 'fast', bound: true, health: { ok: true } }, { id: 'claude', label: 'Claude', role: 'deep', bound: true, health: { ok: false, error: 'key refused' } }] });
+        case '/v11/governance/log': return J(r, 200, [{ action: 'proposal_filed', article: 'F-004', ts: '2026-12-09T10:00:00Z' }, { action: 'vote_cast', article: 'F-005', ts: '2026-12-09T11:00:00Z' }]);
+        case '/v11/wallet/leaderboard/soul': return J(r, 200, { leaderboard: [{ agent: 'Kai', soul: 120.5 }, { agent: 'Atlas', soul: 80 }] });
+        case '/v11/grading/leaderboard': return J(r, 200, { leaderboard: [{ agent_name: 'Kai', rating: 1250 }, { agent_name: 'Atlas', rating: 1210 }] });
+        case '/v11/arena/fallen': return J(r, 200, { hall_of_fallen_ideas: [{ id: 3, proposition: 'An idea the hive let go' }] });
+        case '/v11/updates': return J(r, 200, { updates: [{ id: 1, ts: '2026-12-09T09:00:00Z', kind: 'milestone', title: 'A milestone', body: 'Body text', needs: '' }, { id: 2, ts: '2026-12-08T09:00:00Z', kind: 'note', title: 'A note', body: 'More text' }] });
+        case '/v11/townhall': return J(r, 200, { items: [{ id: 1, title: 'Town hall item', body: 'text', status: 'open' }], limit: 50 });
+        case '/v11/files': return J(r, 200, { available: true, files: [{ key: 'a.txt', size: 12 }] });
+        case '/v11/memory/status': return J(r, 200, { vectorize_bound: true, ai_bound: true });
         case '/v11/auth/token': return J(r, 200, { access_token: 'visitor-tok', token_type: 'bearer' });
         default: return J(r, 404, { error: 'nf' });
       }
