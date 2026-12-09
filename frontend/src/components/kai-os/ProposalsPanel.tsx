@@ -1,3 +1,4 @@
+import { clearFounderKey, getFounderKey, setFounderKey, useFounderKey } from '../../utils/founderKey';
 import { useCallback, useEffect, useState } from 'react';
 import { API_BASE_URL } from '../../utils/constants';
 import { Button } from '../common';
@@ -36,7 +37,9 @@ interface Proposal {
 }
 
 const V11 = `${API_BASE_URL}/v11`;
-const KEY_STORAGE = 'hive_founder_key';
+// Old private key store, migrated once into the shared store (utils/founderKey.ts) used by the chats,
+// the Files panel and the API tab, so there is one founder key in this browser, not two.
+const LEGACY_KEY_STORAGE = 'hive_founder_key';
 
 // A real, reviewable diff — collapsed by default so a founder scanning many
 // proposals isn't forced past raw diff text to see the title/body. The
@@ -102,7 +105,17 @@ export default function ProposalsPanel() {
   // pasting FOUNDER_KEY. null = not checked yet / not signed in; a string =
   // the real, Access-verified email.
   const [accessEmail, setAccessEmail] = useState<string | null>(null);
-  const [key, setKey] = useState(() => localStorage.getItem(KEY_STORAGE) || '');
+  const sharedKey = useFounderKey();
+  const key = sharedKey ?? '';
+  useEffect(() => {
+    try {
+      const old = localStorage.getItem(LEGACY_KEY_STORAGE);
+      if (old) {
+        if (!getFounderKey()) setFounderKey(old);
+        localStorage.removeItem(LEGACY_KEY_STORAGE);
+      }
+    } catch { /* storage blocked: nothing to migrate */ }
+  }, []);
   const [busy, setBusy] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Which pending proposal has its modify/counter-propose textarea open, and
@@ -146,8 +159,8 @@ export default function ProposalsPanel() {
   const canDecide = !!key || !!accessEmail;
 
   const saveKey = (v: string) => {
-    setKey(v);
-    localStorage.setItem(KEY_STORAGE, v);
+    if (v.trim()) setFounderKey(v);
+    else clearFounderKey();
   };
 
   // 2026-08-09: tries the Cloudflare Access route first. No Authorization header
