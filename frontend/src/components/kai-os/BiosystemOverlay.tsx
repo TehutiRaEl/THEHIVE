@@ -158,7 +158,7 @@ export default function BiosystemOverlay({ active, onClose }: BiosystemOverlayPr
           </div>
 
           <div className="rounded-lg border border-cyan-glow/20 bg-void-900/60 p-3 text-xs text-slate-400 space-y-1">
-            <div className="text-cyan-glow/90 uppercase tracking-widest text-[10px]">Stack map (proprioception)</div>
+            <div className="text-cyan-glow uppercase tracking-widest text-[10px]">Stack map (proprioception)</div>
             <ul className="list-disc pl-4 space-y-0.5">
               <li><strong className="text-slate-200">Head</strong> — KAIEL / commune</li>
               <li><strong className="text-slate-200">Joints</strong> — PLC sense → route → constrain → remember</li>

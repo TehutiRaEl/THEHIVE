@@ -21,7 +21,7 @@ const ARCANE: React.FC = () => {
         </header>
 
         <section className="arcane-live">
-          <h2>🜂 Arcane Systems <span style={{ opacity: 0.6, fontSize: 13 }}>(live wiring status)</span></h2>
+          <h2>🜂 Arcane Systems <span style={{ opacity: 0.9, fontSize: 13 }}>(live wiring status)</span></h2>
           <div className="capability-list">
             <div className="capability-item">
               <h3>Generative Voice (Workers AI)</h3>

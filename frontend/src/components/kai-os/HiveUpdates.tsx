@@ -37,8 +37,8 @@ export default function HiveUpdates({ hive }: HiveUpdatesProps) {
           <h3 className="text-slate-100 font-body text-sm font-semibold">{u.title}</h3>
           {u.body && <p className="text-slate-400 text-sm leading-relaxed mt-1">{u.body}</p>}
           {u.needs && (
-            <p className="text-amber-300/80 text-xs leading-relaxed mt-2">
-              <span className="uppercase tracking-widest text-[10px] text-amber-400/70">Needs · </span>
+            <p className="text-amber-300 text-xs leading-relaxed mt-2">
+              <span className="uppercase tracking-widest text-[10px] text-amber-400">Needs · </span>
               {u.needs}
             </p>
           )}

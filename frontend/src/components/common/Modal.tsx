@@ -115,7 +115,7 @@ export const Modal = ({
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="text-white/40 hover:text-cyan-glow transition-colors"
+                className="text-slate-400 hover:text-cyan-glow transition-colors"
                 aria-label="Close modal"
               >
                 <svg

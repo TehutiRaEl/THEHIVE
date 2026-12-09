@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useMotionAllowed } from '../../theme/preference';
 
 interface KaiSigilProps {
   size?: number;
@@ -12,6 +13,7 @@ interface KaiSigilProps {
 // real, honest state (whether a command_text call is in flight), not audio
 // waveform analysis, since there's no voice/audio output in this system.
 export default function KaiSigil({ size = 160, speaking = false, online = true }: KaiSigilProps) {
+  const motion = useMotionAllowed(); // SMIL animation ignores CSS: honour Animations off / reduce-motion here
   const points = useMemo(() => {
     const n = 8;
     return Array.from({ length: n }, (_, i) => {
@@ -58,7 +60,7 @@ export default function KaiSigil({ size = 160, speaking = false, online = true }
         className={`absolute inset-0 ${speaking ? 'animate-pulse' : ''}`}
       >
         <circle cx="50" cy="50" r={speaking ? 15 : 12} fill={coreColor} opacity="0.9">
-          <animate attributeName="r" values={speaking ? '13;17;13' : '11;13;11'} dur={speaking ? '1.2s' : '4s'} repeatCount="indefinite" />
+          {motion && <animate attributeName="r" values={speaking ? '13;17;13' : '11;13;11'} dur={speaking ? '1.2s' : '4s'} repeatCount="indefinite" />}
         </circle>
         <circle cx="50" cy="50" r="12" fill="none" stroke={coreColor} strokeWidth="0.6" opacity="0.6" />
       </svg>

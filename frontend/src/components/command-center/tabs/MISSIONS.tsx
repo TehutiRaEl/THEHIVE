@@ -82,23 +82,23 @@ const MISSIONS: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return 'bg-green-500';
-      case 'active': return 'bg-blue-500';
-      case 'pending': return 'bg-orange-500';
-      case 'failed': return 'bg-red-500';
-      case 'proposed': return 'bg-purple-500';
-      case 'formalized': return 'bg-indigo-500';
-      default: return 'bg-gray-500';
+      case 'completed': return 'bg-green-700 text-[#ffffff]';
+      case 'active': return 'bg-blue-700 text-[#ffffff]';
+      case 'pending': return 'bg-orange-700 text-[#ffffff]';
+      case 'failed': return 'bg-red-700 text-[#ffffff]';
+      case 'proposed': return 'bg-purple-700 text-[#ffffff]';
+      case 'formalized': return 'bg-indigo-700 text-[#ffffff]';
+      default: return 'bg-gray-700 text-[#ffffff]';
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'critical': return 'bg-red-600';
-      case 'high': return 'bg-orange-500';
-      case 'medium': return 'bg-blue-500';
-      case 'low': return 'bg-green-500';
-      default: return 'bg-gray-500';
+      case 'critical': return 'bg-red-700 text-[#ffffff]';
+      case 'high': return 'bg-orange-700 text-[#ffffff]';
+      case 'medium': return 'bg-blue-700 text-[#ffffff]';
+      case 'low': return 'bg-green-700 text-[#ffffff]';
+      default: return 'bg-gray-700 text-[#ffffff]';
     }
   };
 

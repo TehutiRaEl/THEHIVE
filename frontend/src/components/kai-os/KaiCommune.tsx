@@ -143,7 +143,7 @@ export default function KaiCommune({ onSpeakingChange, request, onRequestHandled
             </div>
           </div>
         ))}
-        {loading && <div className="text-cyan-glow/70 text-center">▸▸▸ restoring…</div>}
+        {loading && <div className="text-cyan-glow text-center">▸▸▸ restoring…</div>}
         <div ref={messagesEndRef} />
       </div>
       <div className="p-2 border-t border-white/10">

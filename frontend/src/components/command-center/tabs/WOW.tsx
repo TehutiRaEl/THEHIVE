@@ -61,8 +61,8 @@ const WOW: React.FC = () => {
                 <div className="colony-card" key={c.id}>
                   <h3>{c.icon} {c.name}</h3>
                   <p className="colony-type">{c.role} · {c.language}</p>
-                  <p style={{ fontSize: 12, opacity: 0.8 }}>{c.description}</p>
-                  <p className="colony-status" style={{ opacity: 0.7 }}>
+                  <p style={{ fontSize: 12, opacity: 0.92 }}>{c.description}</p>
+                  <p className="colony-status" style={{ opacity: 0.9 }}>
                     Live health: not visible from the browser (checked by the colony-health workflow)
                   </p>
                   <p className="colony-agents">
@@ -82,20 +82,20 @@ const WOW: React.FC = () => {
               {reports.loading ? 'Reading…' : 'Reload'}
             </button>
           </h2>
-          <p style={{ fontSize: 12, opacity: 0.7 }}>
+          <p style={{ fontSize: 12, opacity: 0.9 }}>
             Live from <code>GET /v11/colony/reports</code>{reports.at ? ` · read ${reports.at.toLocaleTimeString()}` : ''}. Display only.
           </p>
           {reports.loading && reports.rows === null ? (
-            <p style={{ opacity: 0.7 }}>Reading…</p>
+            <p style={{ opacity: 0.9 }}>Reading…</p>
           ) : reports.rows === null ? (
-            <p style={{ opacity: 0.8 }}>No data: the Hive did not answer for colony reports. Nothing is shown in its place.</p>
+            <p style={{ opacity: 0.92 }}>No data: the Hive did not answer for colony reports. Nothing is shown in its place.</p>
           ) : reports.rows.length === 0 ? (
-            <p style={{ opacity: 0.8 }}>No colony has reported to the Queen yet.</p>
+            <p style={{ opacity: 0.92 }}>No colony has reported to the Queen yet.</p>
           ) : (
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {reports.rows.map((r) => (
                 <li key={r.id} style={{ padding: '8px 0', borderBottom: '1px solid rgb(var(--c-white) / 0.1)' }}>
-                  <div style={{ fontSize: 12, opacity: 0.7 }}>{r.ts} · {r.colony}{r.kind ? ` · ${r.kind}` : ''}</div>
+                  <div style={{ fontSize: 12, opacity: 0.9 }}>{r.ts} · {r.colony}{r.kind ? ` · ${r.kind}` : ''}</div>
                   {r.body ? <div style={{ fontSize: 13 }}>{String(r.body).slice(0, 300)}</div> : null}
                 </li>
               ))}

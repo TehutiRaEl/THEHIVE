@@ -59,8 +59,8 @@
   --c-slate-200: 226 232 240;
   --c-slate-300: 203 213 225;
   --c-slate-400: 148 163 184;
-  --c-slate-500: 100 116 139;
-  --c-slate-600: 71 85 105;
+  --c-slate-500: 138 152 174;
+  --c-slate-600: 122 136 158;
   --c-slate-700: 51 65 85;
   --c-slate-800: 30 41 59;
   --c-slate-900: 15 23 42;
@@ -79,13 +79,15 @@
   --border-color: rgba(107, 114, 128, 0.3);
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8a98ae;
   --legacy-accent: #22d3ee;
   --legacy-gold: #ffd166;
   --legacy-ok: #34d399;
   --legacy-bad: #f87171;
   --legacy-warn: #ffbb33;
   --overlay-scrim: rgba(5, 6, 15, 0.75);
+  /* keyboard focus ring: 3:1 or better against every surface in this theme */
+  --focus-ring: #67e8f9;
   /* crown + halo of the Queen circle */
   --queen-crown: #e8c15a;
   --queen-crown-deep: #b8892c;
@@ -104,23 +106,23 @@
 
   --c-white: 15 23 42;
 
-  --c-cyan-glow: 14 116 144;
-  --c-cyan-neon: 8 145 178;
+  --c-cyan-glow: 8 102 128;
+  --c-cyan-neon: 10 110 136;
   --c-cyan-100: 22 78 99;
   --c-cyan-300: 14 116 144;
   --c-gold: 146 90 4;
-  --c-gold-neon: 180 110 5;
+  --c-gold-neon: 150 88 3;
   --c-violet-neon: 109 40 217;
-  --c-violet-bright: 124 58 237;
+  --c-violet-bright: 105 45 210;
   --c-electric-blue: 37 99 235;
   --c-electric-green: 4 120 87;
 
-  --c-ok-300: 4 120 87;
-  --c-ok-400: 5 150 105;
+  --c-ok-300: 4 105 75;
+  --c-ok-400: 4 110 80;
   --c-warn-300: 146 64 14;
-  --c-warn-400: 180 83 9;
+  --c-warn-400: 150 70 8;
   --c-bad-300: 185 28 28;
-  --c-bad-400: 220 38 38;
+  --c-bad-400: 185 28 28;
   --c-purple-200: 91 33 182;
   --c-purple-300: 109 40 217;
   --c-purple-400: 124 58 237;
@@ -133,8 +135,8 @@
   --c-slate-200: 30 41 59;
   --c-slate-300: 51 65 85;
   --c-slate-400: 71 85 105;
-  --c-slate-500: 100 116 139;
-  --c-slate-600: 100 116 139;
+  --c-slate-500: 80 94 116;
+  --c-slate-600: 88 102 124;
   --c-slate-700: 148 163 184;
   --c-slate-800: 203 213 225;
   --c-slate-900: 226 232 240;
@@ -152,12 +154,13 @@
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #475569;
-  --legacy-accent: #0e7490;
+  --legacy-accent: #0a6680;
   --legacy-gold: #92400e;
   --legacy-ok: #047857;
   --legacy-bad: #b91c1c;
   --legacy-warn: #b45309;
   --overlay-scrim: rgba(226, 232, 241, 0.82);
+  --focus-ring: #0a6680;
   --queen-crown: #b8892c;
   --queen-crown-deep: #8a6118;
   --queen-halo: rgba(184, 137, 44, 0.5);
@@ -176,4 +179,12 @@
 /* Neon text glows are a dark-theme effect; on a light surface they just smudge. */
 :root[data-theme='light'] [style*='text-shadow'] {
   text-shadow: none !important;
+}
+
+/* Keyboard focus is always visible, in both themes. Two older global rules set a purple ring that is
+   2.4:1 on the dark surfaces, and Tailwind's focus:outline-none turned it off on inputs; this is the
+   one rule that wins over both. */
+:root :focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 2px;
 }

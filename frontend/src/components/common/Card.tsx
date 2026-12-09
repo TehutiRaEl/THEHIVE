@@ -101,7 +101,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   <div className={`flex justify-between items-start ${className}`}>
     <div className="flex-1">
       {title && <h3 className="font-display text-lg font-semibold text-cyan-glow">{title}</h3>}
-      {subtitle && <p className="font-body text-sm text-white/50 mt-1">{subtitle}</p>}
+      {subtitle && <p className="font-body text-sm text-slate-400 mt-1">{subtitle}</p>}
     </div>
     {actions && <div className="ml-4">{actions}</div>}
   </div>

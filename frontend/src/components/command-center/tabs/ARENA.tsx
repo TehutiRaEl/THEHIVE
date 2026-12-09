@@ -75,7 +75,7 @@ const ARENA: React.FC = () => {
         <section className="arena-challenges">
           <h2>Live Challenges — the arguments the hive is fighting over</h2>
           {hive.challenges.length === 0 ? (
-            <p style={{ opacity: 0.6 }}>
+            <p style={{ opacity: 0.9 }}>
               {hive.loading ? 'loading…' : 'no challenges yet — the heartbeat spawns one every 30 min'}
             </p>
           ) : (
@@ -98,7 +98,7 @@ const ARENA: React.FC = () => {
                       {c.status}{c.winner ? ` · ${c.winner} prevailed` : ''}
                     </span>
                   </div>
-                  <div style={{ fontSize: 13, opacity: 0.85, fontStyle: 'italic' }}>“{c.proposition}”</div>
+                  <div style={{ fontSize: 13, opacity: 0.9, fontStyle: 'italic' }}>“{c.proposition}”</div>
                 </li>
               ))}
             </ul>

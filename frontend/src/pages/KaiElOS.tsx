@@ -128,7 +128,7 @@ export default function KaiElOS() {
   if (activeSection && FULL_TABS[activeSection]) {
     const ActiveTab = FULL_TABS[activeSection];
     return (
-      <div className="relative min-h-screen bg-void-black">
+      <div className="relative min-h-screen bg-void-black pt-14 pb-20">
         <button
           onClick={() => setActiveSection(null)}
           className="fixed top-3 left-3 z-40 px-3 py-1.5 rounded-lg bg-void-900/90 border border-cyan-glow/30 text-cyan-glow text-xs font-body hover:bg-void-800"
