@@ -1077,4 +1077,19 @@ Rule (FE-013): a greyed "not connected yet" control is removed, not left as a pl
 | **Training** circle (still shown greyed) | Centre graph | Wire it to a live count (`GET /v11/kai/brain` or the Nanuet brain's training counts) in the circle-wiring batch, or remove it there if no live route can feed it. | Circle-wiring batch |
 | **Treasury** circle (kept, gated) | Centre graph | Stays as a gated circle per FE-002; shows no balance until Q-004 / Q-041 decide the treasury. | F8, gated |
 | Settings: language, notifications, sound effects, max results, auto-save | Settings tab | Language needs translations to exist; desktop notifications need something that sends them; sound effects need sounds; max results needs a list that reads it; auto-save needs something that is not already applied instantly. Each returns only together with the thing it controls. | Future batches, as each feature appears |
+| **NO MAN'S SKY tab** (`frontend/src/parked/NO_MANS_SKY.tsx`, with `PhaserScene.tsx`) | Legacy tab | **PARKED 2026-11-22 by founder decision FE-014** (kept, out of the build, not shipped). It is a Phaser space scene with 12 flight buttons that were greyed placeholders. Returns when the founder names a real purpose for it, its controls are wired to that purpose, and the files move back with a menu entry in the same change. | Parked; no owner needed until the founder names a purpose |
+
+Reached since 2026-11-21 (batch 5, no longer left behind): **Colonies** (the old WOW tab, rebuilt on the real federation roster and `GET /v11/colony/reports`), **4D Tesseract** (a real rendering; its crash, a `useFrame` outside the Canvas, was fixed), **Arcane Wiring** (live binding status only), **The Hive Dreaming** (the DREAM tab), and the **Swarms** menu item (opens the Hive tab). Their false claims were removed.
+
+### A10b — Centre-graph circles that still show "no data", and what would make each real (2026-11-22)
+
+Rule (F3 / FE-010): a circle shows a number only if a live route really counts that thing. Wired so far: Tasks, Agents, Ventures, Memories, Training, Core · Town Hall, Files, Dream Logs. The rest have **no real thing to count**, so no Worker route was invented for them. Each is QUEUED under SR-001 with what must exist first:
+
+| Circle | Opens | Why it says "no data" | What would make it real |
+|---|---|---|---|
+| **Skills** | the Active Skills panel | The skills live as files in `.claude/skills/`; the Worker cannot read them (only `docs/` is served). | A generated, committed index of skills (like the ventures mirror) plus a small route to count it; costs one workflow run per change. Founder call: worth the automation? |
+| **APIs** | the API tab | `/v11/routes` is a hand-written list, not measured, and the API tab lists 14 of the real routes. | A test that fails when `/routes` drifts from the `p === '...'` routes in `worker/src/index.js`, then the circle can show that length. |
+| **Workflows** | the playbooks list | The playbooks are repo files an AI follows in a coding session, not something the Worker runs. | Only meaningful if workflows become runnable by the Hive (a Queen stage); until then "no data" is the truth. |
+| **Swarms** | the Hive tab | The Worker has agents, not swarms. | A founder definition of what a swarm is, then a route. |
+| **Projects** | the World tab | The World tab is a world overview, not a project list; `docs/FULL_PLAN` projects are roadmap cards. | Decide whether Projects means roadmap projects (count exists in `/v11/roadmap/development` snapshot) and re-point the circle, or rename it. Founder call. |
 

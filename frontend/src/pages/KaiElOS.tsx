@@ -15,6 +15,8 @@ import ConnectedModels from '../components/kai-os/ConnectedModels';
 import DreamLogs from '../components/kai-os/DreamLogs';
 import HiveUpdates from '../components/kai-os/HiveUpdates';
 import VenturesPanel from '../components/kai-os/VenturesPanel';
+import KaiBrainPanel from '../components/kai-os/KaiBrainPanel';
+import TownHallPanel from '../components/kai-os/TownHallPanel';
 import QueenPanel from '../components/kai-os/QueenPanel';
 import ProposalsPanel from '../components/kai-os/ProposalsPanel';
 import BodyLineagePanel from '../components/kai-os/BodyLineagePanel';
@@ -44,16 +46,15 @@ const API = lazy(() => import('../components/command-center/tabs/API'));
 const FOUR_D = lazy(() => import('../components/command-center/tabs/4D'));
 const ARENA = lazy(() => import('../components/command-center/tabs/ARENA'));
 const WOW = lazy(() => import('../components/command-center/tabs/WOW'));
-const NO_MANS_SKY = lazy(() => import('../components/command-center/tabs/NO_MANS_SKY'));
 const SETTINGS = lazy(() => import('../components/command-center/tabs/SETTINGS'));
 
 const FULL_TABS: Record<string, ComponentType> = {
   hive: HIVE, dream: DREAM, arcane: ARCANE, world: WORLD, soul: SOUL,
   govern: GOVERN, missions: MISSIONS, api: API, '4d': FOUR_D, arena: ARENA,
-  wow: WOW, 'no-mans-sky': NO_MANS_SKY, settings: SETTINGS,
+  wow: WOW, settings: SETTINGS,
 };
 
-type PanelId = 'queen' | 'ventures' | 'updates' | 'proposals' | 'body' | 'legal' | 'venture' | 'constitution' | 'dream-logs' | 'workflows-panel' | 'sources' | 'skills' | 'ml-status' | 'roadmap' | 'grok-bridge';
+type PanelId = 'kai-brain' | 'townhall' | 'queen' | 'ventures' | 'updates' | 'proposals' | 'body' | 'legal' | 'venture' | 'constitution' | 'dream-logs' | 'workflows-panel' | 'sources' | 'skills' | 'ml-status' | 'roadmap' | 'grok-bridge';
 
 function TabLoadFallback() {
   return (
@@ -113,6 +114,11 @@ export default function KaiElOS() {
   const handleSelect = useCallback((id: string) => {
     setNavOpen(false);
     if (id === 'commune') { openCommune(); return; }
+    // The menu's Swarms item opens the Hive tab, the same place the Swarms circle opens.
+    if (id === 'swarms') { setActiveSection('hive'); return; }
+    // 'dreaming' opens the DREAM tab (open propositions, the Hall of Fallen Ideas, the development
+    // roadmap); the 'dream' id belongs to the Dream Logs panel below.
+    if (id === 'dreaming') { setActiveSection('dream'); return; }
     // LeftNav uses 'dream'; panel key is 'dream-logs'
     if (id === 'dream') { setActiveSection('dream-logs'); return; }
     setActiveSection(id);
@@ -138,6 +144,8 @@ export default function KaiElOS() {
   const panels: Partial<Record<PanelId, { title: string; body: React.ReactNode }>> = {
     updates: { title: 'Hive Updates', body: <HiveUpdates hive={hive} /> },
     ventures: { title: 'Ventures', body: <VenturesPanel hive={hive} /> },
+    'kai-brain': { title: "Kai El's brain · Memories & Training", body: <KaiBrainPanel /> },
+    townhall: { title: 'Town Hall', body: <TownHallPanel /> },
     queen: { title: 'The Queen · Nanuet', body: <QueenPanel /> },
     proposals: { title: 'Proposals — the hive suggests, you decide', body: <ProposalsPanel /> },
     body: { title: 'Body & Lineage · proprioception', body: <BodyLineagePanel /> },
