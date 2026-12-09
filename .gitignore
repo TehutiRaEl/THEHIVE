@@ -60,3 +60,6 @@ node_modules/
 # repo content. Each agent commits/pushes its own real output on its own
 # branch when it's actually done; this is just its scratch checkout.
 .claude/worktrees/
+
+# front-end browser-check build (npm run e2e)
+frontend/dist-e2e/

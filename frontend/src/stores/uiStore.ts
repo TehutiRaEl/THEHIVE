@@ -15,8 +15,8 @@ interface UIState {
   isSidebarCollapsed: boolean
   isSearchOpen: boolean
   searchQuery: string
-  searchResults: any[]
-  contextMenu: { isOpen: boolean; x: number; y: number; items: any[] } | null
+  searchResults: unknown[]
+  contextMenu: { isOpen: boolean; x: number; y: number; items: unknown[] } | null
   activeTooltip: string | null
 }
 
@@ -39,8 +39,8 @@ interface UIActions {
   openSearch: () => void
   closeSearch: () => void
   setSearchQuery: (query: string) => void
-  setSearchResults: (results: any[]) => void
-  openContextMenu: (x: number, y: number, items: any[]) => void
+  setSearchResults: (results: unknown[]) => void
+  openContextMenu: (x: number, y: number, items: unknown[]) => void
   closeContextMenu: () => void
   showTooltip: (id: string) => void
   hideTooltip: () => void

@@ -7,7 +7,14 @@ module.exports = {
     'plugin:react-hooks/recommended',
     'plugin:jsx-a11y/recommended',
   ],
-  ignorePatterns: ['dist', '.eslintrc.cjs', 'vite.config.ts'],
+  // Lint what ships. These folders are PARKED (FE-006/FE-014) and excluded from tsconfig.build.json
+  // too. The three orphan components are mounted by BATCH-FE WP-6: delete their lines from here in
+  // the same pull request that mounts them, so they are linted from the day they ship.
+  ignorePatterns: [
+    'dist', '.eslintrc.cjs', 'vite.config.ts',
+    'src/worlds', 'src/voxel', 'src/xp', 'src/avatars', 'src/conversation', 'src/parked',
+    'src/components/MemoryGraphEnhanced.tsx', 'src/components/ConstitutionVisualizer.tsx', 'src/components/MissionTimeline.tsx',
+  ],
   parser: '@typescript-eslint/parser',
   plugins: ['react-refresh'],
   rules: {

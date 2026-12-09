@@ -11,7 +11,7 @@ const listeners = new Set<() => void>();
 
 async function measure() {
   const start = performance.now();
-  const res = await fetch(`${(import.meta as any).env.VITE_API_BASE_URL || ''}/v11/health`, {
+  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/v11/health`, {
     signal: AbortSignal.timeout(6000),
   }).catch(() => null);
   value = res && res.ok ? Math.round(performance.now() - start) : null;

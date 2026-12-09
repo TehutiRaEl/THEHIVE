@@ -35,8 +35,9 @@ export default function Observatory({ active, onClose, hive, speaking, onSelect 
       aria-label="The Observatory"
       tabIndex={-1}
       className="fixed inset-0 z-50 bg-void-black animate-fadeIn"
-      onClick={onClose}
     >
+      {/* click anywhere on the backdrop to exit; Esc (window listener above) and the Close button do it for the keyboard */}
+      <div className="absolute inset-0" role="presentation" onClick={onClose} />
       <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-3 text-slate-500 text-xs tracking-widest uppercase">
         <span>The Observatory — press Esc or click to exit</span>
         <button
@@ -51,8 +52,8 @@ export default function Observatory({ active, onClose, hive, speaking, onSelect 
           Close
         </button>
       </div>
-      <div className="w-full h-full p-16" onClick={(e) => e.stopPropagation()}>
-        <CenterGraph hive={hive} speaking={speaking} onSelect={(id) => { onSelect(id); onClose(); }} />
+      <div className="relative w-full h-full p-16 pointer-events-none">
+        <div className="w-full h-full pointer-events-auto"><CenterGraph hive={hive} speaking={speaking} onSelect={(id) => { onSelect(id); onClose(); }} /></div>
       </div>
     </div>
   );

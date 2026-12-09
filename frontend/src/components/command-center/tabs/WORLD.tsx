@@ -74,8 +74,8 @@ const WORLD: React.FC = () => {
         </section>
 
         {showColonyPanel && (
-          <div className="modal-overlay" onClick={() => setShowColonyPanel(false)}>
-            <div className="modal-content" onClick={e => e.stopPropagation()}>
+          <div className="modal-overlay" role="presentation" onClick={() => setShowColonyPanel(false)}>
+            <div className="modal-content" role="presentation" onClick={e => e.stopPropagation()}>
               <button className="modal-close" onClick={() => setShowColonyPanel(false)}>
                 &times;
               </button>
