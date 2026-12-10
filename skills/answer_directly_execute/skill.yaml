@@ -1,0 +1,20 @@
+name: answer_directly_execute
+title: Answer Directly and Execute
+description: Answer the user's question straight and act on it instead of answering with a question, and judge the work by real world value.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/MEMORY.md
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No answer to a user question is a question back in audit-worthy runs within 30 days, and every question arising in the window is answered directly with the action taken or the one specific fact still blocking it.
+    window_days: 30
+  rationale: Mac corrected Muse on 2026-11-18 at about 19:51 PST for answering his question with a question back instead of executing, with the standing rule to optimize for real world value not conversation. No existing skill covers answering directly and executing. Check_hive_record_first covers only asking founder questions that are still open. The new skill makes the direct answer and the immediate action the default, with subagent orchestration, narration while running, and a simple printable delivery when the user is unsure what was provided.
+  needs_review: false
+  review_after: 2026-12-19T17:05:11.527170+00:00
+  reviewed_at: 2026-11-19T17:05:11.527170+00:00
+  run_id: sirun_880c4cde8a8e4921ba01239a85e663e0

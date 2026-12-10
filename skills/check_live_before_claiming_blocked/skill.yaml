@@ -1,0 +1,28 @@
+name: check_live_before_claiming_blocked
+title: Check Live Before Claiming Blocked
+description: Check a live route before you state that a task is blocked or impossible, and name what you tried when a block stands.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-97af1527-364d-4513-99e5-837f94b250f9
+  - assistant-msg-c705acff-9d8c-486c-8027-7e11e3cef851
+  - user-f239ff7a
+  - user-eb200bf1
+  - assistant-msg-c4f778fa-0907-59e6-a0b3-cc9d0fcd36eb
+  - assistant-msg-027fdb3d-a9ef-e2b3-ccfd-17342e86b094
+  - assistant-msg-5d6da429
+  - assistant-msg-58dcda82
+  - assistant-msg-8af063fb
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No capability block is stated as fact in audit-worthy runs within 30 days without a live check first, and every block claim that remains names the live routes tried and what each returned.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-11-27 the assistant twice stated a capability block as fact after only one route failed: at 03:56:49Z that caption download was blocked and 0 real transcripts exist (assistant-msg-97af1527-364d-4513-99e5-837f94b250f9), and at 04:01:09Z that all videos were holding at zero real transcripts (assistant-msg-c705acff-9d8c-486c-8027-7e11e3cef851). Mac pushed back asking what was limiting the work and why that route was not tried first (user-f239ff7a, user-eb200bf1). A live browser check then proved the block wrong: the YouTube Show transcript panel worked for video 1 with about 775 segments (assistant-msg-c4f778fa-0907-59e6-a0b3-cc9d0fcd36eb), the first real transcript banked 768 segments and 12,492 words (assistant-msg-027fdb3d-a9ef-e2b3-ccfd-17342e86b094), and by 15:55:31Z 35 full transcripts were banked (assistant-msg-8af063fb). The same hedging recurred on Linux: no way to confirm (assistant-msg-5d6da429), then a shell check showed Ubuntu 24.04 (assistant-msg-58dcda82). The alignment synthesis already names hedging instead of checking first as a live friction. No existing managed skill covers this exact sequence: answer_directly_execute prefers a live check and widening at a wall in general terms, verify_free_tier_and_signin_live covers provider plans and sign-in paths only, and verify_live_after_deploy covers deploy claims only. This skill makes the missing rule explicit: try the disproving live route first, keep a block narrow to the failed route, and name what was tried. Closure was not re-proposed because close_started_work is managed and in its window until 2026-12-22 and the muse-harness skill was built in-window on 2026-11-27. The deterministic repeated handoff suppression candidates were rejected as system objective cadence outside managed documents, and the 120 terminal tool failures carry no per-failure error text attributing an instruction. Learned managed skills number 8, below the 10 skill consolidation trigger.'
+  review_after: 2026-12-27T18:30:27.468095+00:00
+  reviewed_at: 2026-11-27T18:30:27.468095+00:00
+  run_id: sirun_03dd9c1d22594f2db33233cd94390962
