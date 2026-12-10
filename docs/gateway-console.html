@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sovereign Hive — Command Center</title>
+<!-- GATEWAY REWIRE (F5, 2026-12-10): this page no longer calls providers
+     directly and never holds a provider key. Chat goes to the Hive Worker
+     (POST /v11/gateway/chat) with the founder key (this tab only); the
+     Worker rotates over verified-free providers and returns a per-call
+     receipt. Provider keys live only in the Cloudflare Secrets Store.
+     Wording: "tiered fallback within limits", never "unlimited". -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -570,41 +576,22 @@
     </div>
 
     <div class="panel-section">
-      <div class="panel-label">Endpoint <span id="keyBadge" class="badge">—</span></div>
-      <div class="endpoint-preview" id="endpointPreview">Select a gateway to see its request shape.</div>
+      <div class="panel-label">Gateway route <span id="keyBadge" class="badge">—</span></div>
+      <div class="endpoint-preview" id="endpointPreview">Contacting the Hive gateway…</div>
       <div class="gateway-note" id="gatewayNote"></div>
     </div>
 
-    <div class="panel-section" id="customUrlSection" style="display:none;">
-      <div class="panel-label">Base URL (editable)</div>
-      <div class="field">
-        <input type="text" id="customBaseUrl" placeholder="https://your-endpoint.example.com/v1" />
-      </div>
-    </div>
-
     <div class="panel-section">
-      <div class="panel-label">Model ID</div>
-      <div class="field">
-        <input type="text" id="modelIdInput" placeholder="model identifier" />
-      </div>
-    </div>
-
-    <div class="panel-section">
-      <div class="panel-label">API Key <span class="badge" style="font-size:10px;">stored in this browser only</span></div>
+      <div class="panel-label">Founder Key <span class="badge" style="font-size:10px;">this tab only — never stored</span></div>
       <div class="field key-input-wrap">
-        <input type="password" id="apiKeyInput" placeholder="Paste API key (if required)" />
-        <button class="key-toggle" id="toggleKeyVisibility">SHOW</button>
+        <input type="password" id="founderKeyInput" placeholder="Paste founder key for this tab" />
+        <button class="key-toggle" id="toggleFounderKeyVisibility">SHOW</button>
       </div>
       <div class="btn-row">
-        <button class="btn" id="saveKeyBtn">Save</button>
-        <button class="btn btn-ghost" id="clearKeyBtn">Clear</button>
+        <button class="btn" id="setFounderKeyBtn">Set for this tab</button>
+        <button class="btn btn-ghost" id="clearFounderKeyBtn">Clear</button>
       </div>
-    </div>
-
-    <div class="panel-section">
-      <div class="panel-label">Asia-Pacific quick templates</div>
-      <div class="template-grid" id="asiaTemplateGrid"></div>
-      <div class="gateway-note">These fill in the provider's typical endpoint shape. You'll still need to paste your own account key above — none of these are key‑free.</div>
+      <div class="gateway-note" id="founderKeyNote">The founder key unlocks the gateway chat route. It lives in this tab's session only and is forgotten when the tab closes — it is never written to localStorage, and no provider key ever reaches this page.</div>
     </div>
 
     <div class="panel-section">
@@ -654,85 +641,21 @@
      Edit this object to add, remove, or reconfigure gateways.
      Every entry follows the same shape so new ones drop in cleanly.
   ====================================================== */
-  const GATEWAYS = {
-    custom: {
-      label: "Custom Endpoint",
-      group: "Custom",
-      baseUrl: "",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "",
-      editableUrl: true,
-      notes: "Point this at any OpenAI-compatible endpoint you control — your own proxy, a colleague's server, etc."
-    },
-    ollama_local: {
-      label: "Local Ollama (self-hosted)",
-      group: "Self-hosted / free",
-      baseUrl: "http://localhost:11434/v1",
-      needsKey: false,
-      defaultModel: "llama3",
-      editableUrl: true,
-      notes: "Runs on your own machine — there's no account because you ARE the provider. Genuinely free, genuinely keyless."
-    },
-    openrouter: {
-      label: "OpenRouter",
-      group: "Global providers",
-      baseUrl: "https://openrouter.ai/api/v1",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "meta-llama/llama-3.1-8b-instruct:free",
-      editableUrl: false,
-      notes: "Free account required. Several community models are no-cost, but the endpoint still checks for a valid key."
-    },
-    huggingface: {
-      label: "Hugging Face Inference API",
-      group: "Global providers",
-      baseUrl: "https://api-inference.huggingface.co/v1",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "meta-llama/Meta-Llama-3-8B-Instruct",
-      editableUrl: false,
-      notes: "Free tier available with a Hugging Face access token."
-    },
-    modelscope: {
-      label: "Alibaba ModelScope",
-      group: "Asia-Pacific",
-      baseUrl: "https://api-inference.modelscope.cn/v1",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "Qwen/Qwen2.5-7B-Instruct",
-      editableUrl: false,
-      notes: "Requires a ModelScope SDK token from a registered (free-to-create) account."
-    },
-    qianfan: {
-      label: "Baidu Qianfan",
-      group: "Asia-Pacific",
-      baseUrl: "https://qianfan.baidubce.com/v2",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "ernie-4.0-8k",
-      editableUrl: false,
-      notes: "Requires an API key from a registered Baidu Cloud account."
-    },
-    tencent_hai: {
-      label: "Tencent Cloud HAI",
-      group: "Asia-Pacific",
-      baseUrl: "https://api.hunyuan.cloud.tencent.com/v1",
-      needsKey: true,
-      keyHeader: "Authorization",
-      keyPrefix: "Bearer ",
-      defaultModel: "hunyuan-lite",
-      editableUrl: false,
-      notes: "Requires a Tencent Cloud API key tied to your account."
-    }
+  /* =====================================================
+     GATEWAY PROVIDERS — driven by the Worker, not by this page.
+     (Rewired 2026-12-10, F5.) The browser no longer holds provider
+     endpoints or keys: the Worker (GET /v11/gateway/health) reports
+     which free providers are bound, which are excluded and why, and
+     today's usage against each daily cap. This object is only the
+     display copy, refreshed from health on every load; the Worker
+     decides the rotation, never this page.
+  ====================================================== */
+  // Fallback display while health loads: the one provider known live.
+  let GATEWAYS = {
+    'workers-ai': { label: 'Cloudflare Workers AI', free: true, bound: true, excluded: null, cap: 1000, usageToday: 0, note: '' },
   };
-
-  const ASIA_IDS = Object.keys(GATEWAYS).filter(id => GATEWAYS[id].group === "Asia-Pacific");
+  let GATEWAY_HEALTH = null; // last GET /v11/gateway/health payload
+  let GATEWAY_HEALTH_ERROR = null;
 
   /* =====================================================
      TOOL REGISTRY (Step 2)
@@ -908,22 +831,41 @@
   /* =====================================================
      STATE + PERSISTENCE
   ====================================================== */
-  const STORAGE_KEY = "sovereignHive.gatewayState.v1";
+  /* =====================================================
+     STATE + PERSISTENCE
+     (Rewired 2026-12-10, F5.) Only non-sensitive UI state is kept:
+     which provider is selected. Provider keys were stored here under
+     the old page — first load wipes any key the old page left behind,
+     so no provider key survives the rewire in this browser.
+     The founder key is session-only (sessionStorage), never written here.
+  ====================================================== */
+  const STORAGE_KEY = "sovereignHive.gatewayState.v2";
+  const FOUNDER_KEY_SESSION_KEY = "sovereignHive.founderKey.session";
+
+  // One-time purge of the old page's stored provider keys (v1 state).
+  try{ localStorage.removeItem("sovereignHive.gatewayState.v1"); }catch(e){}
 
   function loadState(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(raw) return JSON.parse(raw);
+      if(raw){ const saved = JSON.parse(raw); return { selected: saved.selected || "workers-ai" }; }
     }catch(e){}
-    return { selected: "custom", customBaseUrl: "", keys: {}, models: {} };
+    return { selected: "workers-ai" };
   }
   function saveState(){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ selected: state.selected })); }catch(e){}
   }
 
   let state = loadState();
   let connectedGatewayId = null;
   let messages = []; // {role: 'user'|'ai'|'system'|'error', content}
+
+  function getFounderKey(){
+    try{ return sessionStorage.getItem(FOUNDER_KEY_SESSION_KEY) || ""; }catch(e){ return ""; }
+  }
+  function setFounderKey(v){
+    try{ if(v) sessionStorage.setItem(FOUNDER_KEY_SESSION_KEY, v); else sessionStorage.removeItem(FOUNDER_KEY_SESSION_KEY); }catch(e){}
+  }
 
   /* =====================================================
      DOM REFS
@@ -932,14 +874,11 @@
   const endpointPreview = document.getElementById('endpointPreview');
   const gatewayNote     = document.getElementById('gatewayNote');
   const keyBadge        = document.getElementById('keyBadge');
-  const customUrlSection= document.getElementById('customUrlSection');
-  const customBaseUrlEl = document.getElementById('customBaseUrl');
-  const modelIdInput    = document.getElementById('modelIdInput');
-  const apiKeyInput     = document.getElementById('apiKeyInput');
-  const toggleKeyBtn    = document.getElementById('toggleKeyVisibility');
-  const saveKeyBtn      = document.getElementById('saveKeyBtn');
-  const clearKeyBtn     = document.getElementById('clearKeyBtn');
-  const asiaTemplateGrid= document.getElementById('asiaTemplateGrid');
+  const founderKeyInput = document.getElementById('founderKeyInput');
+  const founderKeyNote  = document.getElementById('founderKeyNote');
+  const toggleFounderKeyBtn = document.getElementById('toggleFounderKeyVisibility');
+  const setFounderKeyBtn = document.getElementById('setFounderKeyBtn');
+  const clearFounderKeyBtn = document.getElementById('clearFounderKeyBtn');
   const connectBtn      = document.getElementById('connectBtn');
   const testBtn         = document.getElementById('testBtn');
   const connStatusDot   = document.getElementById('connStatusDot');
@@ -993,48 +932,86 @@
 
   function activeGatewayId(){ return gatewaySelect.value; }
 
-  function getEffectiveBaseUrl(gw, id){
-    if(gw.editableUrl && id === 'custom') return state.customBaseUrl || gw.baseUrl;
-    if(gw.editableUrl && id === 'ollama_local') return customBaseUrlEl_value_for(id) || gw.baseUrl;
-    return gw.baseUrl;
-  }
-  function customBaseUrlEl_value_for(id){
-    // only relevant while that gateway is selected and the field is visible
-    if(activeGatewayId() === id) return customBaseUrlEl.value.trim();
-    return state["url_" + id] || "";
+  // One gateway call. The Worker decides the rotation; the page only asks.
+  // `prefer` names the provider to try first (the dropdown choice) — the
+  // Worker still falls over to the next live free provider if it fails.
+  // Throws on any non-2xx, with the Worker's honest detail attached.
+  async function gatewayChat({ system, prompt, maxTokens, prefer }) {
+    const founderKey = getFounderKey();
+    if(!founderKey) throw new Error("No founder key set for this tab — paste it in the left panel first.");
+    const requestId = (crypto.randomUUID ? crypto.randomUUID() : ("req-" + Date.now() + "-" + Math.random().toString(36).slice(2)));
+    const res = await fetch("/v11/gateway/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + founderKey },
+      body: JSON.stringify({ system: system || "", prompt, maxTokens: maxTokens || 400, prefer: prefer || null, requestId })
+    });
+    const raw = await res.text();
+    let data = null;
+    try{ data = JSON.parse(raw); }catch(e){}
+    if(!res.ok){
+      const detail = (data && (data.detail || data.error)) || raw.slice(0, 300);
+      const err = new Error("Gateway HTTP " + res.status + ": " + detail);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
   }
 
-  // Priority order for the orchestrator's LLM fallback: the user's connected
-  // (or currently selected) gateway first, then everything else in registry order.
-  function buildGatewayFallbackOrder(){
+  // Health is the roster now: bound flags, excluded reasons, caps, usage.
+  async function refreshGatewayHealth(){
+    try{
+      const res = await fetch("/v11/gateway/health", { method: "GET" });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      GATEWAY_HEALTH = await res.json();
+      GATEWAY_HEALTH_ERROR = null;
+    }catch(err){
+      GATEWAY_HEALTH = null;
+      GATEWAY_HEALTH_ERROR = err.message;
+    }
+    applyGatewayHealth();
+  }
+
+  function applyGatewayHealth(){
+    if(!GATEWAY_HEALTH){
+      gatewayNote.textContent = "Gateway health unreachable" + (GATEWAY_HEALTH_ERROR ? " (" + GATEWAY_HEALTH_ERROR + ")" : "") + " — the chat route may still answer, but provider status is unknown.";
+      return;
+    }
+    const next = {};
+    (GATEWAY_HEALTH.roster || []).forEach(r => {
+      next[r.id] = {
+        label: r.label, free: !!r.free, bound: !!r.bound,
+        excluded: r.excluded || null, cap: (r.cap === undefined ? null : r.cap),
+        usageToday: (r.usage && r.usage.calls_today) || 0,
+        note: r.excluded || (r.bound ? "" : "Key not configured — the founder configures it in the Cloudflare Secrets Store."),
+      };
+    });
+    if(Object.keys(next).length) GATEWAYS = next;
     const ids = Object.keys(GATEWAYS);
-    const primary = connectedGatewayId || activeGatewayId();
-    const rest = ids.filter(id => id !== primary);
-    return primary ? [primary, ...rest] : ids;
+    if(!GATEWAYS[state.selected]){
+      state.selected = (GATEWAY_HEALTH.active_provider && GATEWAYS[GATEWAY_HEALTH.active_provider])
+        ? GATEWAY_HEALTH.active_provider
+        : (ids[0] || "workers-ai");
+      saveState();
+    }
+    buildDropdown();
+    renderGatewayPanel();
   }
 
   /* =====================================================
      RENDER: GATEWAY DROPDOWN
   ====================================================== */
   function buildDropdown(){
-    const groups = {};
-    Object.entries(GATEWAYS).forEach(([id, gw]) => {
-      groups[gw.group] = groups[gw.group] || [];
-      groups[gw.group].push(id);
-    });
     gatewaySelect.innerHTML = "";
-    Object.entries(groups).forEach(([groupName, ids]) => {
-      const optgroup = document.createElement('optgroup');
-      optgroup.label = groupName;
-      ids.forEach(id => {
-        const opt = document.createElement('option');
-        opt.value = id;
-        opt.textContent = GATEWAYS[id].label;
-        optgroup.appendChild(opt);
-      });
-      gatewaySelect.appendChild(optgroup);
+    Object.entries(GATEWAYS).forEach(([id, gw]) => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      const unavailable = !gw.free || !gw.bound || !!gw.excluded || (gw.cap !== null && gw.usageToday >= gw.cap);
+      opt.disabled = unavailable;
+      opt.textContent = gw.label + (unavailable ? " — unavailable" : "") + (gw.cap !== null ? ` (${gw.usageToday}/${gw.cap} today)` : "");
+      gatewaySelect.appendChild(opt);
     });
-    gatewaySelect.value = state.selected || "custom";
+    if(GATEWAYS[state.selected]) gatewaySelect.value = state.selected;
+    else if(gatewaySelect.options.length) gatewaySelect.value = gatewaySelect.options[0].value;
   }
 
   /* =====================================================
@@ -1042,62 +1019,42 @@
   ====================================================== */
   function renderGatewayPanel(){
     const id = activeGatewayId();
-    const gw = GATEWAYS[id];
+    const gw = GATEWAYS[id] || { label: id, free: false, bound: false, excluded: "unknown provider", cap: null, usageToday: 0, note: "" };
 
-    // custom URL field visibility
-    customUrlSection.style.display = gw.editableUrl ? "block" : "none";
-    if(gw.editableUrl){
-      customBaseUrlEl.placeholder = gw.baseUrl || "https://your-endpoint.example.com/v1";
-      customBaseUrlEl.value = state["url_" + id] !== undefined ? state["url_" + id] : (id === 'custom' ? state.customBaseUrl : gw.baseUrl);
+    // The founder-key field is never prefilled: it only ever holds what the
+    // user just typed. Whether a key is set shows in the note, masked.
+    founderKeyInput.value = "";
+    const founderKey = getFounderKey();
+    founderKeyNote.textContent = founderKey
+      ? "Founder key set for this tab (" + maskKey(founderKey) + ") — forgotten when the tab closes."
+      : "No founder key set for this tab yet. Paste it above and Set for this tab — it is never stored in this browser.";
+
+    keyBadge.textContent = gw.excluded ? "unavailable" : (gw.bound ? "live" : "not configured");
+    keyBadge.className = "badge " + (gw.excluded || !gw.bound ? "key-required" : "no-key");
+
+    const capLine = gw.cap !== null ? `daily cap ${gw.usageToday}/${gw.cap}` : "no daily cap set";
+    const statusLine = gw.excluded
+      ? `Excluded — ${gw.excluded}`
+      : (gw.bound ? `Bound · ${capLine}` : "Key not configured — the founder configures it in the Cloudflare Secrets Store");
+    endpointPreview.innerHTML =
+      `POST <span class="hl">/v11/gateway/chat</span>\n` +
+      `Authorization: Bearer &lt;founder key, this tab only&gt;\n` +
+      `provider: <span class="hl2">${escapeHtml(gw.label)}</span> · ${escapeHtml(statusLine)}\n` +
+      `<span class="hl2">Tiered fallback within limits — the Worker rotates over live free providers and returns a receipt per call.</span>`;
+
+    gatewayNote.textContent = gw.note || "";
+    if(GATEWAY_HEALTH && GATEWAY_HEALTH.active_provider){
+      const activeLabel = GATEWAYS[GATEWAY_HEALTH.active_provider] ? GATEWAYS[GATEWAY_HEALTH.active_provider].label : GATEWAY_HEALTH.active_provider;
+      gatewayNote.textContent = (gatewayNote.textContent ? gatewayNote.textContent + " " : "") + "Active provider: " + activeLabel + ".";
     }
 
-    const baseUrl = getEffectiveBaseUrl(gw, id);
-    const key = state.keys[id] || "";
-    const model = (state.models[id] !== undefined ? state.models[id] : gw.defaultModel) || "";
-    modelIdInput.value = model;
-    apiKeyInput.value = key;
-    apiKeyInput.placeholder = gw.needsKey ? "Paste API key (required)" : "Not required for this gateway";
-    apiKeyInput.disabled = !gw.needsKey;
-
-    keyBadge.textContent = gw.needsKey ? "🔑 key required" : "✓ no key needed";
-    keyBadge.className = "badge " + (gw.needsKey ? "key-required" : "no-key");
-
-    const headerLine = gw.needsKey
-      ? `${gw.keyHeader}: ${gw.keyPrefix}${key ? maskKey(key) : "<your key>"}`
-      : `(no auth header)`;
-
-    endpointPreview.innerHTML =
-      `POST <span class="hl">${escapeHtml(baseUrl || "<base url not set>")}</span>/chat/completions\n` +
-      `Content-Type: application/json\n` +
-      `<span class="hl2">${escapeHtml(headerLine)}</span>\n` +
-      `model: ${escapeHtml(model || "<unset>")}`;
-
-    gatewayNote.textContent = gw.notes || "";
-
     chatMetaGateway.textContent = "gateway: " + gw.label;
-    chatMetaModel.textContent = "model: " + (model || "—");
+    chatMetaModel.textContent = "model: Worker-pinned per provider";
   }
 
   /* =====================================================
      RENDER: ASIA-PACIFIC QUICK TEMPLATES
   ====================================================== */
-  function buildAsiaTemplates(){
-    asiaTemplateGrid.innerHTML = "";
-    ASIA_IDS.forEach(id => {
-      const gw = GATEWAYS[id];
-      const btn = document.createElement('button');
-      btn.className = "template-btn";
-      btn.innerHTML = `<span>${escapeHtml(gw.label)}</span><span class="region-tag">template</span>`;
-      btn.addEventListener('click', () => {
-        gatewaySelect.value = id;
-        onGatewayChange();
-        apiKeyInput.focus();
-        logActivity(`Loaded template for ${gw.label} — paste your account key to use it.`, "warn");
-      });
-      asiaTemplateGrid.appendChild(btn);
-    });
-  }
-
   /* =====================================================
      RENDER: TOOL REGISTRY PANEL
      Reads straight from ToolRegistry — add a tool there and it
@@ -1122,85 +1079,62 @@
     renderGatewayPanel();
   }
 
-  function onCustomUrlInput(){
-    const id = activeGatewayId();
-    state["url_" + id] = customBaseUrlEl.value.trim();
-    if(id === 'custom') state.customBaseUrl = customBaseUrlEl.value.trim();
-    saveState();
+  function onSetFounderKey(){
+    const v = founderKeyInput.value.trim();
+    if(!v){
+      if(getFounderKey()) logActivity("Founder key is already set for this tab.", "info");
+      else logActivity("Paste the founder key first, then Set for this tab.", "warn");
+      return;
+    }
+    setFounderKey(v);
+    founderKeyInput.value = "";
     renderGatewayPanel();
+    logActivity("Founder key set for this tab only — it is never stored in this browser.", "ok");
   }
 
-  function onModelInput(){
-    const id = activeGatewayId();
-    state.models[id] = modelIdInput.value.trim();
-    saveState();
-    chatMetaModel.textContent = "model: " + (modelIdInput.value.trim() || "—");
-  }
-
-  function onSaveKey(){
-    const id = activeGatewayId();
-    state.keys[id] = apiKeyInput.value.trim();
-    saveState();
+  function onClearFounderKey(){
+    setFounderKey("");
+    founderKeyInput.value = "";
     renderGatewayPanel();
-    logActivity(`Saved API key for ${GATEWAYS[id].label} (stored only in this browser).`, "ok");
+    logActivity("Founder key cleared for this tab.", "warn");
   }
 
-  function onClearKey(){
-    const id = activeGatewayId();
-    delete state.keys[id];
-    apiKeyInput.value = "";
-    saveState();
-    renderGatewayPanel();
-    logActivity(`Cleared API key for ${GATEWAYS[id].label}.`, "warn");
-  }
-
-  function onToggleKeyVisibility(){
-    const showing = apiKeyInput.type === "text";
-    apiKeyInput.type = showing ? "password" : "text";
-    toggleKeyBtn.textContent = showing ? "SHOW" : "HIDE";
+  function onToggleFounderKeyVisibility(){
+    const showing = founderKeyInput.type === "text";
+    founderKeyInput.type = showing ? "password" : "text";
+    toggleFounderKeyBtn.textContent = showing ? "SHOW" : "HIDE";
   }
 
   function onConnect(){
     const id = activeGatewayId();
     const gw = GATEWAYS[id];
+    if(!gw) return;
     connectedGatewayId = id;
     setDot(topStatusDot, "ok");
-    topStatusText.textContent = "Connected: " + gw.label;
-    logActivity(`Switched gateway to ${gw.label}.`, "ok");
-    appendMessage("system", `Active gateway set to ${gw.label}${gw.needsKey && !state.keys[id] ? " — no API key saved yet." : "."}`);
+    topStatusText.textContent = "Connected: " + gw.label + " (via Hive gateway)";
+    logActivity(`Switched gateway to ${gw.label} — chat goes through the Hive Worker, not to the provider directly.`, "ok");
+    appendMessage("system", `Active provider set to ${gw.label}. The Worker may fall over to the next live free provider if this one fails; every call returns a receipt naming who actually answered.`);
   }
 
   async function onTestConnection(){
-    const id = activeGatewayId();
-    const gw = GATEWAYS[id];
-    const baseUrl = getEffectiveBaseUrl(gw, id);
-    if(!baseUrl){
+    // The health endpoint IS the connection test now: it reports every
+    // provider's real bound/health/cap state from the Worker.
+    setDot(connStatusDot, "warn");
+    connStatusText.textContent = "Checking gateway health…";
+    logActivity("Checking gateway health…");
+    await refreshGatewayHealth();
+    if(!GATEWAY_HEALTH){
       setDot(connStatusDot, "error");
-      connStatusText.textContent = "No base URL set";
-      logActivity("Test failed: no base URL configured.", "error");
+      connStatusText.textContent = "Gateway health unreachable";
+      logActivity("Gateway health check failed — the Worker route may not be deployed yet.", "error");
       return;
     }
-    setDot(connStatusDot, "warn");
-    connStatusText.textContent = "Testing…";
-    logActivity(`Testing connection to ${gw.label}…`);
-    try{
-      const headers = { "Content-Type": "application/json" };
-      if(gw.needsKey && state.keys[id]) headers[gw.keyHeader] = gw.keyPrefix + state.keys[id];
-      const res = await fetch(baseUrl.replace(/\/+$/,'') + "/models", { method: "GET", headers });
-      if(res.ok){
-        setDot(connStatusDot, "ok");
-        connStatusText.textContent = "Reachable (HTTP " + res.status + ")";
-        logActivity(`${gw.label} responded with HTTP ${res.status}.`, "ok");
-      }else{
-        setDot(connStatusDot, "warn");
-        connStatusText.textContent = "Reached, but HTTP " + res.status;
-        logActivity(`${gw.label} reachable but returned HTTP ${res.status} — check your key.`, "warn");
-      }
-    }catch(err){
-      setDot(connStatusDot, "error");
-      connStatusText.textContent = "Unreachable from browser";
-      logActivity(`Connection test failed for ${gw.label}: ${err.message}. Often a CORS restriction — many providers block direct browser calls.`, "error");
-    }
+    const live = (GATEWAY_HEALTH.providers || []).length;
+    setDot(connStatusDot, live ? "ok" : "error");
+    connStatusText.textContent = live
+      ? `Gateway live — ${live} free provider(s): ${(GATEWAY_HEALTH.providers || []).join(", ")}`
+      : "Gateway reachable, no free provider live";
+    logActivity(`Gateway health: active provider ${GATEWAY_HEALTH.active_provider || "none"}; ${live} free provider(s) eligible; capped today: ${(GATEWAY_HEALTH.capped_today || []).join(", ") || "none"}.`, live ? "ok" : "error");
   }
 
   /* =====================================================
@@ -1381,36 +1315,21 @@ Anything else is sent to whichever gateway is currently connected. Every tool ab
     }
 
     async synthesize(brief, rival, academic, conflicts){
-      const order = buildGatewayFallbackOrder();
-      for(const id of order){
-        const gw = GATEWAYS[id];
-        if(!gw) continue;
-        const baseUrl = getEffectiveBaseUrl(gw, id);
-        const key = state.keys[id] || "";
-        if(gw.needsKey && !key){ logActivity(`Skipping ${gw.label} for synthesis — no key saved.`, "warn"); continue; }
-        if(!baseUrl){ logActivity(`Skipping ${gw.label} for synthesis — no base URL set.`, "warn"); continue; }
-        try{
-          logActivity(`Attempting synthesis via ${gw.label}…`);
-          const headers = { "Content-Type": "application/json" };
-          if(gw.needsKey) headers[gw.keyHeader] = gw.keyPrefix + key;
-          const model = state.models[id] || gw.defaultModel || "";
-          const prompt = `Summarize this research brief in 2-3 sentences, noting any conflicting information.\nBrief: ${brief}\nWeb findings: ${rival.data.results.map(r => r.title).join("; ")}\nAcademic papers: ${academic.data.papers.map(p => p.title).join("; ")}\nConflicts: ${conflicts.length ? conflicts.map(c => `${c.topic}: ${c.valueA} vs ${c.valueB}`).join("; ") : "none flagged"}`;
-          const res = await fetch(baseUrl.replace(/\/+$/,'') + "/chat/completions", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], stream: false })
-          });
-          if(!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const content = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : null;
-          if(!content) throw new Error("empty response body");
-          logActivity(`Synthesis succeeded via ${gw.label}.`, "ok");
-          return { text: content, source: gw.label, live: true };
-        }catch(err){
-          logActivity(`Synthesis via ${gw.label} failed: ${err.message} — trying next gateway.`, "warn");
-        }
+      // One gateway call: the Worker picks the live provider and returns a
+      // receipt. The old loop dialled each provider's /chat/completions
+      // from the browser with a pasted key — that path is gone with the
+      // rewire (F5, 2026-12-10).
+      const prompt = `Summarize this research brief in 2-3 sentences, noting any conflicting information.\nBrief: ${brief}\nWeb findings: ${rival.data.results.map(r => r.title).join("; ")}\nAcademic papers: ${academic.data.papers.map(p => p.title).join("; ")}\nConflicts: ${conflicts.length ? conflicts.map(c => `${c.topic}: ${c.valueA} vs ${c.valueB}`).join("; ") : "none flagged"}`;
+      try{
+        logActivity("Attempting synthesis via the Hive gateway…");
+        const data = await gatewayChat({ prompt, maxTokens: 400 });
+        const who = data.receipt ? data.receipt.provider : "gateway";
+        logActivity(`Synthesis succeeded via ${who} (receipt ${data.receipt ? data.receipt.receipt_id : "n/a"}).`, "ok");
+        return { text: data.text, source: who, live: true };
+      }catch(err){
+        logActivity(`Gateway synthesis failed: ${err.message} — using a local deterministic summary.`, "warn");
       }
-      logActivity("All configured gateways exhausted for synthesis — using a local deterministic summary.", "warn");
+      logActivity("Gateway synthesis unavailable — using a local deterministic summary.", "warn");
       const text = `Local summary (no reachable LLM gateway): gathered ${rival.data.results.length} web result(s) and ${academic.data.papers.length} academic paper(s) on "${brief}". ${conflicts.length ? `${conflicts.length} conflict(s) flagged, notably around ${conflicts[0].topic}.` : "No major conflicts were flagged across the gathered sources."}`;
       return { text, source: "local fallback (no gateway reachable)", live: false };
     }
@@ -1560,60 +1479,27 @@ ${synthesis.text}
     sendBtn.disabled = true;
 
     const id = connectedGatewayId;
-    const gw = GATEWAYS[id];
-    const baseUrl = getEffectiveBaseUrl(gw, id);
-    const model = state.models[id] || gw.defaultModel || "";
-    const key = state.keys[id] || "";
+    const gw = GATEWAYS[id] || { label: id };
 
-    if(gw.needsKey && !key){
-      appendMessage("error", `${gw.label} requires an API key, but none is saved. Add one in the left panel, then Save.`);
-      logActivity(`Send blocked: ${gw.label} needs a key.`, "warn");
-      sendBtn.disabled = false;
-      return;
-    }
-    if(!baseUrl){
-      appendMessage("error", "No base URL configured for the active gateway.");
-      sendBtn.disabled = false;
-      return;
-    }
-
-    logActivity(`Sending message via ${gw.label}…`);
+    // Chat goes to the Worker, never to a provider directly (F5 rewire).
+    // `prefer` tries the chosen provider first; the Worker falls over to
+    // the next live free provider if it fails, and the receipt names who
+    // actually answered.
+    logActivity(`Sending message via the Hive gateway (provider ${gw.label})…`);
     try{
-      const headers = { "Content-Type": "application/json" };
-      if(gw.needsKey) headers[gw.keyHeader] = gw.keyPrefix + key;
-
-      const payload = {
-        model: model,
-        messages: messages
-          .filter(m => m.role === 'user' || m.role === 'ai')
-          .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.content })),
-        stream: false
-      };
-
-      const res = await fetch(baseUrl.replace(/\/+$/,'') + "/chat/completions", {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload)
-      });
-
-      const raw = await res.text();
-      let data;
-      try{ data = JSON.parse(raw); }catch(e){ data = null; }
-
-      if(!res.ok){
-        const detail = data && data.error ? (data.error.message || JSON.stringify(data.error)) : raw.slice(0,300);
-        appendMessage("error", `${gw.label} returned HTTP ${res.status}: ${detail}`);
-        logActivity(`Request failed: HTTP ${res.status} from ${gw.label}.`, "error");
-      }else{
-        const content = data && data.choices && data.choices[0] && data.choices[0].message
-          ? data.choices[0].message.content
-          : "(No content field found in response — check the provider's response schema.)";
-        appendMessage("ai", content);
-        logActivity(`Received response from ${gw.label}.`, "ok");
-      }
+      const prompt = messages
+        .filter(m => m.role === 'user' || m.role === 'ai')
+        .map(m => (m.role === 'ai' ? 'Assistant: ' : 'User: ') + m.content)
+        .join("\n");
+      const data = await gatewayChat({ prompt, maxTokens: 400, prefer: id });
+      appendMessage("ai", data.text || "(The gateway returned no text.)");
+      const r = data.receipt || {};
+      const attempts = (r.attempts || []).map(a => `${a.provider}: ${a.outcome}`).join("; ");
+      logActivity(`Received response via ${r.provider || gw.label}${r.replayed ? " (replayed receipt — no new quota spent)" : ""}. Attempts: ${attempts || "—"}.`, "ok");
+      await refreshGatewayHealth();
     }catch(err){
-      appendMessage("error", `Request failed: ${err.message}. This is frequently a CORS restriction — most hosted providers block direct calls from a page running in someone else's browser, by design. A small backend relay usually fixes it.`);
-      logActivity(`Network/CORS error contacting ${gw.label}: ${err.message}`, "error");
+      appendMessage("error", `Gateway request failed: ${err.message}`);
+      logActivity(`Gateway request failed: ${err.message}`, "error");
     }finally{
       sendBtn.disabled = false;
     }
@@ -1640,11 +1526,9 @@ ${synthesis.text}
      WIRE UP EVENTS
   ====================================================== */
   gatewaySelect.addEventListener('change', onGatewayChange);
-  customBaseUrlEl.addEventListener('input', onCustomUrlInput);
-  modelIdInput.addEventListener('input', onModelInput);
-  saveKeyBtn.addEventListener('click', onSaveKey);
-  clearKeyBtn.addEventListener('click', onClearKey);
-  toggleKeyBtn.addEventListener('click', onToggleKeyVisibility);
+  setFounderKeyBtn.addEventListener('click', onSetFounderKey);
+  clearFounderKeyBtn.addEventListener('click', onClearFounderKey);
+  toggleFounderKeyBtn.addEventListener('click', onToggleFounderKeyVisibility);
   connectBtn.addEventListener('click', onConnect);
   testBtn.addEventListener('click', onTestConnection);
   sendBtn.addEventListener('click', sendMessage);
@@ -1660,10 +1544,10 @@ ${synthesis.text}
      INIT
   ====================================================== */
   buildDropdown();
-  buildAsiaTemplates();
   buildToolRegistryPanel();
   renderGatewayPanel();
-  appendMessage("system", "Sovereign Hive command center initialized. Select a gateway on the left, add a key if required, then Connect. Type \"help\" to see available commands, including \"deep research <brief>\" for the full orchestrator pipeline.");
+  refreshGatewayHealth();
+  appendMessage("system", "Sovereign Hive command center initialized. Chat goes through the Hive gateway (POST /v11/gateway/chat) — the Worker rotates over live free providers and returns a receipt per call. Paste the founder key in the left panel for this tab, select a provider, then Connect. Type \"help\" to see available commands, including \"deep research <brief>\" for the full orchestrator pipeline.");
   logActivity("Command center initialized.");
   logActivity("Tool Registry loaded: RivalSearch (Wikipedia+HN), DeepCrawl (direct fetch), OpenAlexSearch, DuckDuckGoSearch — all live, keyless calls.");
   logActivity("Orchestrator ready — try: deep research Web3 privacy and find academic papers, then summarize conflicts");
