@@ -1,0 +1,19 @@
+name: verify_live_after_deploy
+title: Verify Live After Deploy
+description: Treat a change as done only after it is deployed and a live probe exercises the changed path.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-2ddbd125-910e-2af5-e6b2-4cb9a9f7fb6d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No merged change is reported as live in audit-worthy runs within 30 days without a deploy and a live probe that exercises the changed path, and every such claim arising in the window names the live check and its result.
+    window_days: 30
+  rationale: PR 268 merged to main 7be75f06, yet the 2026-11-19 morning briefing shows the live Worker still runs pre-268 code calling the retiring llama model, with no healthy LLM live and the Cloudflare cutoff on Fri 2026-11-20, and the existing smoke test will not catch the failure because it does not invoke the model. No existing skill covers deploy plus live verification. Verify_free_tier_and_signin_live covers provider claims only. The new skill separates merge from deploy from verified live and requires a live probe that exercises the changed path.
+  needs_review: false
+  review_after: 2026-12-19T17:05:11.527170+00:00
+  reviewed_at: 2026-11-19T17:05:11.527170+00:00
+  run_id: sirun_880c4cde8a8e4921ba01239a85e663e0

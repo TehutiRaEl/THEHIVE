@@ -1,0 +1,22 @@
+name: close_started_work
+title: Close Started Work
+description: Track every item you start to a verified close, a named owner, or an explicit park, so decided work is executed and losses are owned instead of left in the workspace.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - MUSE_AUDIT_2026-11-22.md
+  - HIVE_LIVE_AUDIT_2026-11-22.md
+  - message:908ef750
+  - assistant-msg-22b26376
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No started item in audit-worthy runs within 30 days is left without a close, a named owner, or an explicit park, and every discovered loss in the window is recorded with what was lost, where it was last seen, its owner, and its next step.
+    window_days: 30
+  needs_review: false
+  rationale: The joint Council and legal team audit on 2026-11-22 named closure discipline the biggest gap both teams agree on, with 14 to 15 left-out items, no re-ask rule, no ownership rule for discovered losses, no cleanup rule, and no re-read discipline. The same audit found 28 push-staging entries never cleaned up, FE-012 lost in the 2026-11-21 merge, PR 286 unmerged with 14 answers absent from the answered record, and issue 137 still listing 117 as undecided four days after approval. Skill search found no existing skill covering this whole pattern, and the record check, live verification, and research loop skills each cover only one part of it, so a new skill is proposed instead of layering on them. Deterministic hypotheses about memory prompt refinement and handoff suppression were rejected because they concern platform objective prompts outside this loop's managed documents, and the 120 terminal tool failures in the packet carry no per-failure error text attributing an instruction.
+  review_after: 2026-12-22T17:24:52.919217+00:00
+  reviewed_at: 2026-11-22T17:24:52.919217+00:00
+  run_id: sirun_529ba919c146411aaa1ce47125904832

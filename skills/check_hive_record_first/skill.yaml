@@ -1,0 +1,22 @@
+name: check_hive_record_first
+title: Check the Hive Record Before Asking
+description: Check the Hive record for a decided answer before asking Mac a founder question or repeating a Hive claim, so decided questions are never re-asked.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - de91cf54
+  - 291e8cd9
+  - assistant-msg-558dec6f-6077-43d0-90a0-877997e0e763
+  - assistant-msg-1cfd41e7-3492-3713-32f5-38fd1cbc5474
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No re-ask of a question already decided in the answered record, the memory, or the preamble in audit-worthy runs within 30 days, and every founder question arising in the window is checked against the record first with the source cited.
+    window_days: 30
+  needs_review: false
+  rationale: In this window Mac corrected two re-asks in one day. On 2026-11-12 Q-015 was re-asked and Mac replied that sources were already decided (user de91cf54), because the decision already existed in his directed SOURCES work while the founder queue was stale. On 2026-11-13 Q27 was re-asked and Mac replied that he believed he already answered this (user 291e8cd9), and the answer was recoverable from 2026-11-05 and 2026-11-09 plus Q16 and Q17. The same stale-record pattern appears in the Q8 reason correction not yet in PR 242 and in the morning briefing record inconsistency where PR 240 recorded FQ-Q-015 and FQ-Q-024 as decided while FOUNDER_QUEUE still lists both open (assistant-msg-1cfd41e7). The FABLE-5 audit exhale names the record as the bottleneck, with decisions living in chat not the record so Muse re-asks. Skill search found no existing skill covering a record check before asking. The new skill makes the record check a gate before any founder question, names the exact sources and the decided-versus-open rule, and tells the agent what to do when the queue and the answered record disagree. The deterministic handoff-suppression and memory-loop hypotheses were not adopted because they concern platform objective prompts outside this loop's managed documents, and the 85 tool failures in the rollup carry no per-failure error text, so no instruction can be attributed to them.
+  review_after: 2026-12-13T16:39:24.698284+00:00
+  reviewed_at: 2026-11-13T16:39:24.698284+00:00
+  run_id: sirun_164faf53f789424cb330276f0d77d2d0
