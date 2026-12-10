@@ -1163,3 +1163,46 @@ Entries move here from FOUNDER_QUEUE.md when decided. Chronological. Permanent.
 - Not covered by this decision (still open, lower risk, nothing reads them into a prompt): the Town Hall post (S-6) and the Queen digest write (S-7) still sit behind only the free speed bump. `constitution-receive.yml` not touched.
 
 **Recorded by:** Claude, at founder direction. Decided in chat 2026-11-22; counts as a founder decision under soul.md F-005 Clause 1 only once the PR recording it is merged.
+---
+
+## Q-022 — DECIDED 2026-12-10
+
+**Question (as queued):** ConstitutionViewer / docs/GOVERNANCE.md — inside the biosystem rebuild, or separate from it?
+
+**Founder decision:** INSIDE the biosystem rebuild as a read-only view; the constitution as authority stays separate; its write path stays founder-gated and hash-pinned, never writable from the biosystem.
+
+**What this means:**
+- The ConstitutionViewer is in scope as a read-only view of the constitution.
+- The constitution as authority remains separate from the biosystem.
+- The write path stays founder-gated and hash-pinned and is never writable from the biosystem.
+- Founder's correction (2026-12-10): a skeleton lives inside the body — the viewer belongs inside, the authority does not move.
+- Security basis (2026-12-10, OWASP secure-design guidance and the Hive's own docs/SECURITY_DEEP_PASS.md mirror, 2026-07-30): least privilege; separation of duties; defense in depth; fail-safe defaults (deny on any error or unknown state — never fail open); one authorization choke point, deny by default; secrets in a vault, never in source or browser storage; open design; complete mediation.
+- Two live fail-open findings recorded with this decision, not yet fixed: the visitor token check (tokenOk) fails open when WORKER_ADMIN_KEY is unset; the rate limit (~30 POSTs/IP/minute) fails open on infrastructure errors. The founder path (founderAuthOk) fails closed, correctly.
+
+**Downstream chain:** Biosystem rebuild (FABLE-5); ConstitutionViewer; docs/GOVERNANCE.md as a declared derived view (already settled by Q29, approved 2026-11-12: soul.md is the ONE constitution, GOVERNANCE.md is generated from it, never hand-written separately); constitution-receive.yml disarm (a derived view must never overwrite its source).
+
+**Recorded by:** Muse, at founder direction, 2026-12-10. Decided in chat 2026-12-10; recorded in this PR. Tracker: resolveitem id 32, status answered.
+
+---
+
+## Q-026 — DECIDED 2026-12-10
+
+**Question (as queued):** Stages-and-gates: auto-flip, A3–A5, N. (a) Should any switch flip automatically once gates are met, or does every flip need the founder's explicit yes? (b) How are autonomy stages A3–A5 defined? (c) What is N, the open threshold/count?
+
+**Founder decision:** NO AUTO-FLIP. Economy privilege barrier levels A3–A5, unlocked only through proofs + evidence + receipts + signatures, with the receipt-as-contract running the hierarchy (agent → Kai El → Queen → founder's vision) and the founder's explicit yes. N SET: 3 consecutive clean runs by default, 5 for money or external contact.
+
+**What this means:**
+- (a) Auto-flip: answered — no switch flips itself. Gates are predict-only: readiness may be declared autonomously, but every flip needs the founder's explicit yes.
+- (b) A3–A5 defined by the one-page table (approved 2026-12-10, Lord Ra L: "Yes to both of those"):
+  - **A3 PROPOSE (Ask):** complete evidence pack + signed receipt; Kai El checks completeness; unlocks the right to be heard. Fails if the pack is incomplete, the receipt is unsigned, or the risk is unstated.
+  - **A4 PROVE (Show):** sandbox receipts per proof type, each verified by an independent checker; unlocks sandbox execution at scope. Fails if any proof is unverified or verified by the agent itself.
+  - **A5 EARN (Do):** N consecutive clean live runs + measured value + demonstrated rollback; the Queen scores against the founder's vision; founder yes; unlocks the live privilege, scoped / expiring / revocable. Fails if any run is not clean, value falls short, or rollback fails.
+- (c) N set: 3 consecutive clean runs by default (1 could be luck, 2 could be coincidence, 3 starts a pattern); 5 for money or external contact. N applies at A5 only.
+- Conditions: no level is open until its verifier seat is filled — A4's independent verifier seat is empty today (no independent validator exists per A-7, decided 2026-12-09; the fallback runs, results count as self-assessed only); A5 needs the Queen's read path (not built; 63 decisions written, never read back). The first receipt under the system must be a test receipt, run end-to-end, before any privilege is granted.
+- Signatures: the signature on a receipt is the individual agent's, not the founder's. The agent signs as author; the founder approves as authority; the approved receipt retains the agent's signature so he knows who it came from. No anonymous proof.
+- Receipts as contracts: a receipt works as a form of a contract — turned into Kai El, who runs it past the Queen, who checks it against the founder's vision, which is what she holds.
+- Dissent kept on record (Devil's Advocate): the ladder documents a path to the founder, it doesn't distribute trust — answered only when Kai El and the Queen can actually say no.
+
+**Downstream chain:** docs/AUTONOMY_STAGES_AND_GATES.md (draft, PR #224, 2026-11-10 — needs updating to the ratified table); the receipt schema (one canonical file, still to be written); the registry (agent identities that make signatures checkable); the Queen read path; the verifier seats.
+
+**Recorded by:** Muse, at founder direction, 2026-12-10. Decided in chat 2026-12-10; recorded in this PR. Tracker: resolveitem id 36, status answered. Decision log: Project_file/Founders Visonary Folder/Visionary-Conversation-logs/2026-12-10-q-026-decided.md.
