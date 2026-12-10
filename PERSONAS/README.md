@@ -32,17 +32,18 @@ public card, human authorship, behavioral spec, test suite, changelog
 
 ## Status (as filed)
 
-- Devil's Advocate: five artifacts complete — shipping first. Childlike
-  Wonder: five artifacts complete — shipping second.
+- Devil's Advocate: five artifacts complete — shipping first. [MARKED — misleading: artifacts complete ≠ validated. The 10-case suite is unrun and the entry gate (10 cases + 10 real uses, 7/10 founder-confirmed catches) is unmet; price unvalidated until GO.] Childlike
+  Wonder: five artifacts complete — shipping second. [MARKED — same: suite unrun, no real-use log; price unvalidated.]
 - DaVinci, Cyborg, Alfred, JARVIS, Quantum Commerce: 02/03/05 done;
   01/04 pending (content incomplete) per the library README. VISION is a
   provisional shell only — no full definition yet; it cannot be sold until
   Mac defines it.
 - Council: Charter + Spec v1.1; validation 12/12 and adversarial 12/12
-  (2026-11-22, one tester — independent red team still owed).
+  (2026-11-22, one tester — independent red team still owed). [MARKED — self-tested: run by one tester acting as the Council on its own cases; validates Council conduct only, no individual persona standalone.]
 - Legal team v0.3. Every output carries: "This is not legal advice. It is
   for educational purposes only, even if it is right." Per-lens tests 71/73
   (2 failures are suite defects); adversarial 10/10; whole-team run PASS.
+  [MARKED — self-tested: every run header names the runner as the lens itself, on its own cases; one tester, no independent run.]
   v0.4 fixes are queued as a draft, not applied. Attorney review and IP
   read still outstanding. Not wired to the Hive.
 
