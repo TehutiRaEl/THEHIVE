@@ -27,49 +27,60 @@ back-end weaknesses from the audit are NOT listed here; they are in the private 
 - **Duplicate check (searched `docs/batches/` 2026-12-09):** no front-end finishing batch exists. BATCH-Q* are the
   Queen's batches; the Queen's screen is F6 here and stays in step with them.
 
-## 2. Where things really stand (verified 2026-12-09)
+## 2. Where things really stand (refreshed 2026-12-10; the 2026-12-09 text of this section described the stranded state, now resolved)
 
-### 2.1 What is on main (live once the bundle rebuilt; ui-live-probe run 484, 2026-12-09 11:54 UTC, green at `0136638`)
+### 2.1 What is on main
+Earlier merges #261 to #266, #269, #270, then #272, #275, #276, #277, #278 (Ventures, Queen and Treasury circles,
+dead-control sweep, chat controls, Workflows panel, the working Light / Dark / System switch).
 
-Earlier merges #261 to #266, #269, #270. Then: **#272** Ventures circle and panel; **#275** Queen and Treasury circles
-and the Queen panel; **#276** dead-control sweep, slice 1; **#277** the chat controls (Commands box, centre Kai EL
-button, phone Commune bar) and an honest Workflows panel; **#278** the working Light / Dark / System switch, the
-honest Settings tab, and removal of the greyed Connectors and Training menu items (FE-013).
+The stranded work (§2.2 of the 2026-12-09 version: #279, #280, #282, #283, #285, #287 and the open #288/#289 key-box work)
+was rebuilt as **one integration branch and merged as #292** (WP-0). #288 and #289 were closed as replaced. Since then,
+each pull request targeted `main` directly (no stacking): **#293** WP-1, **#294** WP-2, **#295** WP-4, **#296** WP-7,
+**#297** WP-5, **#298** WP-13.
 
-### 2.2 STRANDED: merged, but into a side branch, not into main
+**Lesson kept (it cost a day):** a stacked pull request merges into the branch beneath it, not into `main`. Only a pull
+request whose base is `main` reaches `main`. Verify by reading the file on `origin/main`, not the "merged" badge.
 
-The stacked pull requests were merged one by one into the branch beneath them. Only the bottom of each stack reached
-main. **Their work is not on main and is not live:**
-
-| PR | What it holds | Where it actually sits |
+### 2.2 Verified-live record (truth level `verified-live` needs a run ID)
+| What | Run | Result |
 |---|---|---|
-| #279 | Memories, Training, Core · Town Hall and Files circles wired to live routes; Kai El's brain panel; Town Hall panel | branch `claude/circles-live-data` |
-| #280 | Reachable tabs: Colonies, 4D Tesseract (its crash fixed), Arcane Wiring, The Hive Dreaming; Swarms menu item opens the Hive tab; false claims removed | branch `claude/unreachable-tabs` |
-| #282 | NO MAN'S SKY parked out of the build (FE-014; bundle about 2.8 MB to about 1.4 MB) | branch `claude/park-no-mans-sky` |
-| #283 | Dream Logs count, Skills circle opens its own panel, World tab roster count, plan A10b queue | branch `claude/circles-counts` |
-| #285 | back end (AI route founder-only) | branch `claude/automaton-infer-founder-only` |
-| #287 | back end (rename of the visitor check) | branch `claude/token-check-honest-name` |
+| WP-0 back end (`edge-health-probe`) | 594 | green: founder routes refuse without a key |
+| WP-0 front end (`ui-live-probe`) | 485 | green |
+| WP-1 and WP-2 (#293, #294), bundle `index-0nVo-I0X.js` | `ui-live-probe` 48377312123, 2026-12-09 | green: LIVE, 10 agents, 0 console errors, desktop and phone |
+| WP-4, WP-5, WP-7, WP-13 (#295 to #298), bundle `index-W6vUtMUm.js` at `0124251` | `ui-live-probe` 48492199605, 2026-12-10 | green: served bundle equals committed bundle, LIVE, 10 agents, 0 console errors, desktop and phone. The probe proves the bundle is live and the app runs; the screen-level behaviour of WP-4/5/7 is proven by the browser checks (16/16 on merged main, local) |
 
-### 2.3 Still open pull requests
-
-| PR | What |
-|---|---|
-| #288 | The Commune lock **and the founder-key box on the screen**. Locking the chat without the box would break the chat, so they must land together. |
-| #289 | Files: never served as pages; upload founder-only; the Files panel's key box. Stacked on #288. |
-| #290 | The `connection-audit` skill (docs and skill only, independent). |
-
-The branch tips that hold everything: front end `claude/park-no-mans-sky`; back end and key box
-`claude/files-safe-and-founder-upload`.
-
-### 2.4 Facts about the live site
-
-- Production is currently serving main's code: the scheduled edge probe is green on main with the chat still open
-  (run 591, 2026-12-09). So the Commune lock and the file fixes are **not live**.
-- `docs/FOUNDER_ANSWERED` on main stops at FE-013 and WS-001; FE-014 and WS-002 to WS-005 sit on the stranded branches.
-- Truth levels today: everything in §2.2 and §2.3 is `tested` and nothing more. Merged-into-a-side-branch is not
-  merged. Nothing here is `verified-live` except what §2.1 names.
+### 2.3 Facts
+- Cloudflare Workers Builds deploys **any pushed branch** to production (`docs/BRANCH_PROTECTION.md` §3) until Branch
+  control is restricted to `main` (W0.1, a founder dashboard click, **still unverified**). Latest build wins.
+- `pages.yml` rebuilds `docs/app` as a bot commit after each merge that touches `frontend/`; the live site changes
+  about 10 to 15 minutes after that commit.
+- The Claude key on the Worker is refused by the provider; the UI says "key refused" (A-2, a founder action).
+- Front-end CI now exists (`.github/workflows/frontend-ci.yml`, WP-13): typecheck, strict lint, build, and 16 real-browser
+  checks. Run locally with `cd frontend && npm ci && npx playwright install chromium && npm run e2e`.
 
 ## 3. Task DAG: the work packages, in order
+
+### Status ledger (2026-12-10)
+| WP | Status | Reference |
+|---|---|---|
+| WP-0 land stranded work | LANDED, verified-live | #292; edge-health-probe 594, ui-live-probe 485. W0.1 (Cloudflare branch control) still a founder click |
+| WP-1 screen honesty | LANDED, verified-live | #293; ui-live-probe 48377312123 |
+| WP-2 navigation | LANDED, verified-live | #294; same run |
+| WP-3 empty circles | TO DO / NEEDS-FOUNDER | Projects, Swarms, Skills, Tasks need founder definitions; APIs is small and independent |
+| WP-4 legacy honesty | LANDED, verified-live (bundle) | #295; ui-live-probe 48492199605 |
+| WP-5 light/dark + phone | LANDED, verified-live (bundle) | #297; ui-live-probe 48492199605: 0 low-contrast measurements over 25 screens x 5 widths x 2 themes; focus ring, motion switch, phone overlaps fixed. Real-phone check still owed |
+| WP-6 orphan wiring | TO DO | MissionTimeline, MemoryGraphEnhanced, ConstitutionVisualizer; remove their lint exemption in `.eslintrc.cjs` when mounted (a guard test pins that list) |
+| WP-7 last known, not live | LANDED, verified-live (bundle) | #296; ui-live-probe 48492199605 |
+| WP-8 F4 auto-update | NEEDS-FOUNDER (Q-040) | |
+| WP-9 F5 biosystem and gateway | NEEDS-FOUNDER (Q-022, Q-025) | |
+| WP-10 F6 Queen front end | TO DO | |
+| WP-11 F7 spore.html | NEEDS-FOUNDER (Q-030) | |
+| WP-12 F8 Mogul | GATED (Q-041) | |
+| WP-13 CI and tests | LANDED except two named items | #298 (its first GitHub run is the PR's own; on merged main the suite is 16/16 locally). **Not done, on purpose:** (1) Vitest + React Testing Library, founder decision 2026-12-10: add later, when there is hook or utility logic worth unit testing (QUEUED); (2) a PR check that committed `docs/app` equals a fresh build, because `pages.yml` rebuilds it after merge so it would fail every PR (stale-bundle detection on main is `ui-live-probe`) |
+| WP-14 parked and removed | kept | table below |
+| WP-15 honest ledger | ongoing | this ledger |
+
+The package descriptions below are the original 2026-12-09 text, kept for their acceptance criteria.
 
 Status words: **LANDED** (on main) · **STRANDED** (§2.2) · **OPEN-PR** · **TO DO** · **NEEDS-FOUNDER** (a named
 decision) · **PARKED** or **REMOVED-QUEUED** (kept on the plan with a return condition).
@@ -215,6 +226,7 @@ Only after the founder decides whether the Mogul exists (Q-041, four questions).
 | Workflows launchers | REMOVED; the panel lists the 3 real playbooks | workflows become runnable by the Hive |
 | The old `docs/command-center.html` | RETIRED (FE-011), archived | not coming back |
 | Treasury circle | GATED (FE-002) | Q-004 and Q-041 |
+| Vitest + React Testing Library (FE-015) | QUEUED | a change adds hook or utility logic that is hard to test through a screen; it adds the runner, a CI step and its first tests together |
 
 ### WP-15 — The honest ledger: what was attempted, and how it ended
 - **Drafted in this work, now repo or archive:** the master-plan v2 and the rebuild prompt (Appendix B, superseded
@@ -240,7 +252,7 @@ Only after the founder decides whether the Mogul exists (Q-041, four questions).
 4. Projects, Swarms and Skills circles: what each means (WP-3). *Recommend: Projects = roadmap projects; leave
    Swarms and Workflows as "no data" until defined.*
 5. Who creates tasks (WP-3, WP-6). *Recommend: the heartbeat proposes, the founder approves.*
-6. Q-040 (WP-8), Q-022 and Q-025 (WP-9), Q-030 (WP-11), Q-041 (WP-12), Q-020 (WP-13: Vitest). *Recommend: Q-020 yes now.*
+6. Q-040 (WP-8), Q-022 and Q-025 (WP-9), Q-030 (WP-11), Q-041 (WP-12), Q-020 (WP-13: Vitest). *Q-020 ANSWERED 2026-12-10 (FE-015): add later, when there is hook or utility logic worth unit testing.*
 
 ## 6. Suggested order for a single working day
 1. WP-0 (needs your go and one dashboard click).
