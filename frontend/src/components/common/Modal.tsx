@@ -94,6 +94,7 @@ export const Modal = ({
         backdrop-blur-sm
         ${overlayClassName}
       `}
+      role="presentation"
       onClick={handleOverlayClick}
     >
       <div
@@ -107,7 +108,9 @@ export const Modal = ({
           w-full
           ${className}
         `}
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : undefined}
       >
         {(title || showCloseButton) && (
           <div className="modal-header flex justify-between items-center p-4 border-b border-void-700">

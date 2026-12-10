@@ -1,0 +1,115 @@
+name: Front end CI
+
+# BATCH-FE WP-13. Until now a pull request that broke the React app (a type error, a screen that
+# throws, text nobody can read in light mode) went green: ci.yml builds Python and the Worker only,
+# and the app was first built after merge by pages.yml. This runs on every pull request that touches
+# the front end and answers three questions before merge:
+#   1. does it type-check, lint clean, and build?
+#   2. does it still work in a real browser (every menu entry, theme switch, founder key, last-known
+#      banner, Observatory, motion switch, keyboard focus, contrast, accessibility baseline)?
+#   3. how big is the bundle?
+#
+# NOT added, on purpose: a check that the committed docs/app equals a fresh build. pages.yml rebuilds
+# docs/app AFTER each merge to main (a bot commit), so on any pull request that changes frontend/ the
+# committed docs/app is stale by design and that check would fail every time. Stale-bundle detection
+# on main is ui-live-probe.yml's job (it compares the served bundle with the committed one).
+#
+# Honest limit: the browser checks drive the built app against a stand-in Hive (frontend/e2e/lib.cjs),
+# so they prove the screens behave, not that the live Worker answers. edge-health-probe and
+# ui-live-probe are the checks against production.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'tests/unit/test_frontend_*.py'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  static:
+    name: Typecheck, lint, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Typecheck (the same config the production build uses)
+        run: npx tsc -p tsconfig.build.json --noEmit
+
+      - name: Lint (errors and warnings both fail)
+        run: npm run lint
+
+      - name: Build
+        run: npm run build:e2e
+
+      - name: Bundle size
+        run: |
+          {
+            echo "### Bundle size (gzip)"
+            echo
+            echo "| file | raw KB | gzip KB |"
+            echo "|---|---:|---:|"
+            total_raw=0; total_gz=0
+            for f in dist-e2e/assets/*.js dist-e2e/assets/*.css; do
+              raw=$(stat -c %s "$f"); gz=$(gzip -9 -c "$f" | wc -c)
+              total_raw=$((total_raw + raw)); total_gz=$((total_gz + gz))
+              echo "| $(basename "$f") | $((raw / 1024)) | $((gz / 1024)) |"
+            done
+            echo "| **total** | **$((total_raw / 1024))** | **$((total_gz / 1024))** |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  browser:
+    name: Real-browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build:e2e
+
+      - name: Drive the app in a real browser
+        run: node e2e/run.cjs

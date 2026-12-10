@@ -79,11 +79,15 @@ const ARENA: React.FC = () => {
               {hive.loading ? 'loading…' : 'no challenges yet — the heartbeat spawns one every 30 min'}
             </p>
           ) : (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            <ul role="listbox" aria-label="Challenges" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {hive.challenges.slice(0, 8).map((c) => (
                 <li
                   key={c.id}
+                  role="option"
+                  aria-selected={c.id === effectiveId}
+                  tabIndex={0}
                   onClick={() => setViewedId(c.id)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setViewedId(c.id) } }}
                   title="View this challenge's projection above"
                   style={{
                     padding: '10px 12px', margin: '8px 0', borderRadius: 8, cursor: 'pointer',

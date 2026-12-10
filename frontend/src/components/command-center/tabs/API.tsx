@@ -41,7 +41,7 @@ const API: React.FC = () => {
   const [selectedEndpoint, setSelectedEndpoint] = useState<Endpoint | null>(null);
   const [requestMethod, setRequestMethod] = useState<'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'>('GET');
   const [requestBody, setRequestBody] = useState('');
-  const [response, setResponse] = useState<{ data: any; loading: boolean; error: string | null }>({
+  const [response, setResponse] = useState<{ data: unknown; loading: boolean; error: string | null }>({
     data: null,
     loading: false,
     error: null
@@ -76,7 +76,7 @@ const API: React.FC = () => {
       }
       const res = await fetch(url, init);
       const text = await res.text();
-      let data: any;
+      let data: unknown;
       try { data = JSON.parse(text); } catch { data = text; }
       if (!res.ok) {
         setResponse({ data, loading: false, error: `HTTP ${res.status} ${res.statusText}` });
@@ -121,14 +121,24 @@ const API: React.FC = () => {
         <section className="api-section">
           <div className="api-sidebar">
             <h2>Endpoints</h2>
-            <ul className="endpoint-list">
+            <ul className="endpoint-list" role="listbox" aria-label="Endpoints">
               {endpoints.map(endpoint => (
                 <li 
                   key={endpoint.path}
+                  role="option"
+                  aria-selected={selectedEndpoint?.path === endpoint.path}
+                  tabIndex={0}
                   className={`endpoint-item ${selectedEndpoint?.path === endpoint.path ? 'selected' : ''}`}
                   onClick={() => {
                     setSelectedEndpoint(endpoint);
                     setRequestMethod(endpoint.method);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedEndpoint(endpoint);
+                      setRequestMethod(endpoint.method);
+                    }
                   }}
                 >
                   <span 
@@ -169,10 +179,11 @@ const API: React.FC = () => {
                   <h3>Test Endpoint</h3>
                   <div className="test-form">
                     <div className="form-group">
-                      <label>Method</label>
+                      <label htmlFor="api-test-method">Method</label>
                       <select 
+                        id="api-test-method"
                         value={requestMethod} 
-                        onChange={(e) => setRequestMethod(e.target.value as any)}
+                        onChange={(e) => setRequestMethod(e.target.value as typeof requestMethod)}
                       >
                         <option value="GET">GET</option>
                         <option value="POST">POST</option>
@@ -184,8 +195,9 @@ const API: React.FC = () => {
                     
                     {['POST', 'PUT', 'PATCH'].includes(requestMethod) && (
                       <div className="form-group">
-                        <label>Request Body</label>
+                        <label htmlFor="api-test-body">Request Body</label>
                         <textarea 
+                          id="api-test-body"
                           value={requestBody} 
                           onChange={(e) => setRequestBody(e.target.value)}
                           placeholder='{"key": "value"}'
@@ -207,7 +219,7 @@ const API: React.FC = () => {
                     <div className="response-error">{response.error}</div>
                   )}
 
-                  {response.data && (
+                  {response.data !== null && response.data !== undefined && response.data !== '' && (
                     <div className="response-preview">
                       <h4>Response</h4>
                       <pre>{JSON.stringify(response.data, null, 2)}</pre>

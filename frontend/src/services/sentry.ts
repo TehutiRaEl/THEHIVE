@@ -39,7 +39,7 @@ export const initSentry = () => {
 };
 
 // Capture error
-export const captureError = (error: Error, context: Record<string, any> = {}) => {
+export const captureError = (error: Error, context: Record<string, Record<string, unknown>> = {}) => {
   if (import.meta.env.VITE_SENTRY_DSN) {
     Sentry.captureException(error, { contexts: context });
   } else {

@@ -83,8 +83,9 @@ export default function GrokBridgePanel() {
       </p>
 
       <div className="space-y-2">
-        <label className="block text-xs text-slate-500 uppercase tracking-widest">Grok Bridge key</label>
+        <label htmlFor="grok-bridge-key" className="block text-xs text-slate-500 uppercase tracking-widest">Grok Bridge key</label>
         <input
+          id="grok-bridge-key"
           type="password"
           value={bridgeKey}
           onChange={(e) => setBridgeKey(e.target.value)}

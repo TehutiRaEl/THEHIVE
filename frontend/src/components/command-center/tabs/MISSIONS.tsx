@@ -43,7 +43,8 @@ const MISSIONS: React.FC = () => {
         // Map each Hive task onto a card. Only fields the task really carries are
         // set: a missing priority, progress or created date stays missing and the
         // card shows nothing for it. Nothing is defaulted to a made-up value.
-        const transformedMissions: Mission[] = (Array.isArray(data) ? data : []).map((mission: any, index: number) => ({
+        const transformedMissions: Mission[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped /v11/tasks rows; every field is read defensively below
+        (Array.isArray(data) ? data : []).map((mission: any, index: number) => ({
           id: mission.id != null ? String(mission.id) : `task-${index}`,
           name: mission.name || mission.title || 'Untitled task',
           description: mission.description || mission.details || '',

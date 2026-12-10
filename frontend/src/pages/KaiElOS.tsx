@@ -303,7 +303,7 @@ export default function KaiElOS() {
 
       {navOpen && (
         <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setNavOpen(false)} />
+          <div className="absolute inset-0 bg-black/60" role="presentation" onClick={() => setNavOpen(false)} />
           <div className="relative h-full animate-slideIn">
             <LeftNav activeSection={activeSection} onSelect={handleSelect} onCommune={openCommune} />
           </div>
@@ -319,7 +319,7 @@ export default function KaiElOS() {
 
       {communeOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setCommuneOpen(false)} />
+          <div className="absolute inset-0 bg-black/60" role="presentation" onClick={() => setCommuneOpen(false)} />
           <div className="relative max-h-[85vh] rounded-t-2xl bg-void-900 border-t border-white/10 flex flex-col overflow-y-auto p-3 gap-3">
             <div className="flex items-center justify-between">
               <span className="font-display text-gold tracking-wide text-sm">Commune</span>
