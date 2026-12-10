@@ -72,10 +72,10 @@ function DiffBlock({ p }: { p: Proposal }) {
         )}
       </div>
       {check.startsWith('failed') && (
-        <div className="text-[10px] text-red-300/80">{check}</div>
+        <div className="text-[10px] text-red-300">{check}</div>
       )}
       <details className="text-xs">
-        <summary className="cursor-pointer text-cyan-glow/80 select-none">View diff</summary>
+        <summary className="cursor-pointer text-cyan-glow select-none">View diff</summary>
         <pre className="mt-1 max-h-64 overflow-auto rounded bg-black/40 p-2 text-[10px] text-slate-300 whitespace-pre-wrap">
           {p.diff}
         </pre>
@@ -241,7 +241,7 @@ export default function ProposalsPanel() {
           real lie, so this banner is gated on BOTH being unavailable. */}
       {!authBound && !accessEmail && (
         <div className="rounded-lg border border-amber-400/20 bg-void-800/60 p-3 text-xs text-slate-400 space-y-1">
-          <div className="text-amber-300/90 uppercase tracking-widest text-[10px] mb-1">
+          <div className="text-amber-300 uppercase tracking-widest text-[10px] mb-1">
             Founder — nothing can be decided yet
           </div>
           <div>No <code className="text-cyan-glow">FOUNDER_KEY</code> is bound and no Cloudflare
@@ -257,7 +257,7 @@ export default function ProposalsPanel() {
         // The actual security feature (2026-08-18): once Access is live, the raw
         // key is never asked for again in the browser — it only matters for CI
         // now. No key field rendered at all in this state.
-        <div className="text-xs text-emerald-300/90">
+        <div className="text-xs text-emerald-300">
           Signed in as <strong>{accessEmail}</strong> (Cloudflare Access) — no key needed.
         </div>
       ) : (
@@ -431,7 +431,7 @@ export default function ProposalsPanel() {
               {/* An Elder's veto reason. If this is present the Queen wanted to approve
                   and Ma'at or Solomon objected — the founder should always see why. */}
               {p.elder_note && (
-                <div className="text-amber-300/80 border-l-2 border-amber-400/40 pl-2">
+                <div className="text-amber-300 border-l-2 border-amber-400/40 pl-2">
                   Elders' Council: {p.elder_note}
                 </div>
               )}
@@ -439,7 +439,7 @@ export default function ProposalsPanel() {
               {/* modifies_id is only ever set on the NEW row a modify/counter-propose
                   created — points back at the original it replaced (task 22, 2026-08-14). */}
               {typeof p.modifies_id === 'number' && (
-                <div className="text-cyan-glow/80">Counter-proposes #{p.modifies_id}</div>
+                <div className="text-cyan-glow">Counter-proposes #{p.modifies_id}</div>
               )}
               <DiffBlock p={p} />
             </div>

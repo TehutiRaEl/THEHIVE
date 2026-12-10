@@ -7,7 +7,7 @@ export default function BodyLineagePanel() {
   return (
     <div className="max-w-2xl space-y-5 text-sm leading-relaxed">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full border border-emerald-400/40 text-emerald-300 bg-emerald-400/10">
+        <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full border border-emerald-400/40 text-emerald-300 bg-emerald-400/5">
           Option A · Stream-1 lineage path
         </span>
         <span className="text-[10px] text-slate-500">planning only — no entity formed</span>
@@ -24,7 +24,7 @@ export default function BodyLineagePanel() {
         <ul className="space-y-1.5 text-slate-400">
           <li><span className="text-slate-200">Sufism</span> — real mystical epistemology; not a sham</li>
           <li><span className="text-slate-200">Moslem / Moorish Stream 1</span> — history, treaty tradition, scholarship</li>
-          <li><span className="text-amber-300/90">Stream 2 rejected</span> — no “courts have no jurisdiction” doctrine</li>
+          <li><span className="text-amber-300">Stream 2 rejected</span> — no “courts have no jurisdiction” doctrine</li>
           <li><span className="text-slate-200">Kemetic + alchemical</span> — 14 layers & recursive loop as recovered grammar</li>
         </ul>
       </section>
@@ -52,11 +52,11 @@ export default function BodyLineagePanel() {
       </section>
 
       <section className="rounded-lg border border-amber-400/20 bg-void-800/50 p-4 space-y-2">
-        <h3 className="text-[10px] uppercase tracking-widest text-amber-300/80">508(c)(1)(A) honesty</h3>
+        <h3 className="text-[10px] uppercase tracking-widest text-amber-300">508(c)(1)(A) honesty</h3>
         <ul className="space-y-1.5 text-slate-400">
           <li>Not “508C18” — Code is <strong className="text-slate-200">§508(c)(1)(A)</strong></li>
           <li>Churches need not file Form 1023 to be treated as 501(c)(3) <em>if they truly are churches</em></li>
-          <li><strong className="text-amber-300/90">Not</strong> a separate magical status; <strong className="text-amber-300/90">not</strong> IRS immunity</li>
+          <li><strong className="text-amber-300">Not</strong> a separate magical status; <strong className="text-amber-300">not</strong> IRS immunity</li>
           <li>Sincerity + no private inurement still required</li>
           <li>See <code className="text-cyan-glow text-xs">docs/research/508c1a-church-exemption-research.md</code></li>
         </ul>
@@ -72,7 +72,7 @@ export default function BodyLineagePanel() {
         </ul>
       </section>
 
-      <p className="text-[11px] text-amber-300/70 border-t border-white/5 pt-3">
+      <p className="text-[11px] text-amber-300 border-t border-white/5 pt-3">
         This panel does not create a church, tax exemption, or legal entity. Option A is a planning
         commitment to sincerity and Stream-1 lineage. Counsel required before any filing.
       </p>

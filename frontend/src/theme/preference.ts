@@ -80,3 +80,20 @@ const get = () => snapshot;
 export function useDisplayPreferences() {
   return useSyncExternalStore(subscribe, get, get);
 }
+
+// SMIL <animate> elements inside SVG ignore both the CSS rules for "Animations off" and the device's
+// reduce-motion setting, so the graph and the sigil ask this before drawing them. Motion is allowed
+// only when the founder has not turned Animations off AND the device has not asked for reduced motion.
+const reduceMedia = () => (typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null);
+
+function subscribeMotion(l: () => void) {
+  const m = reduceMedia();
+  const off = subscribe(l);
+  m?.addEventListener?.('change', l);
+  return () => { off(); m?.removeEventListener?.('change', l); };
+}
+const motionNow = () => get().animations && !reduceMedia()?.matches;
+
+export function useMotionAllowed(): boolean {
+  return useSyncExternalStore(subscribeMotion, motionNow, () => true);
+}

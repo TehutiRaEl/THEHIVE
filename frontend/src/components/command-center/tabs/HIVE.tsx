@@ -42,15 +42,15 @@ const HIVE: React.FC = () => {
           </div>
 
           <div className="dashboard-card">
-            <h2>Agents <span style={{ opacity: 0.6, fontSize: 13 }}>({hive.agents.length})</span></h2>
+            <h2>Agents <span style={{ opacity: 0.9, fontSize: 13 }}>({hive.agents.length})</span></h2>
             {hive.agents.length === 0 ? (
-              <p style={{ opacity: 0.6 }}>{hive.loading ? 'loading…' : 'no agents reachable'}</p>
+              <p style={{ opacity: 0.9 }}>{hive.loading ? 'loading…' : 'no agents reachable'}</p>
             ) : (
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {hive.agents.map((a) => (
                   <li key={a.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0' }}>
                     <span>⬡ {a.name}</span>
-                    {a.elo != null && <span style={{ opacity: 0.7 }}>{a.elo} ELO</span>}
+                    {a.elo != null && <span style={{ opacity: 0.9 }}>{a.elo} ELO</span>}
                   </li>
                 ))}
               </ul>
@@ -58,9 +58,9 @@ const HIVE: React.FC = () => {
           </div>
 
           <div className="dashboard-card">
-            <h2>Arena <span style={{ opacity: 0.6, fontSize: 13 }}>({hive.challenges.length})</span></h2>
+            <h2>Arena <span style={{ opacity: 0.9, fontSize: 13 }}>({hive.challenges.length})</span></h2>
             {hive.challenges.length === 0 ? (
-              <p style={{ opacity: 0.6 }}>no active challenges</p>
+              <p style={{ opacity: 0.9 }}>no active challenges</p>
             ) : (
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {hive.challenges.slice(0, 4).map((c) => (
@@ -91,14 +91,14 @@ const HIVE: React.FC = () => {
         <section className="recent-activity">
           <h2>Heartbeat — what the hive did on its own</h2>
           {hive.pulse.length === 0 ? (
-            <p style={{ opacity: 0.6 }}>
+            <p style={{ opacity: 0.9 }}>
               {hive.loading ? 'loading…' : 'no pulse yet — the cron fills this every 30 min'}
             </p>
           ) : (
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {hive.pulse.slice(0, 6).map((p, i) => (
                 <li key={i} style={{ padding: '5px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <span style={{ opacity: 0.55, fontSize: 12, marginRight: 8 }}>
+                  <span style={{ opacity: 0.9, fontSize: 12, marginRight: 8 }}>
                     {(p.ts || '').slice(5, 16).replace('T', ' ')}
                   </span>
                   <span style={{ fontSize: 13 }}>{p.detail}</span>

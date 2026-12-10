@@ -146,7 +146,7 @@ export function LiveArenaViewer({ challengeId, autoPlay = false }: Props) {
         </button>
         <span>Tick {currentMeta?.tick ?? 0}/30</span>
         {currentMeta?.leading && <span style={{ color: '#f59e0b' }}>Leading: {currentMeta.leading}</span>}
-        <span style={{ marginLeft: 'auto', opacity: 0.5 }}>
+        <span style={{ marginLeft: 'auto', opacity: 0.85 }}>
           {frames.length ? `${frames.length} frames loaded` : challengeId ? 'No frames — run projection first' : 'Select a challenge'}
         </span>
       </div>

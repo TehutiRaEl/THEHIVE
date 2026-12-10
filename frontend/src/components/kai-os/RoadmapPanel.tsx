@@ -22,7 +22,7 @@ function OpenDocLink({ label, onClick }: { label: string; onClick?: () => void }
     <button
       type="button"
       onClick={onClick}
-      className="text-xs text-cyan-glow hover:text-cyan-glow/80 hover:underline"
+      className="text-xs text-cyan-glow hover:text-cyan-glow hover:underline"
     >
       {label} →
     </button>

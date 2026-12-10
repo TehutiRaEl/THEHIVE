@@ -91,7 +91,7 @@ function LegalGuildQA() {
 
   return (
     <div className="rounded-lg border border-gold/20 bg-void-800/60 p-3 mb-6 space-y-3">
-      <h3 className="text-[11px] uppercase tracking-widest text-gold/80">Ask the Legal Guild</h3>
+      <h3 className="text-[11px] uppercase tracking-widest text-gold">Ask the Legal Guild</h3>
       <p className="text-xs text-slate-500 leading-relaxed">
         A real research assistant, not a licensed attorney — it cites the kind of source that
         would confirm an answer (Cornell LII, Bouvier's, actual code sections) rather than
@@ -120,7 +120,7 @@ function LegalGuildQA() {
           {provider && <p className="text-[10px] text-slate-600">via {provider}</p>}
         </div>
       )}
-      <p className="text-[10px] text-amber-300/80 border-t border-white/5 pt-2">
+      <p className="text-[10px] text-amber-300 border-t border-white/5 pt-2">
         Not a lawyer. Not legal advice. For anything with real stakes, consult licensed counsel.
       </p>
     </div>
@@ -143,7 +143,7 @@ export default function LegalLearning() {
       <div className="flex flex-col gap-5">
         {GROUPS.map((g) => (
           <div key={g.heading}>
-            <h3 className="text-[11px] uppercase tracking-widest text-gold/80 mb-2">{g.heading}</h3>
+            <h3 className="text-[11px] uppercase tracking-widest text-gold mb-2">{g.heading}</h3>
             <div className="flex flex-col gap-1.5">
               {g.links.map((l) => (
                 <a

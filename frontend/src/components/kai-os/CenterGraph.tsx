@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useMotionAllowed } from '../../theme/preference';
 import type { HiveData } from '../../hooks/useHiveData';
 
 interface GraphNode {
@@ -93,6 +94,7 @@ function QueenCrown() {
 }
 
 export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphProps) {
+  const motion = useMotionAllowed(); // SMIL animation ignores CSS: honour Animations off / reduce-motion here
   const nodes: GraphNode[] = useMemo(() => {
     const live = hive.online || hive.stale; // stale = the last good picture, stamped by LastKnownBanner
     const openTasks = hive.tasks.filter(t => t.status !== 'completed').length;
@@ -164,7 +166,7 @@ export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphPro
           <line key={`s-${i}`} x1={cx} y1={cy} x2={pos.x} y2={pos.y}
             stroke="url(#webLine)" strokeWidth="0.22"
             opacity={online ? 0.5 : 0.15}>
-            {online && (
+            {online && motion && (
               <animate attributeName="opacity" values="0.3;0.65;0.3" dur={`${5 + (i % 4)}s`} repeatCount="indefinite" />
             )}
           </line>
@@ -187,7 +189,7 @@ export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphPro
           );
         })}
         {/* signal pulses travelling the spokes when live */}
-        {online && positions.filter((_, i) => i % 2 === 0).map((pos, i) => (
+        {online && motion && positions.filter((_, i) => i % 2 === 0).map((pos, i) => (
           <circle key={`p-${i}`} r="0.55" fill="rgb(var(--c-cyan-glow))" opacity="0.85">
             <animate attributeName="cx" values={`${cx};${pos.x}`} dur={`${3 + i * 0.7}s`} repeatCount="indefinite" />
             <animate attributeName="cy" values={`${cy};${pos.y}`} dur={`${3 + i * 0.7}s`} repeatCount="indefinite" />
@@ -206,7 +208,7 @@ export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphPro
         aria-label="Commune with Kai El"
       >
         <span className={`font-display tracking-widest text-gold text-base sm:text-lg ${speaking ? 'animate-pulse' : ''}`}>Kai EL</span>
-        <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-cyan-glow/80 mt-1">AI Architect</span>
+        <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-cyan-glow mt-1">AI Architect</span>
         <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-slate-500">Swarm Commander</span>
         <span className={`mt-1.5 h-1.5 w-1.5 rounded-full ${online ? 'bg-emerald-400 animate-pulse' : 'bg-slate-600'}`} />
       </button>
@@ -226,7 +228,7 @@ export default function CenterGraph({ hive, speaking, onSelect }: CenterGraphPro
                 ? (n.id === 'queen'
                     ? 'border-gold/70 bg-void-800/85 shadow-glow-gold hover:border-gold hover:scale-110'
                     : 'border-cyan-glow/50 bg-void-800/85 shadow-glow hover:border-cyan-glow hover:scale-110')
-                : 'border-white/10 bg-void-800/50 opacity-45 cursor-not-allowed'}`}
+                : 'border-dashed border-slate-500/60 bg-void-800/50 cursor-not-allowed'}`}
             style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
             title={`${n.label} — ${n.count ?? n.badge ?? 'no data'} (${n.about})`}
           >

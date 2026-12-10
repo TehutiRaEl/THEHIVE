@@ -23,16 +23,16 @@ export default function BottomActivityFeed({ hive }: BottomActivityFeedProps) {
   ];
 
   return (
-    <div className="flex items-stretch gap-4 px-4 py-2 bg-void-900/95 border-t border-white/5 text-[11px] font-body overflow-hidden">
+    <div className="flex flex-wrap sm:flex-nowrap items-stretch gap-x-4 gap-y-1 px-4 py-2 bg-void-900/95 border-t border-white/5 text-[11px] font-body overflow-hidden">
       {columns.map((c) => (
-        <div key={c.label} className={`flex flex-col justify-center ${c.wide ? 'flex-1 min-w-0' : 'shrink-0 w-28'}`}>
-          <span className="text-slate-500 uppercase tracking-wider text-[9px]">{c.label}</span>
+        <div key={c.label} className={`flex flex-col justify-center ${c.wide ? 'flex-1 min-w-[8rem] sm:min-w-0' : 'shrink-0 w-28'}`}>
+          <span className="text-slate-500 uppercase tracking-wider text-[9px] whitespace-nowrap">{c.label}</span>
           <span className={`${c.color} truncate`} title={typeof c.value === 'string' ? c.value : undefined}>
             {c.value}
           </span>
         </div>
       ))}
-      <div className="ml-auto flex items-center gap-2 shrink-0 text-slate-500">
+      <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-2 shrink-0 text-slate-500">
         <span className={`h-1.5 w-1.5 rounded-full ${hive.online ? 'bg-emerald-400' : 'bg-red-500'}`} />
         {hive.online ? 'All systems operational' : 'Degraded — see Debugger'}
       </div>

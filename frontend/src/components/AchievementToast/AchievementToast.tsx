@@ -169,7 +169,7 @@ export default function AchievementToast({
                   onClick={() => setIsVisible(false)}
                   className="p-1.5 rounded-lg hover:bg-black/20 transition-colors"
                 >
-                  <span className="text-lg text-white/70">×</span>
+                  <span className="text-lg text-slate-300">×</span>
                 </motion.button>
               </div>
 

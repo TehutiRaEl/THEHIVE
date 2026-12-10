@@ -26,7 +26,7 @@ export default function TopStatusBar({ hive, onOpenBiosystem, onOpenGatewayConso
     <header
       role="banner"
       aria-label="Hive status bar"
-      className="relative flex items-center gap-6 px-5 h-11 bg-void-900/80 backdrop-blur-xs text-xs font-body overflow-x-auto whitespace-nowrap"
+      className="relative flex items-center gap-6 px-5 h-11 bg-void-900/80 backdrop-blur-xs text-xs font-body overflow-x-auto whitespace-nowrap [mask-image:linear-gradient(to_right,#000_92%,transparent)] sm:[mask-image:none]"
     >
       {/* neon underline — the live wire under the status bar */}
       <div className="absolute bottom-0 left-0 right-0 h-px pointer-events-none" aria-hidden="true"

@@ -27,7 +27,7 @@ const WORLD: React.FC = () => {
         </header>
 
         <section className="world-overview">
-          <h2>World Overview <span style={{ opacity: 0.6, fontSize: 13 }}>(live from the Queen)</span></h2>
+          <h2>World Overview <span style={{ opacity: 0.9, fontSize: 13 }}>(live from the Queen)</span></h2>
           <div className="world-stats">
             <div className="stat-card">
               <h3>Colonies</h3>
@@ -53,14 +53,14 @@ const WORLD: React.FC = () => {
         </section>
 
         <section className="world-map">
-          <h2>Colonies <span style={{ opacity: 0.6, fontSize: 13 }}>(federation roster, live status via /v11/debug/colony-ping)</span></h2>
+          <h2>Colonies <span style={{ opacity: 0.9, fontSize: 13 }}>(federation roster, live status via /v11/debug/colony-ping)</span></h2>
           <ColonyGrid onSelect={(id) => { setSelectedColony(id); setShowColonyPanel(true); }} />
         </section>
 
         <section className="world-events">
-          <h2>Recent World Events <span style={{ opacity: 0.6, fontSize: 13 }}>(live heartbeat)</span></h2>
+          <h2>Recent World Events <span style={{ opacity: 0.9, fontSize: 13 }}>(live heartbeat)</span></h2>
           {hive.pulse.length === 0 ? (
-            <p style={{ opacity: 0.6 }}>{hive.loading ? 'loading…' : 'the hive has not pulsed yet — the heartbeat runs every 30 min'}</p>
+            <p style={{ opacity: 0.9 }}>{hive.loading ? 'loading…' : 'the hive has not pulsed yet — the heartbeat runs every 30 min'}</p>
           ) : (
             <ul className="event-list">
               {hive.pulse.slice(0, 8).map((p, i) => (

@@ -85,7 +85,7 @@ export default function FilesPanel() {
           shown on purpose.
         </p>
         <div className="rounded-lg border border-amber-400/20 bg-void-800/60 p-3 text-xs text-slate-400 space-y-1">
-          <div className="text-amber-300/90 uppercase tracking-widest text-[10px] mb-1">Founder — flip the switch (one time)</div>
+          <div className="text-amber-300 uppercase tracking-widest text-[10px] mb-1">Founder — flip the switch (one time)</div>
           <div><code className="text-cyan-glow">npx wrangler r2 bucket create hive-files</code></div>
           <div>then uncomment the <code className="text-cyan-glow">r2_buckets</code> block in <code className="text-cyan-glow">wrangler.jsonc</code> and push — this panel goes live on the next deploy.</div>
         </div>
