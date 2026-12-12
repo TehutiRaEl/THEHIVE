@@ -192,3 +192,11 @@ Constitution; `FABLE_DNA.md` is the portable genome and the newer governance chr
 `soul.md` doesn't cover. Probe production before claiming what's live — don't assume either
 backend or either frontend is "the" one without checking. Everything ships gated by
 F-001…F-006, and the founder holds anything irreversible.
+
+## Root map pointer (appended 2026-12-12, existing content above preserved verbatim)
+
+- Navigation for any AI provider: `ROOT_MAP.md` (human) + `root-map.json` (machine, v0.1.0), pinned to main `7b4af47599451f836fda1e574ae4d1e6919b6544`.
+- Route by question type there first; lifecycle state is honest (filed != wired != merged != verified-live) and gaps refuse invention.
+- This file and provider-named files are pointers to that map, not competing maps; rules above still govern.
+- Founder-only stops (constitution, money, publishing, switch flips, merges/deploys) are marked in the map and never overridden by a flag.
+- If main has moved materially past the pinned SHA, treat map lifecycle claims as stale until re-verified and re-pinned.
