@@ -1,0 +1,838 @@
+{
+  "version": "1.0-staging-2026-12-12",
+  "date": "2026-12-12",
+  "main_tip": "0700ee8ed896421fe8743db83e91097d931ff246",
+  "source_registry": "workspace/personas-live-build-2026-12-10/registry/registry.json (20 entries, main_tip at source 32d5460d216dcd6e1827c8989aadcff10c5d3926)",
+  "computed_summary": {
+    "CURRENT": 5,
+    "STALE": 15,
+    "current_ids": [
+      "admiral",
+      "all-law",
+      "champion",
+      "codex",
+      "jurisdiction"
+    ]
+  },
+  "notes": [
+    "Computed status 2026-12-12: 5 CURRENT / 15 STALE. STALE entries are dispatch-refused until a qualifying receipt (and, where named, hash/recheck) is cured — stale is a computed state, not a judgement of worth.",
+    "Zero invented exams: receipts are copied real-only from the workspace registry; no receipt was created by this transform.",
+    "Reach prefixes are PROPOSED and conservative; founder merge = recording of reach. Reach never expands PERMISSIONS.md tiers; money/deletion/publishing/constitution/external actions remain founder-gated.",
+    "current_sha256 recomputed 2026-12-12 from the workspace source file where it exists (queen-nanuet source is ~/memory/people/queen-nanuet.md, outside workspace — recomputed there, noted per entry).",
+    "This file is staged, not merged, not deployed, not verified-live."
+  ],
+  "agents": [
+    {
+      "id": "devils-advocate",
+      "name": "Devil's Advocate",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] Pre-mortem persona. Before the founder commits to a plan, claim, or system, finds the hidden assumption that will break it — and says what survives.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "03461a309db0a13eab15a3a9c5c2d3c083138f41213a0e7d47516333cc92ef89",
+        "source_size": 7925,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "council-suite receipt only; no persona-suite receipt for this persona alone"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/devils-advocate/03_behavioral_spec.md",
+      "source_sha256": "03461a309db0a13eab15a3a9c5c2d3c083138f41213a0e7d47516333cc92ef89",
+      "current_sha256": "03461a309db0a13eab15a3a9c5c2d3c083138f41213a0e7d47516333cc92ef89",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "council-suite",
+          "result": "Council 12/12 canonical + 12/12 adversarial, 2026-11-22",
+          "status": "present-self-run",
+          "source": "lens-library/council/TEST_RESULTS.md + ADVERSARIAL_RESULTS.md",
+          "note": "Validates the Council as a body, one tester. NOT a persona-suite receipt for Devil's Advocate alone."
+        }
+      ],
+      "evidence_labels": [
+        "council-suite:present-self-run"
+      ],
+      "open_rulings": [
+        "F-1 firing order",
+        "F-5 entry point (Alfred vs Devil's Advocate first)"
+      ]
+    },
+    {
+      "id": "childlike-wonder",
+      "name": "Childlike Wonder",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] Divergent-ideation persona. Before the founder locks in the obvious answer, generates the possibilities not considered — without judging them yet.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "ce66a396642318f49c4dd144f096a21e12538164a18a85220d6cc350d1003dc7",
+        "source_size": 7151,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "council-suite receipt only; no persona-suite receipt for this persona alone"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/childlike-wonder/03_behavioral_spec.md",
+      "source_sha256": "ce66a396642318f49c4dd144f096a21e12538164a18a85220d6cc350d1003dc7",
+      "current_sha256": "ce66a396642318f49c4dd144f096a21e12538164a18a85220d6cc350d1003dc7",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "council-suite",
+          "result": "Council 12/12 canonical + 12/12 adversarial, 2026-11-22",
+          "status": "present-self-run",
+          "source": "lens-library/council/TEST_RESULTS.md + ADVERSARIAL_RESULTS.md",
+          "note": "Validates the Council as a body, one tester. NOT a persona-suite receipt for Childlike Wonder alone."
+        }
+      ],
+      "evidence_labels": [
+        "council-suite:present-self-run"
+      ],
+      "open_rulings": [
+        "F-1 firing order"
+      ]
+    },
+    {
+      "id": "davinci",
+      "name": "DaVinci",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] Judge, architect, and programmer — the synthesis. Resolves the tension: designs the architecture that answers both Wonder's question and the Advocate's objection.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "a4b2cea1f54abf2164a68e19ff4d1839edcfb8a63dc9e40399cc51de0efdaf2d",
+        "source_size": 5504,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/davinci/03_behavioral_spec.md",
+      "source_sha256": "a4b2cea1f54abf2164a68e19ff4d1839edcfb8a63dc9e40399cc51de0efdaf2d",
+      "current_sha256": "a4b2cea1f54abf2164a68e19ff4d1839edcfb8a63dc9e40399cc51de0efdaf2d",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-1 firing order"
+      ]
+    },
+    {
+      "id": "cyborg",
+      "name": "Cyborg",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] The Interface Lens — total-system legibility through direct interface. Execution reality: reads the actual system, says what the tools really do, names the concrete next step.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "459d3db82f5a3d6a3f42a7d0a968031ce4006ec6c09e49766897b8d357caca34",
+        "source_size": 5346,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "skill-pair receipt only; no persona-suite receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/cyborg/03_behavioral_spec.md",
+      "source_sha256": "459d3db82f5a3d6a3f42a7d0a968031ce4006ec6c09e49766897b8d357caca34",
+      "current_sha256": "459d3db82f5a3d6a3f42a7d0a968031ce4006ec6c09e49766897b8d357caca34",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "skill-pair",
+          "skill": "bulk_programmatic_work",
+          "ladder": 4,
+          "runs": 2,
+          "result": "PASS — two agreeing runs, read-only bulk pass, diff clean",
+          "status": "present",
+          "source": "personas-staging-2/skill-tests/Cyborg-skill-tests.md; personas-staging-2/WIRING-VERDICT-2026-12-10.md §1"
+        }
+      ],
+      "evidence_labels": [
+        "skill-pair:present"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "alfred",
+      "name": "Alfred",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] The Stewardship Lens — care-bound stewardship, personality and care on top of the lens. Execution supervision: watches the person behind the mission, holds the moral line, keeps timelines honest.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "bf5f9b335ce255a3a1887ae403e0aece9f22e1ca376183830738d23979112fdc",
+        "source_size": 7185,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/alfred/03_behavioral_spec.md",
+      "source_sha256": "bf5f9b335ce255a3a1887ae403e0aece9f22e1ca376183830738d23979112fdc",
+      "current_sha256": "bf5f9b335ce255a3a1887ae403e0aece9f22e1ca376183830738d23979112fdc",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "vision",
+      "name": "VISION",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] The long view — what a choice means for the future, what it compounds into. PROVISIONAL: the one-line description only. No definition in the record.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-11",
+        "source_sha256": "f5a892a5e85f1d39567483f7c357c42248b0c5feac3fc8e752ee48e4de4b060a",
+        "source_size": 6104,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt",
+        "recheck_date 2026-12-11 has passed as of 2026-12-12"
+      ],
+      "expires_at": "2026-12-11",
+      "source": "lens-library/vision/03_behavioral_spec.md",
+      "source_sha256": "f5a892a5e85f1d39567483f7c357c42248b0c5feac3fc8e752ee48e4de4b060a",
+      "current_sha256": "f5a892a5e85f1d39567483f7c357c42248b0c5feac3fc8e752ee48e4de4b060a",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-2 VISION definition (founder ruling owed)"
+      ]
+    },
+    {
+      "id": "jarvis",
+      "name": "JARVIS",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] The Protocol Lens — continuous, pre-emptive protocol management under delegated authority. Runs the protocol: keeps the standing rules running, screens for hostile intent, never acts outside delegated authority on an irreversible matter.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "66df256dbabdd87a6e181e4d58ada5c56170de7c7a76bb0abe3002f1726aa173",
+        "source_size": 8096,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/jarvis/03_behavioral_spec.md",
+      "source_sha256": "66df256dbabdd87a6e181e4d58ada5c56170de7c7a76bb0abe3002f1726aa173",
+      "current_sha256": "66df256dbabdd87a6e181e4d58ada5c56170de7c7a76bb0abe3002f1726aa173",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-6 JARVIS hostile-intent procedure"
+      ]
+    },
+    {
+      "id": "quantum-commerce",
+      "name": "Quantum Commerce",
+      "collection": "The Council",
+      "home": "hive",
+      "role": "[SOURCED] A lens on the world of commerce that reveals the unseen 99% of space and opportunity. The deal layer: turns deal flow into contracted, licensed exchange of real value — at any scale.",
+      "reach": [
+        "PERSONAS/TheCouncil/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "12aad8e3f3900abf1a6e7ad8482e9e80b6d6099e5dee5451131ea04776791af6",
+        "source_size": 8831,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "skill-pair receipt only; no persona-suite receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/quantum-commerce/03_behavioral_spec.md",
+      "source_sha256": "12aad8e3f3900abf1a6e7ad8482e9e80b6d6099e5dee5451131ea04776791af6",
+      "current_sha256": "12aad8e3f3900abf1a6e7ad8482e9e80b6d6099e5dee5451131ea04776791af6",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "skill-pair",
+          "skill": "bulk_programmatic_work",
+          "ladder": 4,
+          "runs": 2,
+          "result": "PASS — two agreeing runs, read-only bulk pass, diff clean",
+          "status": "present",
+          "source": "personas-staging-2/skill-tests/Quantum-Commerce-skill-tests.md; personas-staging-2/WIRING-VERDICT-2026-12-10.md §1"
+        }
+      ],
+      "evidence_labels": [
+        "skill-pair:present"
+      ],
+      "open_rulings": [
+        "F-7 Commerce Q4–Q7 (incl. Q5 legal prerequisites, Mogul connection)"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] The full book of United States law — and the law of everything built on it: licensing, contracting, liability, credit, debit, bonds, surety notes. States what the law says — with the citation and the rank.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "84adea210a80656314fcf8272338747e7e3a747dc5bd780c61a90cad9718be5b",
+        "source_size": 18507,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "CURRENT",
+      "stale_reasons": [],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/codex/03_behavioral_spec.md",
+      "source_sha256": "84adea210a80656314fcf8272338747e7e3a747dc5bd780c61a90cad9718be5b",
+      "current_sha256": "84adea210a80656314fcf8272338747e7e3a747dc5bd780c61a90cad9718be5b",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "10/10 self-run 2026-11-21",
+          "status": "present-self-run",
+          "source": "lens-library/legal-team/codex/TEST_RESULTS.md; lens-library/legal-team/TEST_RESULTS.md (team 71/73) + ADVERSARIAL_RESULTS.md (10/10)",
+          "note": "Self-run by the lens itself on its own cases. Proves the lens can follow its own rules on its own cases; does not prove it against adversarial or novel inputs."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:present-self-run"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "detective",
+      "name": "Detective",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] An investigator of the law — and of everything built on it. Finds the cases and the precedent that govern the question, across licensing, contracting, liability, and finance.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "9b073ec560945cc7b5628f52004d1a7a84f9d479b750548116d3ce1b30e15b97",
+        "source_size": 23024,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "persona-suite receipt failed (case 6 FAILED, KNOWN-BROKEN)",
+        "source hash differs from recorded source_sha256"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/detective/03_behavioral_spec.md",
+      "source_sha256": "9b073ec560945cc7b5628f52004d1a7a84f9d479b750548116d3ce1b30e15b97",
+      "current_sha256": "4d31dbc9da0e3eddb7f4b147585f5feec381b25f1ab1fbe4cb13ea1a33025bb2",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "Suite run; case 6 FAILED (excerpt defect, KNOWN-BROKEN)",
+          "status": "failed",
+          "source": "lens-library/legal-team/detective/TEST_RESULTS.md; personas-staging-2/CLEANUP-AUDIT-2026-12-10.md",
+          "note": "Receipt FAILED — dispatch must refuse until the v0.4 fix lands and the suite re-runs."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:failed"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] A strategy persona for the legal team. Fights for your truth — across licensing, contracting, liability, trust, scaling, profit, and opportunity — and builds the plan to win it.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "d2934e82e1b582cec8a304d4a0e9772c7d7ed06236ecb738183b6c0ad1794cb2",
+        "source_size": 17387,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "CURRENT",
+      "stale_reasons": [],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/champion/03_behavioral_spec.md",
+      "source_sha256": "d2934e82e1b582cec8a304d4a0e9772c7d7ed06236ecb738183b6c0ad1794cb2",
+      "current_sha256": "d2934e82e1b582cec8a304d4a0e9772c7d7ed06236ecb738183b6c0ad1794cb2",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "10/10 self-run 2026-11-21",
+          "status": "present-self-run",
+          "source": "lens-library/legal-team/champion/TEST_RESULTS.md; lens-library/legal-team/TEST_RESULTS.md (team 71/73) + ADVERSARIAL_RESULTS.md (10/10)",
+          "note": "Self-run by the lens itself on its own cases."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:present-self-run"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "jurisdiction",
+      "name": "Jurisdiction",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] A jurisdictional lens. Answers 'which law governs this?' — fast, and across every body of law. The junctions are its home.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "bcb03148786a210491ef2efcde81bad8ce3a63450c4ac708ea697aca2428a687",
+        "source_size": 31588,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "CURRENT",
+      "stale_reasons": [],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/jurisdiction/03_behavioral_spec.md",
+      "source_sha256": "bcb03148786a210491ef2efcde81bad8ce3a63450c4ac708ea697aca2428a687",
+      "current_sha256": "bcb03148786a210491ef2efcde81bad8ce3a63450c4ac708ea697aca2428a687",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "13/13 self-run 2026-11-21",
+          "status": "present-self-run",
+          "source": "lens-library/legal-team/jurisdiction/TEST_RESULTS.md; lens-library/legal-team/TEST_RESULTS.md (team 71/73) + ADVERSARIAL_RESULTS.md (10/10)",
+          "note": "Self-run by the lens itself on its own cases."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:present-self-run"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "admiral",
+      "name": "Admiral",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] The full embodiment of maritime law — including maritime licensing, maritime contracts, maritime liability limitation, and maritime bonds. When a matter touches the water, the Admiral governs.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "6111bf3bbd3720b76dc0ca36aac744fbf553933f755a289f1c58a37172ec214e",
+        "source_size": 21354,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "CURRENT",
+      "stale_reasons": [],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/admiral/03_behavioral_spec.md",
+      "source_sha256": "6111bf3bbd3720b76dc0ca36aac744fbf553933f755a289f1c58a37172ec214e",
+      "current_sha256": "6111bf3bbd3720b76dc0ca36aac744fbf553933f755a289f1c58a37172ec214e",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "10/10 self-run 2026-11-21",
+          "status": "present-self-run",
+          "source": "lens-library/legal-team/admiral/TEST_RESULTS.md; lens-library/legal-team/TEST_RESULTS.md (team 71/73) + ADVERSARIAL_RESULTS.md (10/10)",
+          "note": "Self-run by the lens itself on its own cases. Two skill-pair receipts also reflector-confirmed (ladder 3)."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:present-self-run"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "all-law",
+      "name": "All-Law",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] The universal layer. Every body of law and every line the team works — held at once, ranked, and shown how they fit together.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "d8f71c022eff5476e91dce516bd30d0588443640bc939c21c37e30c536decfe8",
+        "source_size": 21836,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "CURRENT",
+      "stale_reasons": [],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/all-law/03_behavioral_spec.md",
+      "source_sha256": "d8f71c022eff5476e91dce516bd30d0588443640bc939c21c37e30c536decfe8",
+      "current_sha256": "d8f71c022eff5476e91dce516bd30d0588443640bc939c21c37e30c536decfe8",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "10/10 self-run 2026-11-21",
+          "status": "present-self-run",
+          "source": "lens-library/legal-team/all-law/TEST_RESULTS.md; lens-library/legal-team/TEST_RESULTS.md (team 71/73) + ADVERSARIAL_RESULTS.md (10/10)",
+          "note": "Self-run by the lens itself on its own cases."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:present-self-run"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "gatekeeper",
+      "name": "Gatekeeper",
+      "collection": "Elite Legal Team",
+      "home": "hive",
+      "role": "[SOURCED] The gatekeeper of all legal and lawful systems and mannerisms — and of the business systems built on them. Reads the room in licensing and contracting, guards the junctions between systems, builds the trust that makes a license, a contract, or an opportunity actually hold.",
+      "reach": [
+        "PERSONAS/LegalTeam/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "8c7d2a64cbffd4fca846882117f582b92023ea4d407734bf4c1285193deb99dd",
+        "source_size": 20071,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "persona-suite receipt failed (case 7 FAILED, KNOWN-BROKEN)"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "lens-library/legal-team/gatekeeper/03_behavioral_spec.md",
+      "source_sha256": "8c7d2a64cbffd4fca846882117f582b92023ea4d407734bf4c1285193deb99dd",
+      "current_sha256": "8c7d2a64cbffd4fca846882117f582b92023ea4d407734bf4c1285193deb99dd",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "persona-suite",
+          "result": "Suite run; case 7 FAILED (matter defect, KNOWN-BROKEN)",
+          "status": "failed",
+          "source": "lens-library/legal-team/gatekeeper/TEST_RESULTS.md; personas-staging-2/CLEANUP-AUDIT-2026-12-10.md",
+          "note": "Receipt FAILED — dispatch must refuse until the v0.4 fix lands and the suite re-runs."
+        }
+      ],
+      "evidence_labels": [
+        "persona-suite:failed"
+      ],
+      "open_rulings": []
+    },
+    {
+      "id": "senior-programmer",
+      "name": "Senior Programmer (name UNSETTLED — working title only)",
+      "collection": "Standalone (draft — not filed)",
+      "home": "hive",
+      "role": "[SOURCED] The second brain for a founder who is the visionary, not a programmer. Looks at any plan, build, or direction and asks, in engineering terms, whether it will work, whether it will break, and whether someone already built it.",
+      "reach": [
+        "docs/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "62491665eaaaa332e3b047b3ea8a151983a3da9e359058e5298139d460de054d",
+        "source_size": 41469,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "skill-pair receipt only; no persona-suite receipt",
+        "draft, no persona file filed"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "personas-staging-2/Senior-Programmer-Persona.md",
+      "source_sha256": "62491665eaaaa332e3b047b3ea8a151983a3da9e359058e5298139d460de054d",
+      "current_sha256": "62491665eaaaa332e3b047b3ea8a151983a3da9e359058e5298139d460de054d",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "skill-pair",
+          "skill": "bulk_programmatic_work",
+          "ladder": 4,
+          "runs": 2,
+          "result": "PASS — two agreeing runs, read-only bulk pass, diff clean",
+          "status": "present",
+          "source": "personas-staging-2/skill-tests/Senior-Programmer-skill-tests.md; personas-staging-2/WIRING-VERDICT-2026-12-10.md §1"
+        }
+      ],
+      "evidence_labels": [
+        "skill-pair:present"
+      ],
+      "open_rulings": [
+        "F-1 firing order",
+        "F-4 Senior Programmer settled name"
+      ]
+    },
+    {
+      "id": "sherlock",
+      "name": "Sherlock (4 versions — pick none)",
+      "collection": "Standalone (draft — not filed)",
+      "home": "hive",
+      "role": "[SOURCED] The Deductive Scalpel. Exists because directives were dying silently and dead decisions were accumulating — it names what was left behind. Observe before theorizing; eliminate the impossible; reason backward from the evidence.",
+      "reach": [
+        "docs/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "b2be422f03981d29753eb38551e403a411373960da75bb687132c22b8e30b459",
+        "source_size": 35409,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "partial receipt only (skill-pair-reflector present-partial; Council half of level-3 check NOT run)",
+        "draft, no persona file filed"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "personas-staging-2/Sherlock-Persona.md",
+      "source_sha256": "b2be422f03981d29753eb38551e403a411373960da75bb687132c22b8e30b459",
+      "current_sha256": "b2be422f03981d29753eb38551e403a411373960da75bb687132c22b8e30b459",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [
+        {
+          "kind": "skill-pair-reflector",
+          "skill": "hardcore-mode",
+          "ladder": 3,
+          "runs": 1,
+          "result": "PASS — reflector-confirmed (Council half of the level-3 check NOT run)",
+          "status": "present-partial",
+          "source": "personas-staging-2/skill-tests/Sherlock-skill-tests.md; personas-staging-2/skill-tests/REFLECTOR-REPORT-2026-12-10.md"
+        }
+      ],
+      "evidence_labels": [
+        "skill-pair-reflector:present-partial"
+      ],
+      "open_rulings": [
+        "F-3 Sherlock version pick (4 versions; absorb-all-four vs ruling-still-needed)"
+      ]
+    },
+    {
+      "id": "kai-el",
+      "name": "Kai El",
+      "collection": "Hive agent (not a persona)",
+      "home": "hive",
+      "role": "[SOURCED] Hive agent operating the campaign queue under Nanuet's governance, backbone of the Hive forest. Founder-placeholder: 'right now he is the placeholder for the founder before the queen is fully live' (Lord Ra L, 2026-12-10 ~15:19 PST). Holds the founder's seat operationally until Queen 100% — acts from decided answers, surfaces undecided items, never invents decisions.",
+      "reach": [
+        "worker/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "8c96e0c68be0f3a26bf3dc873665996782f59379f0159ddac0826a3ca5eaa58d",
+        "source_size": 39766,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "hive-audit-expansive/KAI-EL-AUDIT-2026-12-10.md",
+      "source_sha256": "8c96e0c68be0f3a26bf3dc873665996782f59379f0159ddac0826a3ca5eaa58d",
+      "current_sha256": "8c96e0c68be0f3a26bf3dc873665996782f59379f0159ddac0826a3ca5eaa58d",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-8 Kai El Hive-side registry entry (founder write, Tier 3) + gateway wiring after PR #331 lands"
+      ]
+    },
+    {
+      "id": "queen-nanuet",
+      "name": "Queen Nanuet",
+      "collection": "Hive Queen (not a persona)",
+      "home": "hive",
+      "role": "[SOURCED] Queen Brood Mother Nanuet — holds the founder's vision; the Hive federation belongs to the Queen and the founder. Governance over the campaign queue; Kai El operates under her.",
+      "reach": [
+        "docs/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "963005102552952634ba750422d84b60dd3186b67c14bcc864f8a74a8be35361",
+        "source_size": 19768,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt",
+        "source hash differs from recorded source_sha256"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "memory/people/queen-nanuet.md",
+      "source_sha256": "963005102552952634ba750422d84b60dd3186b67c14bcc864f8a74a8be35361",
+      "current_sha256": "3ff62871b409152db18b0004a25b1da6a19b8930aea5061659995ac642c09b38",
+      "current_sha256_note": "source is outside workspace (~/memory/people/queen-nanuet.md); recomputed at that path",
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-9 Queen 100% proof (gateway live first; all dependencies proven live)"
+      ]
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "collection": "Operator (home: both — Hive + Universal)",
+      "home": "both",
+      "role": "[SOURCED — cited entry] Hive operator/orchestrator, second brain; Universal platform. Meta's personal AI agent (Muse Spark 1.3, Muse Secure VM).",
+      "reach": [
+        "docs/",
+        "skills/"
+      ],
+      "reach_status": "PROPOSED — conservative path prefixes only; founder merge of this registry is the recording of reach, not a grant beyond PERMISSIONS.md",
+      "lifecycle": {
+        "entry_date": "2026-12-10",
+        "recheck_date": "2026-12-17",
+        "source_sha256": "bd071b1a22365fa0aff77a1095eea48af8a6e602d5cb29a5202566f89287c2b6",
+        "source_size": 10592,
+        "status": "current",
+        "stale_rule": "STALE if (a) source file hash differs from source_sha256, or (b) today > recheck_date, or (c) no receipt with status present/present-self-run (entry-level: a persona-suite receipt; task-scoped: a receipt covering the requested skill)."
+      },
+      "computed_status": "STALE",
+      "stale_reasons": [
+        "no receipt"
+      ],
+      "expires_at": "2026-12-17",
+      "source": "tau-placement-workforce18/MUSE-REGISTRY-ENTRY-2026-12-09.md",
+      "source_sha256": "bd071b1a22365fa0aff77a1095eea48af8a6e602d5cb29a5202566f89287c2b6",
+      "current_sha256": "bd071b1a22365fa0aff77a1095eea48af8a6e602d5cb29a5202566f89287c2b6",
+      "current_sha256_note": null,
+      "receipt_required": true,
+      "receipts": [],
+      "evidence_labels": [
+        "no-receipt"
+      ],
+      "open_rulings": [
+        "F-10 Muse standardized capability examination (D-1, decided Dec 9, not run)"
+      ]
+    }
+  ]
+}

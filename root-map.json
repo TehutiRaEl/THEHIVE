@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "pinned_sha": "7b4af47599451f836fda1e574ae4d1e6919b6544",
+  "pinned_sha": "0700ee8ed896421fe8743db83e91097d931ff246",
   "routes": [
     {
       "question_type": "constitution-law",
@@ -68,7 +68,7 @@
     {
       "question_type": "visionary-logs",
       "destination": "Project_file/Founders Visonary Folder/Visionary-Conversation-logs/",
-      "local_context": "Spelling 'Visonary' is literal, do not fix silently; 6 dated logs Nov 26-Dec 10 merged PR #300 + older Log(1)-Log(5); 2026-12-12 log in PR #333 unmerged",
+      "local_context": "Spelling 'Visonary' is literal, do not fix silently; 6 dated logs Nov 26-Dec 10 merged PR #300 + older Log(1)-Log(5); 2026-12-12 log merged PR #333; root map merged PR #334",
       "lifecycle": "merged",
       "stop": "none"
     },
@@ -103,9 +103,9 @@
     {
       "question_type": "harness-wiring",
       "destination": "harness/",
-      "local_context": "W1-W7 wiring, merge and deploy are founder-gated; nothing pushed/merged/deployed from workspace harness to Hive",
-      "lifecycle": "stale",
-      "stop": "founder-only"
+      "local_context": "Wiring build proposed in wiring PR 2026-12-12 (founder go for build+PR only, #333/#334 merged, open PRs none at re-pin); merge/deploy/switch flips remain founder-only; W7 separate D-H1, W5 hosting, W6 QB-8 live proof parked; not merged/deployed/verified-live",
+      "lifecycle": "draft",
+      "stop": "none"
     },
     {
       "question_type": "docs-lookup",
@@ -180,8 +180,8 @@
     {
       "question_type": "registry-identity",
       "destination": "docs/REGISTRY-UNIVERSAL-EXTENSION-2026-12-10.md",
-      "local_context": "Design merged PR #303; Hive registry entries 0/20, capability examinations 0 run; competing docs/AGENT_REGISTRY.md, SPORE_ROSTER.md, workspace 20-entry registry; decided shape: one registry, two homes (Q-026)",
-      "lifecycle": "merged",
+      "local_context": "Design merged PR #303; registry entries proposed in wiring PR (not merged), capability examinations 0 run, stale entries dispatch-refuse; competing docs/AGENT_REGISTRY.md, SPORE_ROSTER.md, workspace 20-entry registry; decided shape: one registry, two homes (Q-026)",
+      "lifecycle": "draft",
       "stop": "none"
     },
     {
@@ -202,7 +202,7 @@
       "question_type": "missing-information",
       "destination": "ROOT_MAP.md",
       "local_context": "Gaps section of this map; unknown stays unknown - report the gap, never invent a destination or home",
-      "lifecycle": "draft",
+      "lifecycle": "merged",
       "stop": "none"
     },
     {
@@ -246,6 +246,48 @@
       "local_context": "Never merge a PR - founder reviews and merges; done ladder compiles>tested>wired>merged>deployed>verified-live, name the level reached",
       "lifecycle": "merged",
       "stop": "founder-only"
+    },
+    {
+      "question_type": "entry-protocol",
+      "destination": "docs/ENTRY_PROTOCOL.md",
+      "local_context": "Front door for any AI provider: read ROOT_MAP.md, route by root-map.json, check PERMISSIONS.md stops before acting; entry-protocol wiring proposed in wiring PR, not merged/deployed/verified-live",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "platform-registry",
+      "destination": "docs/PLATFORM_REGISTRY.md",
+      "local_context": "Platforms vs roles are two registries; every platform entry needs an evidence label, zero capability claim without evidence; proposed in wiring PR, not merged",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "capability-assessment",
+      "destination": "docs/capability-ledger.json",
+      "local_context": "Capability examinations 0 run; no demonstrated evidence = unknown/refuse, never brand rank; domain router first, preference order second; proposed in wiring PR, not merged",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "working-state",
+      "destination": "docs/WORKING_STATE.md",
+      "local_context": "Continuity of working state across minds/sessions; proposed in wiring PR, not merged/deployed/verified-live; unknown state stays unknown, never invented",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "checkpoint",
+      "destination": "harness/hive_wiring.py",
+      "local_context": "Checkpoint round-trip must pass; broken checkpoint refuses naming keys, overwrite refused (fail closed); proposed in wiring PR, not merged",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "workforce-ops",
+      "destination": "harness/hive_wiring.py",
+      "local_context": "Workforce operations (handoffs, tasks, dispatch): invalid checkpoint blocks handoff, double-ownership refused, stale registry entries dispatch-refuse; proposed in wiring PR, not merged; external/money actions founder-only",
+      "lifecycle": "draft",
+      "stop": "none"
     }
   ],
   "gaps": [
@@ -267,7 +309,7 @@
     },
     {
       "topic": "registry-hive-entries",
-      "note": "Hive registry entries 0/20, capability examinations 0; Kai El cannot sign Hive-side, no registry entry"
+      "note": "Registry entries proposed in wiring PR (not merged), capability examinations 0 run; stale entries dispatch-refuse; Kai El cannot sign Hive-side until merged and proven"
     },
     {
       "topic": "gateway-not-verified-live",
@@ -295,7 +337,7 @@
     },
     {
       "topic": "harness-repo-vs-workspace",
-      "note": "Repo harness/ contents unverified; workspace harness is mirror; Hive wiring W1-W7 founder-gated, universality unproven"
+      "note": "Wiring build proposed in wiring PR 2026-12-12, not merged/deployed/verified-live; merge/deploy/switch founder-only; W7/W5/W6 parked; workspace harness is mirror, universality unproven"
     },
     {
       "topic": "frontend-canonical-surface",
@@ -327,7 +369,7 @@
     },
     {
       "topic": "root-clutter",
-      "note": "74 root entries at pinned SHA incl. loose reports (BRANCH_AUDIT, HIVE_AUDIT, REPO_SURVEY, SKILL_CENSUS x2, download, ErrorBoundary.tsx.) - each needs map/gap line on refresh"
+      "note": "74 root entries at prior pinned SHA (root-map files since merged #334) incl. loose reports (BRANCH_AUDIT, HIVE_AUDIT, REPO_SURVEY, SKILL_CENSUS x2, download, ErrorBoundary.tsx.) - each needs map/gap line on refresh"
     },
     {
       "topic": "queen-100-proof",
