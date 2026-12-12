@@ -34,3 +34,11 @@ Canonical text, scale rules, and how to verify the gate is wired:
   secrets, agent naming, and any overwrite of remote history.
 - **This container cannot reach `*.workers.dev`.** Production is only observable through the
   `edge-health-probe` GitHub Actions workflow — never claim live state without a run ID.
+
+## Root map pointer (appended 2026-12-12, existing content above preserved verbatim)
+
+- Navigation for any AI provider: `ROOT_MAP.md` (human) + `root-map.json` (machine, v0.1.0), pinned to main `7b4af47599451f836fda1e574ae4d1e6919b6544`.
+- Route by question type there first; lifecycle state is honest (filed != wired != merged != verified-live) and gaps refuse invention.
+- This file and provider-named files are pointers to that map, not competing maps; rules above still govern.
+- Founder-only stops (constitution, money, publishing, switch flips, merges/deploys) are marked in the map and never overridden by a flag.
+- If main has moved materially past the pinned SHA, treat map lifecycle claims as stale until re-verified and re-pinned.

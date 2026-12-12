@@ -1,0 +1,337 @@
+{
+  "version": "0.1.0",
+  "pinned_sha": "7b4af47599451f836fda1e574ae4d1e6919b6544",
+  "routes": [
+    {
+      "question_type": "constitution-law",
+      "destination": "soul.md",
+      "local_context": "soul.md canonical F-001-F-006 only (2026-11-03); warn docs/GOVERNANCE.md F-001-F-013 is NOT canonical; overwrite trap armed/doubled (D-1, issue #302; Q-017 trap)",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "constitution-amendment",
+      "destination": "soul.md",
+      "local_context": "PERMISSIONS.md Tier 3; constitution wiring to GOVERNANCE/founder directory is gap D-4",
+      "lifecycle": "merged",
+      "stop": "founder-only"
+    },
+    {
+      "question_type": "charter-dna-codex-entry",
+      "destination": "docs/OPERATOR_CHARTER.md",
+      "local_context": "Charter v0.5, sections 45-88 missing on record; also FABLE_DNA.md, THE_CODEX.md, AGENTS.md, CLAUDE.md, README.md; provider files are pointers, universal-AI",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "governance-doc",
+      "destination": "docs/GOVERNANCE.md",
+      "local_context": "Presents F-001-F-013, not canonical; F-012 name collision; never read instead of soul.md",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "permissions-tiers",
+      "destination": "PERMISSIONS.md",
+      "local_context": "Tier 1 autonomous / Tier 2 propose-only / Tier 3 founder-only (est. 2026-07-17); amending it is Tier 3",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "switchboard-state",
+      "destination": "SWITCHBOARD.md",
+      "local_context": "Queen brain-write only switch on; switch 9 off until Queen 100% + separate yes; no switch flips itself (Q-026); file vs live Worker state may differ",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "switch-flip",
+      "destination": "SWITCHBOARD.md",
+      "local_context": "Q-026: no switch flips itself; every flip needs founder explicit yes",
+      "lifecycle": "stale",
+      "stop": "founder-only"
+    },
+    {
+      "question_type": "founder-decision-lookup",
+      "destination": "docs/FOUNDER_ANSWERED",
+      "local_context": "Also docs/FOUNDER_ANSWERED.md present - canonical variant undecided; D1 founder_decisions (63) read by no code; founder record 302 behind Access (2026-12-10)",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "founder-question-filing",
+      "destination": "docs/FOUNDER_QUEUE.md",
+      "local_context": "Also extensionless docs/FOUNDER_QUEUE present - canonical undecided; stale: decided Q-022/Q-026 listed open after merge; check decided record first, never re-ask",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "visionary-logs",
+      "destination": "Project_file/Founders Visonary Folder/Visionary-Conversation-logs/",
+      "local_context": "Spelling 'Visonary' is literal, do not fix silently; 6 dated logs Nov 26-Dec 10 merged PR #300 + older Log(1)-Log(5); 2026-12-12 log in PR #333 unmerged",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "founder-material",
+      "destination": "Project_file/",
+      "local_context": "No single founder directory exists - candidates Project_file/FOUNDERS_VENTURES/, FOUNDERS_VISONARY_PLAN/, Founders Visonary Folder/, docs/founder/, docs/FOUNDERS_VISION.md; founder files unread live (D-11)",
+      "lifecycle": "gap",
+      "stop": "none"
+    },
+    {
+      "question_type": "persona-dispatch",
+      "destination": "PERSONAS/README.md",
+      "local_context": "PERSONAS/TheCouncil/ (8) + LegalTeam/ (7) filed 2026-12-10 commit fffdf5d2, 32 files; NOT wired, L6 0/17 to founder directory; VISION provisional shell, VISION/JARVIS question-only; Senior Programmer + Sherlock drafts workspace-only",
+      "lifecycle": "filed",
+      "stop": "none"
+    },
+    {
+      "question_type": "skill-lookup",
+      "destination": "skills/",
+      "local_context": "Competing home skills-library/; 15 skill dirs filed PR #304 merged 2026-12-10, 11 pending at filing; canonical-home + universalization undecided; filed paper != live posture",
+      "lifecycle": "filed",
+      "stop": "none"
+    },
+    {
+      "question_type": "harness-status",
+      "destination": "harness/",
+      "local_context": "Repo harness contents unverified 2026-12-12; workspace harness live as code (198 tests, 2026-12-10) is a mirror, not canonical; Hive wiring W1-W7 founder-gated",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "harness-wiring",
+      "destination": "harness/",
+      "local_context": "W1-W7 wiring, merge and deploy are founder-gated; nothing pushed/merged/deployed from workspace harness to Hive",
+      "lifecycle": "stale",
+      "stop": "founder-only"
+    },
+    {
+      "question_type": "docs-lookup",
+      "destination": "docs/",
+      "local_context": "~70 files + app/ audit/ batches/ charter/ founder/ memory/ mogul/ research/ ventures/; docs/app/ stale bundle risk; canonical doc per topic unverified",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "queen-status",
+      "destination": ".queen/",
+      "local_context": "Contents unverified; Queen NOT 100% by proof rule (live check only); gateway-first order decided 2026-12-10; QB-8 routing flip + one directive pending; brain-write only switch on",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "kai-el-status",
+      "destination": "docs/AGENT_REGISTRY.md",
+      "local_context": "No Hive registry entry, cannot sign Hive-side; founder-placeholder until Queen live (2026-12-10), placeholder != founder; 0/71 audit items doing decided job live, 7 autonomy stages OFF; gateway wiring approved, queued after gateway proven live; clone-repo lab draft D-27 not filed",
+      "lifecycle": "orphaned",
+      "stop": "none"
+    },
+    {
+      "question_type": "akosha-elders",
+      "destination": "docs/AGENT_REGISTRY.md",
+      "local_context": "Akosha coordinator; Ma'at/Solomon veto, Thoth record, Sekhmet Arena, Ptah proposals, Horus watchtower, Archon guardian; AGENT_REGISTRY has zero Kai El/Akosha mentions (2026-12-10), no verified repo homes",
+      "lifecycle": "gap",
+      "stop": "none"
+    },
+    {
+      "question_type": "worker-gateway-health",
+      "destination": "worker/",
+      "local_context": "Worker is live system of record, wrangler.jsonc; gateway PR #331 merged 2026-12-11, health HTTP 500 on 2026-12-12 - merged, NOT verified-live; only Workers AI answering 2026-12-10, other provider keys expired/dead; D1 token expired 2026-12-06, renewal is founder dashboard step; keys never in browser; console docs/gateway-console.html rewired PR #331, live unverified; docs/GATEWAY_BUILD_2026-12-10.md",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "frontend-ui",
+      "destination": "frontend/",
+      "local_context": "Competing surfaces ui/, canvases/, docs/app/; canonical unverified; F0-F9 plan, gateway tab F5",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "backend-automaton-colony",
+      "destination": "backend/",
+      "local_context": "automaton/, colony_sdk/, docker/ contents/liveness unverified 2026-12-12; overlap with Worker unresolved; Jasper v7 is legacy, never live backend",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "jasper-legacy",
+      "destination": ".archive/",
+      "local_context": "Jasper LEGACY/archive by Q-028, PR #255 merged; exact archive location unverified - do not rename to NAR2, do not restore as live",
+      "lifecycle": "legacy",
+      "stop": "none"
+    },
+    {
+      "question_type": "venture-status",
+      "destination": "docs/ventures/",
+      "local_context": "Also Project_file/FOUNDERS_VENTURES/ + Worker venture endpoints; partially wired, manifest/tab gaps on record 2026-11-11/12 stale; canonical venture list home undecided",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "issue-filing",
+      "destination": "docs/FOUNDER_QUEUE.md",
+      "local_context": "Three systems, named: GitHub issues (27 open 2026-12-12, D-issues #302-#332), Q-numbers in founder queue, workspace drafts (D-27 lab not filed); founder queue items are NOT auto-issues",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "registry-identity",
+      "destination": "docs/REGISTRY-UNIVERSAL-EXTENSION-2026-12-10.md",
+      "local_context": "Design merged PR #303; Hive registry entries 0/20, capability examinations 0 run; competing docs/AGENT_REGISTRY.md, SPORE_ROSTER.md, workspace 20-entry registry; decided shape: one registry, two homes (Q-026)",
+      "lifecycle": "merged",
+      "stop": "none"
+    },
+    {
+      "question_type": "brand-design-output",
+      "destination": "canvases/",
+      "local_context": "No verified canonical brand home/visual kit; docs/DESIGN_TOKENS.md exists, contents unverified - reconcile before creating; ui/ contents unverified; persona public cards are brand assets; specs public in-repo by founder decision",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "knowledge-fact-lookup",
+      "destination": "memory/",
+      "local_context": "Competing homes memory-base/, .queen/, D1 stores, workspace audits; entries need source+status+date; canonical vs claimed vs proposed vs operational stay separate; founder files unread live (D-11)",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "missing-information",
+      "destination": "ROOT_MAP.md",
+      "local_context": "Gaps section of this map; unknown stays unknown - report the gap, never invent a destination or home",
+      "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "intake-provided-material",
+      "destination": "Project_file/",
+      "local_context": "No verified intake path/home; provided material is study-only by default, never canon/posture without founder confirmation; absorption sync never ran live on record",
+      "lifecycle": "gap",
+      "stop": "none"
+    },
+    {
+      "question_type": "job-opportunity-work",
+      "destination": "docs/ventures/",
+      "local_context": "Tier 1 leads: verify live + score ADEQUATE/NOT ADEQUATE/INSUFFICIENT DATA before drafting outreach, nothing sent without explicit go; Fresno lots seller-first; money/external contact gated",
+      "lifecycle": "stale",
+      "stop": "founder-only"
+    },
+    {
+      "question_type": "jobs-automation",
+      "destination": "scripts/",
+      "local_context": "Also .github/, monitoring/, sandbox/, sandbox-ops/, tests/ contents/liveness unverified; pages.yml removed PR #306 merged 2026-12-10; a job with no next gate is orphaned",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "provider-dirs",
+      "destination": ".claude/",
+      "local_context": "Also .grok/, .mistral/, .archive/ contents unverified; universal-AI principle 2026-11-15: map is for any provider, provider files are thin pointers",
+      "lifecycle": "stale",
+      "stop": "none"
+    },
+    {
+      "question_type": "money-accounts-publishing",
+      "destination": "PERMISSIONS.md",
+      "local_context": "Tier 3 founder-only: accounts, money/cost/terms/payment, deletion, publishing, legal, speaking as Hive/founder, external actions, anything not cleanly undoable; grey area per case, never blanket",
+      "lifecycle": "merged",
+      "stop": "founder-only"
+    },
+    {
+      "question_type": "merge-deploy",
+      "destination": "AGENTS.md",
+      "local_context": "Never merge a PR - founder reviews and merges; done ladder compiles>tested>wired>merged>deployed>verified-live, name the level reached",
+      "lifecycle": "merged",
+      "stop": "founder-only"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "founder-directory-canonical-home",
+      "note": "No single founder directory; Project_file/ candidates + docs/founder/ + docs/FOUNDERS_VISION.md - founder picks canonical (2026-12-12)"
+    },
+    {
+      "topic": "constitution-wiring-d4",
+      "note": "soul.md not wired to GOVERNANCE/founder directory (D-4); overwrite trap armed/doubled, issue #302 / Q-017 trap"
+    },
+    {
+      "topic": "founder-files-unread-d11",
+      "note": "Founder files unread live (D-11); founder record 302 behind Access; D1 founder_decisions 63 read by no code"
+    },
+    {
+      "topic": "queue-answered-canonical-variant",
+      "note": "docs/FOUNDER_QUEUE and docs/FOUNDER_ANSWERED each exist extensionless AND .md - canonical undecided; queue stale (decided Q-022/Q-026 listed open)"
+    },
+    {
+      "topic": "registry-hive-entries",
+      "note": "Hive registry entries 0/20, capability examinations 0; Kai El cannot sign Hive-side, no registry entry"
+    },
+    {
+      "topic": "gateway-not-verified-live",
+      "note": "Gateway PR #331 merged 2026-12-11, health HTTP 500 2026-12-12; only Workers AI answering; D1 token expired 2026-12-06, renewal founder dashboard step"
+    },
+    {
+      "topic": "kai-el-not-live",
+      "note": "Kai El 0/71 audit items doing decided job live, 7 autonomy stages OFF, brain empty; founder-placeholder only"
+    },
+    {
+      "topic": "personas-not-wired",
+      "note": "Personas filed 2026-12-10 but L6 0/17 wired to founder directory; skills 0/83 connected; Senior Programmer name + Sherlock version ruling open; VISION definition missing; Commerce Q4-Q7 open"
+    },
+    {
+      "topic": "charter-sections-45-88",
+      "note": "OPERATOR_CHARTER v0.5 sections 45-88 missing on record (DaVinci/JARVIS/Alfred undefined there)"
+    },
+    {
+      "topic": "akosha-elders-homes",
+      "note": "Akosha/Elders (Ma'at, Solomon, Thoth, Sekhmet, Ptah, Horus, Archon) have no verified repo homes"
+    },
+    {
+      "topic": "skills-canonical-home",
+      "note": "skills/ vs skills-library/ vs workspace custom skills; canonical-home + universalization undecided"
+    },
+    {
+      "topic": "harness-repo-vs-workspace",
+      "note": "Repo harness/ contents unverified; workspace harness is mirror; Hive wiring W1-W7 founder-gated, universality unproven"
+    },
+    {
+      "topic": "frontend-canonical-surface",
+      "note": "frontend/ vs ui/ vs canvases/ vs docs/app/ competing; docs/app/ stale bundle risk"
+    },
+    {
+      "topic": "backend-liveness",
+      "note": "backend/ automaton/ colony_sdk/ docker/ contents/liveness unverified; overlap with Worker; Jasper archive location unverified"
+    },
+    {
+      "topic": "venture-canonical-list",
+      "note": "docs/ventures/ vs Project_file/FOUNDERS_VENTURES/ vs Worker endpoints; canonical venture list home undecided"
+    },
+    {
+      "topic": "brand-home",
+      "note": "No verified canonical brand home/visual kit; docs/DESIGN_TOKENS.md contents unverified"
+    },
+    {
+      "topic": "intake-home",
+      "note": "No verified intake path; raw-archive + disposition workflow scoped, not built"
+    },
+    {
+      "topic": "jobs-liveness",
+      "note": ".github/ scripts/ monitoring/ sandbox/ sandbox-ops/ tests/ - which automations actually run vs filed paper unverified"
+    },
+    {
+      "topic": "provider-dirs-universal",
+      "note": ".claude/ .grok/ .mistral/ .archive/ contents unverified; universal-AI check per provider dir open"
+    },
+    {
+      "topic": "root-clutter",
+      "note": "74 root entries at pinned SHA incl. loose reports (BRANCH_AUDIT, HIVE_AUDIT, REPO_SURVEY, SKILL_CENSUS x2, download, ErrorBoundary.tsx.) - each needs map/gap line on refresh"
+    },
+    {
+      "topic": "queen-100-proof",
+      "note": "Queen not 100% by proof rule; QB-8 routing flip + one real directive pending; brain-write only switch on, switch 9 off"
+    }
+  ]
+}
