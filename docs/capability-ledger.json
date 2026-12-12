@@ -1,0 +1,39 @@
+{
+  "version": "1.0-2026-12-12",
+  "date": "2026-12-12",
+  "main_tip": "0700ee8ed896421fe8743db83e91097d931ff246",
+  "no_brand_rankings": true,
+  "assessments": [
+    {
+      "evaluation_id": "continuity-checkpoint-roundtrip-v1-2026-12-12",
+      "protocol_version": "CAPABILITY_ASSESSMENT.md 2026-12-12 (PHASE3_SCOPING s2 15-field)",
+      "platform_identity": {
+        "platform_key": "muse",
+        "provider": "Meta",
+        "product": "Muse",
+        "model_id": "Muse Spark 1.3",
+        "runtime": "Muse Secure VM"
+      },
+      "assessed_at_utc": "2026-12-12T23:06:51Z",
+      "repository_branch": "TehutiRaEl/THEHIVE pr/hive-wiring-beyond-navigation-2026-12-12 (staging, unmerged)",
+      "task": "continuity checkpoint-recovery round-trip v1",
+      "task_conditions": "harness/test_hive_wiring.py temp fixtures, stdlib only, 45 tests",
+      "tools": [
+        "python3 unittest",
+        "harness/hive_wiring.py CLI"
+      ],
+      "raw_result": "harness/test_hive_wiring.py \u2014 Ran 45 tests OK 2026-12-12; checkpoint round-trip + broken-checkpoint refusal included",
+      "evidence": "Test output in PR body; reproducible: python3 harness/test_hive_wiring.py",
+      "validator": "none \u2014 self-assessed and unverified (A-7 fallback)",
+      "reviewer_corrections": [],
+      "outcome": "pass",
+      "limitations": "Self-assessed only; staging branch not merged/deployed; does not prove live Worker, Queen/Kai runtime, or second-platform continuity.",
+      "reassessment_triggers": [
+        "merge to main",
+        "independent validator available",
+        "second platform runs same fixture",
+        "checkpoint schema change"
+      ]
+    }
+  ]
+}

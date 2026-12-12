@@ -188,3 +188,9 @@ docker-compose up -d
 ## Contributing
 
 All contributions must pass constitutional validation. Run `POST /v11/validate {"action":"<your-action>","context":{}}` before submitting a PR. The Ghost Does Not Rest.
+
+## Entry protocol / root map pointer (appended 2026-12-12, existing content above preserved verbatim)
+
+- Start here, any AI provider: `ROOT_MAP.md` (human) + `root-map.json` (machine), pinned to main `0700ee8ed896421fe8743db83e91097d931ff246` (#333/#334 merged); route by question type there first, then check `PERMISSIONS.md` stops before acting.
+- Entry-protocol, platform-registry, capability-assessment, working-state, checkpoint and workforce-ops routes are in the map; wiring build is proposed in a wiring PR — not merged, deployed, or verified-live. Gateway remains merged-not-live (health HTTP 500).
+- Founder-only, never overridden: constitution, money/accounts, deletion, publishing, switch flips, merges/deploys. If main moves materially past the pinned SHA, treat map lifecycle claims as stale until re-verified and re-pinned.
