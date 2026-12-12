@@ -681,6 +681,19 @@ async function ensureTables(DB) {
       (provider TEXT PRIMARY KEY, ok INTEGER NOT NULL, error TEXT, checked_at TEXT NOT NULL,
        total_calls INTEGER NOT NULL DEFAULT 0, total_tokens_in INTEGER NOT NULL DEFAULT 0,
        total_tokens_out INTEGER NOT NULL DEFAULT 0)`),
+    // Gateway (F5, 2026-12-10): bounded receipt + usage tables. Same
+    // discipline as provider_health — fixed row counts, no growing log:
+    // one receipt row per requestId (idempotency replay), one usage row per
+    // provider per day (spend caps). If either table is missing, the gateway
+    // refuses to spend (fail closed) rather than calling a provider with no
+    // receipt trail — that is the Mogul-burn lesson (3.84M credits, $0 banked,
+    // no live ledger).
+    DB.prepare(`CREATE TABLE IF NOT EXISTS gateway_receipts
+      (request_id TEXT PRIMARY KEY, provider TEXT, receipt_json TEXT NOT NULL,
+       text TEXT, created_at TEXT NOT NULL)`),
+    DB.prepare(`CREATE TABLE IF NOT EXISTS gateway_usage
+      (day TEXT NOT NULL, provider TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0,
+       PRIMARY KEY(day, provider))`),
     // Venture capability-gap queue (2026-08-18): "I don't have capability X, which I
     // need for Y, and considered Z as an alternative" — Kai El's sanctioned channel
     // for asking for more access/tooling while working a venture repo, instead of
@@ -1966,6 +1979,277 @@ async function generate(env, { system, prompt, maxTokens = 400, only = null, pre
     }
   }
   return null;
+}
+
+// ── Gateway (F5 — the Hive gateway, 2026-12-10) ──────────────────────────
+// The gateway is the free-tier rotation engine: the Command Center's console
+// calls POST /v11/gateway/chat and the Worker picks a live provider, instead
+// of the browser calling providers directly with pasted keys. The old console
+// stored provider keys in browser localStorage — decided unsafe 2026-11-12;
+// provider keys live only in the Cloudflare Secrets Store, read here through
+// env bindings, never through the browser. The console never sees a provider
+// key at all; it sees only bound/unbound flags from GET /v11/gateway/health.
+//
+// Wording rule (F5): "tiered fallback within limits", never "unlimited".
+// Every free tier has a ceiling; what the gateway honestly offers is
+// automatic roll-over to the next tier when one runs out — and a hard daily
+// cap per provider below that tier's real ceiling, so a bug can never burn
+// a whole free tier in a day (the Mogul lesson: ~3.84M credits, $0 banked,
+// no live ledger).
+//
+// Fail-closed rules, all of them load-bearing:
+//  - Only verified-free providers rotate. A provider whose free path is not
+//    on the record is excluded, with its reason named — never silently
+//    called, never silently paid for. The founder adds a provider to the
+//    free list once a free path is verified; the gateway never adds its own.
+//  - No receipt trail, no spend: if the D1 ledger (gateway_receipts /
+//    gateway_usage) is missing or unwritable, the chat route refuses with
+//    503 before calling any provider.
+//  - A provider at its daily cap is skipped for the day, not overspent.
+//  - If no provider answers, the route returns 503 with an honest detail —
+//    never a fabricated answer, never a silent fall back to a paid provider.
+
+// Providers the gateway rotates over: verified free tiers only
+// (free-tier harness, 2026-12-06). Live today: Workers AI only
+// (10,000/day, 300/min). Groq joins at +1,000/day once the founder rotates
+// its key; OpenRouter at 50/day; DeepSeek-One at 1M calls once its secret
+// is replaced. Gemini is a future free lane — it is not in the Worker's
+// provider roster yet, so there is nothing to wire here.
+const GATEWAY_FREE_PROVIDERS = ['workers-ai', 'groq', 'openrouter'];
+
+// Everything else in the roster, and exactly why the gateway will not call
+// it. Exclusion is data, not code: adding a provider back is a one-line
+// change plus a founder decision — never a silent edit.
+const GATEWAY_EXCLUDED = {
+  deepseek: 'dead One secret (HTTP 401 on every call, verified live 2026-12-09/10) — the founder must replace the MUSE_LOCAL_MCP value in the Secrets Store first; free again (1M calls) once fixed',
+  claude: 'paid-only API — out of free rotation (free-tier harness, 2026-12-06); the gateway never spends money',
+  mistral: 'free tier ended — out of free rotation (free-tier harness, 2026-12-06)',
+  openai: 'no verified free tier on record [ASSUMED paid] — add to the free list only once a free path is verified',
+  kimi: 'no verified free tier on record [ASSUMED paid] — add to the free list only once a free path is verified',
+};
+
+// Daily spend caps per free provider (gateway calls/day). Conservative
+// against the providers' real free tiers — Workers AI 10,000/day, Groq
+// 1,000/day, OpenRouter free 50/day per model — so the cap is the fuse,
+// not the tier. The founder raises a cap; the gateway never raises its own.
+const GATEWAY_DAILY_CAPS = {
+  'workers-ai': 1000,
+  groq: 500,
+  openrouter: 40,
+};
+
+function gatewayBound(env, id) {
+  const p = PROVIDERS.find((x) => x.id === id);
+  if (!p) return false;
+  return p.secret ? !!env[p.secret] : !!env.AI;
+}
+
+// gatewayOrder(): providerOrder() with the gateway's hard rules applied.
+// Only verified-free, bound, under-cap providers remain. Excluded providers
+// are REMOVED (never dialled), unbound providers are removed (no secret, no
+// call), capped providers are removed for today. [] means fail closed —
+// nothing to try.
+function gatewayOrder(env, { prefer = null, only = null, health = {}, capped = [] } = {}) {
+  const cappedSet = new Set(capped);
+  if (only) {
+    if (!GATEWAY_FREE_PROVIDERS.includes(only)) return [];
+    const p = PROVIDERS.find((x) => x.id === only);
+    if (!p || !gatewayBound(env, only) || cappedSet.has(only)) return [];
+    return [only];
+  }
+  return providerOrder(env, { prefer, health })
+    .filter((id) => GATEWAY_FREE_PROVIDERS.includes(id) && gatewayBound(env, id) && !cappedSet.has(id));
+}
+
+// Today's UTC date, the cap bucket key.
+function gatewayDay() { return new Date().toISOString().slice(0, 10); }
+
+// The ledger probe: the gateway spends only when its receipt trail is
+// writable. Two cheap reads; a throw means the tables are not there (or D1
+// is down) and the chat route must refuse BEFORE any provider is called.
+async function gatewayLedgerOk(DB) {
+  if (!DB) return false;
+  try {
+    await DB.prepare('SELECT 1 FROM gateway_receipts LIMIT 1').all();
+    await DB.prepare('SELECT 1 FROM gateway_usage LIMIT 1').all();
+    return true;
+  } catch { return false; }
+}
+
+// Today's recorded gateway calls per provider. Throws when unreadable —
+// the caller treats that as ledger-unavailable (fail closed) rather than
+// as "no usage", because an unreadable count cannot enforce a cap.
+async function gatewayTodayUsage(DB) {
+  const used = {};
+  const { results } = await DB.prepare('SELECT provider, calls FROM gateway_usage WHERE day=?').bind(gatewayDay()).all();
+  for (const r of results || []) used[r.provider] = r.calls ?? 0;
+  return used;
+}
+
+async function gatewayCappedToday(DB) {
+  const used = await gatewayTodayUsage(DB);
+  return Object.keys(GATEWAY_DAILY_CAPS).filter((id) => (used[id] ?? 0) >= GATEWAY_DAILY_CAPS[id]);
+}
+
+// Reserve one call for a provider BEFORE the provider is called, so a spend
+// is never unrecorded. Throws on failure — the caller stops the rotation
+// cold rather than spending without a reservation.
+async function gatewayReserveCall(DB, provider) {
+  await DB.prepare(
+    'INSERT INTO gateway_usage (day, provider, calls) VALUES (?,?,1) ' +
+    'ON CONFLICT(day, provider) DO UPDATE SET calls=calls+1'
+  ).bind(gatewayDay(), provider).run();
+}
+
+// One gateway call. Returns { ok: true, text, receipt } on success, or
+// { ok: false, reason, detail, attempts? } — never a fabricated answer.
+// The receipt is the proof: who answered, what was tried, what it cost,
+// whether it was a replay. The same requestId twice returns the stored
+// receipt + text without calling any provider (idempotency: same input,
+// same result, no double quota spend).
+async function gatewayGenerate(env, { system, prompt, maxTokens = 400, prefer = null, only = null, requestId = null } = {}) {
+  const DB = env.DB;
+  const rid = String(requestId || '').slice(0, 128) || crypto.randomUUID();
+
+  // 0. No ledger, no spend — fail closed before any provider is called.
+  if (!(await gatewayLedgerOk(DB))) {
+    return { ok: false, reason: 'ledger-unavailable', detail: 'gateway receipt tables are not writable — refusing to spend quota without a receipt trail' };
+  }
+
+  // 1. Idempotency: a replayed requestId returns the stored answer.
+  //    A read failure here also fails closed — a double spend is worse
+  //    than a refused call.
+  let prior = null;
+  try {
+    prior = await DB.prepare('SELECT receipt_json, text FROM gateway_receipts WHERE request_id=?').bind(rid).first();
+  } catch {
+    return { ok: false, reason: 'ledger-unavailable', detail: 'could not read the gateway receipt ledger — refusing to spend quota without it' };
+  }
+  if (prior) {
+    const receipt = JSON.parse(prior.receipt_json);
+    receipt.replayed = true;
+    return { ok: true, text: prior.text, receipt };
+  }
+
+  // 2. Health + caps decide the rotation.
+  let health = {};
+  try {
+    const { results } = await DB.prepare('SELECT provider, ok, error, checked_at FROM provider_health').all();
+    health = Object.fromEntries((results || []).map((h) => [h.provider, h]));
+  } catch { /* no health signal — order falls back to the documented waterfall */ }
+  let capped;
+  try {
+    capped = await gatewayCappedToday(DB);
+  } catch {
+    return { ok: false, reason: 'ledger-unavailable', detail: 'could not read today\'s gateway usage — caps cannot be enforced, refusing to spend' };
+  }
+  const order = gatewayOrder(env, { prefer, only, health, capped });
+
+  const attempts = [];
+  if (order.length === 0) {
+    const detail = only && !GATEWAY_FREE_PROVIDERS.includes(only)
+      ? `${only} is not a free gateway provider${GATEWAY_EXCLUDED[only] ? ` (${GATEWAY_EXCLUDED[only]})` : ''}`
+      : only
+        ? `${only} is not bound or is at its daily cap`
+        : 'no free gateway provider is bound, available, and under its daily cap';
+    return { ok: false, reason: 'no-provider', detail };
+  }
+
+  // 3. Rotation: one reserved call per provider, in order. The reservation
+  //    lands BEFORE the provider is called; a failed reservation stops the
+  //    rotation cold. Each attempt reuses generate() pinned to that provider,
+  //    so the per-provider call, health recording, and usage passthrough are
+  //    the proven ones — the gateway adds ordering, receipts, and caps only.
+  for (const id of order) {
+    try {
+      await gatewayReserveCall(DB, id);
+    } catch {
+      attempts.push({ provider: id, outcome: 'skipped: ledger write failed' });
+      return { ok: false, reason: 'ledger-unavailable', detail: 'could not reserve the call in the gateway ledger — stopped before spending', attempts };
+    }
+    const gen = await generate(env, { system, prompt, maxTokens, only: id });
+    if (gen) {
+      const receipt = {
+        receipt_id: crypto.randomUUID(),
+        request_id: rid,
+        provider: id,
+        attempts: [...attempts, { provider: id, outcome: 'answered' }],
+        usage: gen.usage ?? null,
+        created_at: new Date().toISOString(),
+        replayed: false,
+      };
+      let stored = true;
+      try {
+        await DB.prepare(
+          'INSERT INTO gateway_receipts (request_id, provider, receipt_json, text, created_at) VALUES (?,?,?,?,?)'
+        ).bind(rid, id, JSON.stringify(receipt), String(gen.text).slice(0, 8000), receipt.created_at).run();
+      } catch { stored = false; }
+      // A failed receipt write does not hide the spend: the usage
+      // reservation above already recorded it, provider_health recorded the
+      // outcome, and the caller still receives this receipt in the response.
+      // stored:false tells the caller the ledger copy is missing.
+      receipt.stored = stored;
+      return { ok: true, text: gen.text, receipt };
+    }
+    // Pinned generate() returned null: the provider failed. Its real reason
+    // is in provider_health (recorded by generate itself) — read it back so
+    // the receipt names the cause instead of a bare "failed".
+    let why = 'no answer';
+    try {
+      const row = await DB.prepare('SELECT error FROM provider_health WHERE provider=?').bind(id).first();
+      if (row?.error) why = String(row.error).slice(0, 200);
+    } catch { /* reason unreadable — the attempt is still recorded */ }
+    attempts.push({ provider: id, outcome: `failed: ${why}` });
+  }
+
+  return { ok: false, reason: 'no-provider', detail: 'every gateway provider in the rotation failed — nothing was fabricated in its place', attempts };
+}
+
+// GET /v11/gateway/health — the console's roster + the proof surface.
+// Reports whether each provider key is CONFIGURED (never its value), the
+// real last-known health, today's gateway usage against each daily cap, the
+// excluded list with its reason, and the order the next call would try.
+// Mirrors GET /v11/llm/status (same 20s cache, same roster shape) so the
+// console and the status page can never disagree about what is live.
+async function gatewayHealth(env) {
+  const DB = env.DB;
+  const roster = providerRoster(env).map((r) => ({
+    ...r,
+    free: GATEWAY_FREE_PROVIDERS.includes(r.id),
+    excluded: GATEWAY_EXCLUDED[r.id] || null,
+    cap: GATEWAY_DAILY_CAPS[r.id] ?? null,
+  }));
+  let health = [];
+  try {
+    const { results } = await DB.prepare('SELECT provider, ok, error, checked_at, total_calls, total_tokens_in, total_tokens_out FROM provider_health').all();
+    health = results || [];
+  } catch { /* health unreadable — roster still answers, health reads unknown */ }
+  const healthById = Object.fromEntries(health.map((h) => [h.provider, h]));
+  let usage = {};
+  try { usage = await gatewayTodayUsage(DB); } catch { usage = {}; }
+  const capped = Object.keys(GATEWAY_DAILY_CAPS).filter((id) => (usage[id] ?? 0) >= GATEWAY_DAILY_CAPS[id]);
+  const merged = roster.map((r) => ({
+    ...r,
+    health: healthById[r.id]
+      ? { ok: !!healthById[r.id].ok, error: healthById[r.id].error, checked_at: healthById[r.id].checked_at }
+      : { ok: null, error: null, checked_at: null },
+    usage: { calls_today: usage[r.id] ?? 0, cap: GATEWAY_DAILY_CAPS[r.id] ?? null },
+  }));
+  const eligible = merged.filter((r) => r.free && r.bound && !capped.includes(r.id));
+  const lastHealthy = eligible
+    .filter((r) => r.health.ok === true)
+    .sort((a, b) => (b.health.checked_at || '').localeCompare(a.health.checked_at || ''))[0];
+  const firstEligible = eligible[0];
+  return {
+    active_provider: lastHealthy ? lastHealthy.id : (firstEligible ? firstEligible.id : 'none'),
+    active_provider_basis: lastHealthy ? 'last real answer' : (firstEligible ? 'first eligible, no recorded health yet' : 'no eligible provider'),
+    providers: eligible.map((r) => r.id),
+    roster: merged,
+    excluded: Object.entries(GATEWAY_EXCLUDED).map(([id, reason]) => ({ id, reason })),
+    caps: GATEWAY_DAILY_CAPS,
+    capped_today: capped,
+    routing: { retry_after_minutes: PROVIDER_RETRY_AFTER_MS / 60000, next_order: gatewayOrder(env, { health: healthById, capped }) },
+  };
 }
 
 // ── Sovereign memory (Cloudflare Vectorize + Workers AI embeddings) ──────
@@ -4396,6 +4680,34 @@ export default {
         });
       }
 
+      // Gateway (F5, 2026-12-10): the Hive's free-tier rotation engine.
+      // Health is a public diagnostic like /llm/status (bound flags only —
+      // never a key value). Chat is founder-only and rate-limited, the same
+      // gate as /automaton/infer (S-2): founderAuthOk fails closed 401 and
+      // rateLimitOk caps 30/min/IP. No provider key ever reaches the browser.
+      if (p === '/gateway/health' && req.method === 'GET') {
+        const status = await gatewayHealth(env);
+        return cachedJson(env, 'gateway-health', 20000, async () => status);
+      }
+
+      if (p === '/gateway/chat' && req.method === 'POST') {
+        if (!founderAuthOk(req, env)) return new Response('unauthorized', { status: 401 });
+        if (!rateLimitOk(req)) return new Response('rate limited', { status: 429 });
+        const body = await req.json().catch(() => ({}));
+        const system = String(body?.system ?? '');
+        const prompt = String(body?.prompt ?? '');
+        if (!prompt.trim()) return json(400, { error: 'prompt is required' });
+        const maxTokens = Math.max(1, Math.min(1200, Number(body?.maxTokens) || 400));
+        const prefer = typeof body?.prefer === 'string' ? body.prefer : null;
+        const only = typeof body?.only === 'string' ? body.only : null;
+        const requestId = typeof body?.requestId === 'string' ? body.requestId : null;
+        const out = await gatewayGenerate(env, { system, prompt, maxTokens, prefer, only, requestId });
+        if (!out.ok) {
+          return json(503, { error: out.reason, detail: out.detail, attempts: out.attempts || [] });
+        }
+        return json(200, { text: out.text, receipt: out.receipt });
+      }
+
       // Poll the result of an async job queued via /v11/venture/plan or
       // /v11/legal/research with {"async": true} (Phase 8, Queues path).
       if (p === '/jobs' && method === 'GET') {
@@ -5403,6 +5715,7 @@ export default {
           routes: [
             'GET /health', 'GET /agents', 'GET /grading/leaderboard', 'GET /wallet/leaderboard/soul',
             'GET /roadmap', 'POST /venture/plan', 'POST /legal/research', 'POST /automaton/infer', 'GET /jobs (Queues polling, opt-in async)', 'GET /tasks', 'GET /governance/log', 'GET /llm/status', 'POST /command_text',
+            'GET /gateway/health', 'POST /gateway/chat',
             'POST /colony/report (rate-limited)', 'GET /colony/reports',
             'POST /proposals/{id}/actioned (rate-limited)',
             "POST /council/consult (rate-limited; agent: maat|solomon|sekhmet)",
@@ -5687,6 +6000,15 @@ export {
   nextWorkTurnIndex,
   runWorkCycle,
   recordProviderHealth,
+  // Gateway (F5, 2026-12-10) — exported so tests drive the real functions
+  // rather than a reimplementation.
+  GATEWAY_FREE_PROVIDERS,
+  GATEWAY_EXCLUDED,
+  GATEWAY_DAILY_CAPS,
+  gatewayOrder,
+  gatewayLedgerOk,
+  gatewayGenerate,
+  gatewayHealth,
   // Absorption mechanism (2026-11-13, issue #243) — exported so
   // worker/test/absorption.test.js drives the real functions rather than a
   // reimplementation, same convention as every export above.
