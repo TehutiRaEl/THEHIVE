@@ -1,6 +1,6 @@
 # THEHIVE Root Map — navigation for any AI provider
 
-Provenance: pinned_sha `0700ee8ed896421fe8743db83e91097d931ff246` (main, merge PR #334; #333 merged), verified live 2026-12-12, open PRs none at re-pin. Machine twin: `root-map.json` v0.1.0 (41 routes, 21 gaps) — route by it, read this for judgment. Held to ~50 lines by a dense routing table carrying lifecycle + stops per area; depth lives at destinations, never copied here. Constitution is never abridged into this map.
+Provenance: pinned_sha `1699e7655f5b3b790447f03a8d987efb971de0b3` (main, merge PR #335), re-pinned 2026-12-25 for routes addendum; lifecycle claims otherwise Dec 12 snapshot, verify live, open PRs none at re-pin. Machine twin: `root-map.json` v0.1.0 (41 routes, 21 gaps) — route by it, read this for judgment. Held to ~50 lines by a dense routing table carrying lifecycle + stops per area; depth lives at destinations, never copied here. Constitution is never abridged into this map.
 
 Lifecycle legend: `draft`→`filed`→`tested`→`wired`→`merged`→`deployed`→`verified-live` (done ladder: compiles→tested→wired→merged→deployed→verified-live); failure states `orphaned` (nothing reads it), `stale` (record ≠ reality), `gap` (home/state does not exist), `legacy` (archive by decision). Filed≠wired≠merged≠live; a state without date+evidence is a gap. Harness refuses `gap`/`orphaned` routes without founder direction, and `founder-only` stops always.
 
@@ -28,6 +28,10 @@ Lifecycle legend: `draft`→`filed`→`tested`→`wired`→`merged`→`deployed`
 | Registry / identity | `docs/REGISTRY-UNIVERSAL-EXTENSION-2026-12-10.md` | Design merged PR #303; entries proposed in wiring PR (not merged), capability exams 0, stale dispatch-refuse; competing `docs/AGENT_REGISTRY.md`, `SPORE_ROSTER.md`; one registry, two homes (Q-026) | draft · none |
 | Brand / design output | `canvases/` | No canonical brand home/kit; `docs/DESIGN_TOKENS.md` exists, contents unverified — reconcile before creating; persona cards are brand assets, specs public by decision | stale · publish = founder-only |
 | Knowledge fact lookup | `memory/` | Competing `memory-base/`, `.queen/`, D1, workspace audits; source+status+date required; canonical/claimed/proposed/operational stay separate | stale · none |
+| Founder compression layer | `docs/founder/README.md` | Navigational summary, snapshot 2026-12-25, cited; source governs on disagreement; local-record flags = not yet repo-sourced | filed · none |
+| Evidence snapshots | `docs/evidence/2026-12-25/` | Navigation audit + autonomy-90, immutable, non-governing; percentages estimates | filed · none |
+| Operating doctrine (any provider) | `docs/operating/` | Absorption v2, world-scan + register, capability registry snapshot, examination protocol, communication proposal | filed · adoption per file header |
+| Build/do/orchestrate routing + needs-spec | `docs/founder/ROUTES-ADDENDUM-2026-12-25.md` | WHAT/HOW/WHERE/WHERE-NOT; anti-flop brief standard (proposal) | filed · none |
 | Missing information | `ROOT_MAP.md` gaps | Unknown stays unknown — cite the gap, never invent a destination/home | draft · none |
 | Intake of provided material | `Project_file/` | No verified intake path; study-only by default, never canon/posture without founder confirmation; absorption never ran live | gap · none |
 | Jobs / automation | `scripts/` | `.github/`, `monitoring/`, `sandbox/`, `sandbox-ops/`, `tests/` liveness unverified; `pages.yml` removed PR #306; no next gate = orphaned | stale · none |
