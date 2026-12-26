@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "pinned_sha": "0700ee8ed896421fe8743db83e91097d931ff246",
+  "pinned_sha": "1699e7655f5b3b790447f03a8d987efb971de0b3",
   "routes": [
     {
       "question_type": "constitution-law",
@@ -287,6 +287,34 @@
       "destination": "harness/hive_wiring.py",
       "local_context": "Workforce operations (handoffs, tasks, dispatch): invalid checkpoint blocks handoff, double-ownership refused, stale registry entries dispatch-refuse; proposed in wiring PR, not merged; external/money actions founder-only",
       "lifecycle": "draft",
+      "stop": "none"
+    },
+    {
+      "question_type": "founder-compression-layer",
+      "destination": "docs/founder/README.md",
+      "local_context": "Navigational summary snapshot 2026-12-25; non-governing, cited source governs",
+      "lifecycle": "filed",
+      "stop": "none"
+    },
+    {
+      "question_type": "evidence-snapshots",
+      "destination": "docs/evidence/2026-12-25/",
+      "local_context": "Navigation audit + autonomy-90 immutable evidence, non-governing",
+      "lifecycle": "filed",
+      "stop": "none"
+    },
+    {
+      "question_type": "operating-doctrine",
+      "destination": "docs/operating/",
+      "local_context": "Absorption v2, world-scan, capability registry snapshot, examination protocol; adoption per header",
+      "lifecycle": "filed",
+      "stop": "none"
+    },
+    {
+      "question_type": "build-do-orchestrate-routing",
+      "destination": "docs/founder/ROUTES-ADDENDUM-2026-12-25.md",
+      "local_context": "WHAT/HOW/WHERE/WHERE-NOT routing + needs-spec proposal",
+      "lifecycle": "filed",
       "stop": "none"
     }
   ],

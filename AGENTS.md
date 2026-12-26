@@ -50,3 +50,7 @@ Canonical text, scale rules, and how to verify the gate is wired:
 - Founder-only, never overridden: constitution, money/accounts, deletion, publishing, switch flips, merges/deploys. If main moves materially past the pinned SHA, treat map lifecycle claims as stale until re-verified and re-pinned.
 
 This pointer supersedes the pinned SHA in the earlier root-map pointer above.
+
+## Universal filing pointer (appended 2026-12-25, existing content above preserved verbatim)
+
+- Entering AI: start at `docs/founder/README.md` (compression layer), then `ROOT_MAP.md` for routes, then `PERMISSIONS.md` for gates. Evidence snapshots: `docs/evidence/`. Operating doctrine: `docs/operating/`. Snapshot dates govern; verify live before acting.
